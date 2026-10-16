@@ -31,7 +31,7 @@ export function loadConfig(env = process.env) {
     port: toPositiveInt(env.PORT, 3000),
     isProd: env.NODE_ENV === 'production',
     aiProvider,
-    aiModel: env.AI_MODEL?.trim() || 'claude-opus-5-5',
+    aiModel: env.AI_MODEL?.trim() || 'claude-sonnet-5-5',
     aiFallbackToMock: env.AI_FALLBACK_TO_MOCK === 'true',
     aiDailyLimit: toPositiveInt(env.AI_DAILY_LIMIT, 500),
     warnings,

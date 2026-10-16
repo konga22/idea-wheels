@@ -6,7 +6,7 @@ test('키가 없으면 mock으로 시작한다', () => {
   const config = loadConfig({})
   assert.equal(config.aiProvider, 'mock')
   assert.equal(config.port, 3000)
-  assert.equal(config.aiModel, 'claude-opus-5-5')
+  assert.equal(config.aiModel, 'claude-sonnet-5-5')
   assert.deepEqual(config.warnings, [])
 })
 
