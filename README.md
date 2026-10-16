@@ -1,114 +1,466 @@
-# 보조바퀴
+<a id="top"></a>
 
-단어를 뽑아 섞거나 주제만 적으면, 엉뚱한 아이디어를 마인드맵으로 넓혀 주는 발상 도구.
+<div align="center">
 
-- **메인 기능 (공통 주제)**: 카테고리 → 단어 3개 뽑기 → 다시 뽑기 → 창조(AI)
-- **팀 기능 (낌꽌혂)**: 랜덤 아이디어(난반사 랜덤), 마인드맵, 넓히기, 보관함, 발표 모드
+# 🚲 보조바퀴
 
-설계는 [기술 스펙](.codex/temp/bojobakwi-technical-spec.md)에 있다.
+### 단어 세 개, 아니면 키보드 난타 한 줄.<br>엉뚱한 아이디어를 마인드맵으로 넓혀 주는 발상 도구예요.
 
-## 실행
+**Vanilla JS · Express 5 · Claude Sonnet 5.5 · SVG 마인드맵 · 빌드 없음**
 
-Node.js 20.19 이상이 필요하다.
+[![Node.js](https://img.shields.io/badge/Node.js-20.19%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
+[![Express](https://img.shields.io/badge/Express-5.3-000000?logo=express&logoColor=white)](https://expressjs.com)
+[![Claude](https://img.shields.io/badge/Claude-Sonnet_5.5-D97757?logo=anthropic&logoColor=white)](https://docs.claude.com)
+[![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-no_build-F7DF1E?logo=javascript&logoColor=black)](#-사용-환경)
+[![Tests](https://img.shields.io/badge/tests-112_passing-2ea44f)](#-테스트)
+[![Team](https://img.shields.io/badge/team-%EB%82%8C%EA%BD%8C%ED%98%82-8A2BE2)](#-작업-기록)
+
+[빠른 시작](#-빠른-시작) · [화면 안내](#-화면-안내) · [동작 원리](#-동작-원리) · [실제 테스트](#-실제-테스트) · [작업 기록](#-작업-기록)
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/02-combo.png" width="250" alt="단어 조합: 고구마 · 바닐라 · 김치로 만든 아이디어 카드"></td>
+    <td align="center"><img src="docs/images/03-retriever.png" width="250" alt="리트리버가 친 난타에서 조각을 찾는 로딩 화면"></td>
+    <td align="center"><img src="docs/images/05-expand.png" width="250" alt="더 뻗기 · 엉뚱하게 · 잇기로 넓힌 마인드맵"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>🎲 <b>단어 조합</b><br>고구마 · 바닐라 · 김치 → 창조</sub></td>
+    <td align="center"><sub>🐕 <b>난반사 랜덤</b><br>리트리버가 친 난타에서 조각 찾기</sub></td>
+    <td align="center"><sub>🌱 <b>가지 넓히기</b><br>더 뻗기 · 엉뚱하게 · 잇기</sub></td>
+  </tr>
+</table>
+
+<sub>화면은 모두 <code>npm run capture</code>가 Chrome으로 앱을 직접 눌러 가며 찍었어요. AI 답은 Sonnet 5.5가 실제로 낸 답을 녹화해 둔 것이라, 몇 번을 다시 찍어도 크레딧이 들지 않아요.</sub>
+
+</div>
+
+---
+
+## ✨ 특징
+
+- 🎲 **단어 조합 (공통 주제)** — 분야를 고르면 단어 3개를 뽑아요. 마음에 안 들면 다시 뽑고, `창조`를 누르면 AI가 세 단어를 다 쓴 아이디어 하나를 만들어요.
+- 🐕 **난반사 랜덤 (팀 기능)** — 주제만 적으면 리트리버가 키보드를 마구 두드려요. AI는 그 난타 한 줄을 **암호 해독가처럼** 읽어 낱말 조각 3개를 찾고, 그 조각으로 아이디어를 엮어요.
+- 🧠 **마인드맵** — 결과는 곧바로 SVG 마인드맵이 돼요. 끌어서 옮기고, 집어서 확대하고, 새 가지는 빈자리를 찾아 놓여요.
+- 🌱 **가지 넓히기** — 고른 가지에서 `더 뻗기` · `엉뚱하게` · `직접 쓰기` · `잇기`를 할 수 있어요. 접기 · 이름 고치기 · 지우기도 돼요.
+- 🗂 **보관함** — 아이디어를 브라우저에 100개까지 모아 둬요. 고정 · 찾기 · 이름 바꾸기가 되고, 새로고침해도 하던 대화가 이어져요.
+- 🔗 **공유 링크 · PNG** — 서버에 아무것도 저장하지 않고, 마인드맵을 압축해 주소 뒤에 담아 보내요. 그림 파일로 내려받을 수도 있어요.
+- 🎤 **발표 모드** — AI가 난타의 어느 글자를 어떻게 읽었는지 칠해서 보여 줘요. 발표장에서 "이게 왜 귤이야?"에 바로 답할 수 있어요.
+- 🔑 **API 키 없이도 실행** — 키가 없으면 예시 응답 모드로 떠요. 화면 작업과 발표 리허설에 크레딧이 들지 않아요.
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
+## 🚀 빠른 시작
+
+Node.js **20.19 이상**이 필요해요.
 
 ```bash
-npm install
+git clone https://github.com/konga22/idea-wheels.git
+```
+
+```bash
+cd idea-wheels && npm install
+```
+
+키 없이 먼저 띄워 보려면 예시 응답 모드로 시작해요. http://localhost:3001 을 열면 돼요.
+
+```bash
+npm run dev:mock
+```
+
+Claude에 연결하려면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY`를 채운 뒤 띄워요. http://localhost:3000 에서 열려요.
+
+```bash
+cp .env.example .env
 ```
 
 ```bash
 npm run dev
 ```
 
-브라우저에서 http://localhost:3000 을 연다. 파일을 고치면 서버가 알아서 다시 뜬다.
+터미널에 `(AI: anthropic claude-sonnet-5-5)`가 보이면 연결된 거예요.
 
-키가 있어도 크레딧을 쓰지 않고 예시 응답으로 띄우려면(발표 리허설 · 화면 작업) 아래 명령을 쓴다. http://localhost:3001 에서 뜬다.
+> [!IMPORTANT]
+> API 키는 `.env`(배포 때는 서버 환경변수)에만 둬요. 화면 코드(`public/`)에 키가 들어가면 테스트가 실패하고, 키는 응답 · 로그 어디에도 나가지 않아요.
 
-```bash
-npm run dev:mock
+| 명령 | 하는 일 |
+|---|---|
+| `npm run dev` | 서버를 띄우고, 파일을 고치면 알아서 다시 띄워요 (포트 3000) |
+| `npm run dev:mock` | 키가 있어도 예시 응답으로 띄워요 (포트 3001, 리허설 · 화면 작업용) |
+| `npm start` | 배포용으로 띄워요 |
+| `npm test` | 테스트 112개를 돌려요 |
+| `npm run measure` | 모델별 응답 시간을 재요 (`--yes` 없으면 예상 비용만 보여 줘요) |
+| `npm run capture` | README 화면을 다시 찍어요 (설치된 Chrome 사용, 크레딧 안 씀) |
+
+<details>
+<summary><b>환경변수 전체 보기</b></summary>
+
+<br>
+
+| 이름 | 기본값 | 설명 |
+|---|---|---|
+| `PORT` | `3000` | 서버 포트 |
+| `AI_PROVIDER` | (비움) | `anthropic` 또는 `mock`. 비우면 키가 있을 때 anthropic, 없으면 mock |
+| `ANTHROPIC_API_KEY` | (비움) | Claude API 키. 서버에만 둬요 |
+| `AI_MODEL` | `claude-sonnet-5-5` | 쓸 모델. 10주차 측정 뒤 Sonnet 5.5로 정했어요 |
+| `AI_FALLBACK_TO_MOCK` | `false` | `true`면 Claude 호출이 실패할 때 예시 응답으로 대신 답해요. 발표 당일 비상용 |
+| `AI_DAILY_LIMIT` | `500` | 서버 전체 하루 AI 호출 상한 (비용 보호) |
+
+</details>
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
+## 🖥 화면 안내
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/images/01-start.png" width="250" alt="시작화면"></td>
+    <td align="center"><img src="docs/images/04-mindmap.png" width="250" alt="랜덤 아이디어로 만든 마인드맵"></td>
+    <td align="center"><img src="docs/images/06-presenter.png" width="250" alt="발표 모드: 난타에서 읽은 글자를 칠한 화면"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>① 시작화면</b><br>단어 조합 / 랜덤 아이디어</sub></td>
+    <td align="center"><sub><b>② 마인드맵</b><br>조각 가지는 주황, 나머지는 흰색</sub></td>
+    <td align="center"><sub><b>③ 발표 모드</b><br>난타에서 읽은 글자를 칠해요</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/07-archive.png" width="250" alt="아이디어 보관함 서랍"></td>
+    <td align="center"><img src="docs/images/09-dark-start.png" width="250" alt="다크 모드 시작화면"></td>
+    <td align="center"><img src="docs/images/08-dark-mindmap.png" width="250" alt="다크 모드 마인드맵"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>④ 보관함</b><br>고정 · 찾기 · 이름 바꾸기 · 지우기</sub></td>
+    <td align="center"><sub><b>⑤ 다크 모드</b><br>기기 설정을 따르고, 서랍에서 바꿔요</sub></td>
+    <td align="center"><sub><b>⑥ 다크 마인드맵</b><br>PNG도 지금 테마 색으로 나와요</sub></td>
+  </tr>
+</table>
+
+### 단어 조합 — 공통 주제
+
+1. `단어 조합`을 누르고 분야(음식 개발 · 프로그램 개발 · 공모전 주제)를 골라요. 직접 적어도 돼요.
+2. 단어 3개가 나와요. `다시 뽑기`는 0.5초 안에 바뀌는 것이 목표예요.
+3. `창조`를 누르면 제목 · 설명 · 단어별 가지가 담긴 아이디어 카드가 와요.
+
+### 랜덤 아이디어 — 팀 기능 "난반사 랜덤"
+
+1. 주제를 적거나 고르면 리트리버가 자판을 두드려요. 발도장이 찍힌 자리가 난타 한 줄이 돼요.
+2. AI가 그 한 줄에서 실제 낱말로 읽히는 조각 3개를 찾아요. 예: `ㄱㅠㄹ` → **귤 · 껍질 까기**
+3. 서버가 조각이 정말 난타 안에 있는지 다시 대조하고, 조각을 가지로 삼은 마인드맵을 만들어요.
+
+### 가지 넓히기
+
+가지를 누르면 아래에 동작 막대가 떠요.
+
+| 동작 | 하는 일 | AI |
+|---|---|:---:|
+| 더 뻗기 | 고른 가지 아래에 이어지는 생각 2~3개를 붙여요 | ✅ |
+| 엉뚱하게 | 리트리버가 새 난타를 치고, 거기서 읽은 조각 2개를 붙여요 | ✅ |
+| 직접 쓰기 | 떠오른 생각을 손으로 적어 새 가지로 붙여요 | – |
+| 잇기 | 가지 두 개를 골라 둘을 섞은 새 아이디어를 점선으로 이어요 | ✅ |
+| 더보기 | 가지 접기 · 이름 고치기 · 가지 지우기 | – |
+
+<p align="center">
+  <img src="docs/images/10-desktop.png" width="820" alt="넓은 화면에서 본 마인드맵">
+  <br>
+  <sub>넓은 화면에서도 같은 화면을 그대로 써요.</sub>
+</p>
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
+## 🧭 동작 원리
+
+화면은 빌드 없이 ES 모듈로 바로 돌아요. 서버는 정적 파일을 주고 `/api`로 Claude를 대신 불러 줘요. **API 키는 서버 밖으로 나가지 않아요.**
+
+```mermaid
+flowchart LR
+  subgraph Browser["브라우저 · 빌드 없음"]
+    direction TB
+    Main["js/main<br/>단어 조합 (공통 주제)"]
+    Team["js/team<br/>난반사 랜덤 · 마인드맵 · 보관함"]
+    App["js/app.js<br/>두 기능이 만나는 곳"]
+    LS[("localStorage<br/>bb.v1.*")]
+    Main --> App
+    Team --> App
+    App <--> LS
+  end
+  subgraph Server["Express 5 서버"]
+    direction TB
+    Routes["routes<br/>입력 검증 · 요청 제한"]
+    Provider["ai/anthropic<br/>프롬프트 · 구조화 출력"]
+    Normalize["ai/normalize<br/>서버 재검증"]
+    Routes --> Provider --> Normalize
+  end
+  App -- "/api/*" --> Routes
+  Provider -- "API 키는 여기서만" --> Claude["Claude Sonnet 5.5"]
 ```
 
-API 키가 없으면 **예시 응답 모드(mock)** 로 뜬다. 시작화면 인사말 위에 `예시 응답 모드` 표시가 보이고, 결과 카드에도 `예시 응답`이 붙는다. Claude에 연결하려면 `.env.example`을 `.env`로 복사하고 `ANTHROPIC_API_KEY`를 채운 뒤 서버를 다시 띄운다. 터미널에 `(AI: anthropic claude-opus-5-5)`가 보이면 연결된 것이다.
+난반사 랜덤 한 번은 이렇게 흘러가요.
 
-```bash
-cp .env.example .env
+```mermaid
+sequenceDiagram
+  autonumber
+  participant U as 사용자
+  participant B as 브라우저
+  participant S as 서버
+  participant C as Claude
+  U->>B: 주제 "프로그램 개발"
+  B->>B: 난타 한 줄 만들기 (makeMash)
+  Note over B: 리트리버가 자판을 두드리는 로딩
+  B->>S: POST /api/ideas/random
+  S->>C: 해독 프롬프트 + 구조화 출력 형식
+  C-->>S: 조각 3개 · 아이디어 · 가지
+  S->>S: 조각이 난타 안에 있는지 대조 (verified)
+  S-->>B: 아이디어 · 조각 · meta
+  B->>B: SVG 마인드맵 그리기
 ```
 
-## 테스트
+| 부분 | 파일 | 맡은 일 |
+|---|---|---|
+| AI 연결 | `server/ai/anthropic.js` | `messages.create` + zod 구조화 출력, 시스템 프롬프트 캐시, 15초 제한, 거절 · 이상한 답 처리 |
+| 프롬프트 | `server/ai/prompts/` | 창조 · 해독 · 더 뻗기 · 엉뚱하게 · 잇기. 버전을 `meta.promptVersion`으로 남겨요 |
+| 서버 재검증 | `server/ai/normalize.js` | 길이 자르기, 없는 아이콘 바꾸기, 겹친 가지 빼기, 단어와 가지 짝 맞추기 |
+| 요청 제한 | `server/lib/rateLimit.js` | IP마다 1분에 20번, 서버 전체 하루 상한. 사용자가 떠나면 AI 호출도 멈춰요 |
+| 난타 | `shared/mash.js` | 난타 만들기 · 대조 · 글자 위치 찾기. 서버와 화면이 같이 써요 |
+| 마인드맵 | `public/js/team/mindmap/` | 트리 모델 · 빈자리 배치 · 이동/확대 계산 · SVG 그리기 · 넓히기 동작 · PNG |
+| 보관 · 공유 | `public/js/team/archive.js` · `share.js` | localStorage 보관함, `#s=` 압축 링크 (deflate-raw + base64url) |
+
+> [!NOTE]
+> **메인 / 팀 나누기 규칙** — `js/main/`은 `js/team/`을 import하지 않아요. 두 기능은 `js/app.js`에서만 만나고, 테스트가 이 규칙을 검사해요.
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
+## 🧪 테스트
 
 ```bash
 npm test
 ```
 
-`node:test`로 돈다. 단어 풀, 단어 뽑기, 서버 응답·에러 봉투·보안 헤더, 예시 응답 형식, 설정 읽기를 확인한다.
+`node:test`로 **112개**가 돌아요. 실제 API는 부르지 않아요.
 
-## 폴더
+| 파일 | 개수 | 확인하는 것 |
+|---|---:|---|
+| `ai.test.js` | 24 | Claude 요청 모양(effort · 캐시 위치), 거절 · 다시 묻기 · 에러 코드, 서버 재검증 · 단어와 가지 짝, 난타 검사 |
+| `routes.test.js` | 12 | `/api` 주소별 응답 · 입력 검증, 요청 제한, 연결이 끊기면 AI 호출 취소 |
+| `flows.test.js` | 11 | 창조 · 랜덤 아이디어 흐름(성공 · 실패 · 멈춤), AI 요청 하나씩 |
+| `archive.test.js` | 10 | 보관함 100개 정리, 공유 링크 왕복 · 잘린 링크 거부, 대화 되살리기, 발표 모드 글자 위치 |
+| `mindmap.test.js` | 10 | 트리 모델, 글자 줄바꿈 · 카드 크기, 화면 맞추기 · 확대 · 두 손가락 |
+| `mapedit.test.js` | 9 | 가지 붙이기 · 잇기 · 지우기 · 접기, 새 가지 빈자리 배치 |
+| `server.test.js` | 9 | 보안 헤더 · 에러 봉투 · 본문 크기 제한, 브라우저 파일에 키가 없는지, 메인 → 팀 import 금지 |
+| `combo.test.js` | 8 | 분야 고르기 · 단어 카드 · 다시 뽑기 (1000번 뽑아도 0.5초 안) |
+| `words.test.js` | 7 | 단어 풀 형식, 겹치지 않게 뽑기 |
+| `config.test.js` | 6 | 키 유무에 따른 AI 고르기, 이상한 설정값 |
+| `mock-provider.test.js` | 6 | 예시 응답의 모양 · 멈추기 |
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
+## 📸 실제 테스트
+
+2026년 10월 17일에 Claude를 실제로 불러 응답 시간과 품질을 쟀어요. 원본 표와 나온 아이디어는 [`scripts/results/`](scripts/results/)에 있어요.
+
+### 모델 고르기 — 작업마다 10번
+
+| 모델 | 작업 | p50 | p90 | 5초 이하 | 조각 대조 | 1회 비용 |
+|---|---|---:|---:|---:|---:|---:|
+| Haiku 5.5 | 창조 | 3.3초 | 4.7초 | 10/10 | – | $0.0002 |
+| Haiku 5.5 | 해독 | 12.1초 | 14.6초 | 0/10 | 100% | $0.0013 |
+| **Sonnet 5.5** | **창조** | **4.6초** | **5.4초** | **8/10** | – | **$0.0047** |
+| **Sonnet 5.5** | **해독** | **9.8초** | **13.5초** | **0/10** | **100%** | **$0.0114** |
+| Opus 5.5 | 창조 | 7.0초 | 8.4초 | 0/10 | – | $0.0090 |
+| Opus 5.5 | 해독 | 11.6초 | 14.5초 | 0/10 | 100% | $0.0177 |
+
+품질은 Sonnet ≈ Opus > Haiku였어요. Haiku는 "A, B, C로 만든 ○○ 키트"처럼 단어를 늘어놓은 답이 많았고, 제목이 잘린 답이 10개 중 4개였어요. 그래서 **Sonnet 5.5**로 정했어요.
+
+### 가지 넓히기 — Sonnet 5.5, 작업마다 3번
+
+| 작업 | p50 | 최대 | 확인한 것 |
+|---|---:|---:|---|
+| 더 뻗기 | 2.7초 | 5.2초 | 이미 있던 가지와 겹치지 않는지 |
+| 엉뚱하게 | 2.5초 | 3.0초 | 조각이 난타 안에 있는지 (100%), 실제 낱말로 읽었는지 |
+| 잇기 | 3.6초 | 4.2초 | 두 가지를 다 살린 새 아이디어인지 |
+
+### 한 번 따라가 보기
+
+위 스크린샷은 이 흐름을 그대로 녹화한 거예요.
+
+| 단계 | 넣은 것 | Sonnet 5.5가 낸 답 |
+|---|---|---|
+| 창조 | 음식 개발 · 고구마 · 바닐라 · 김치 | 김치 국물 소스를 곁들인 바닐라 군고구마 아이스크림 |
+| 해독 | 프로그램 개발 · `.ㅇㅐ,ㅁㅎㅓㅅㄱㅣㅍ,ㄱㅠㄹㅛㅊ,.ㅂㅛㄷㅍ` | `ㅇㅐ` 애 · 애완동물 / `ㄱㅠㄹ` 귤 · 껍질 까기 / `ㅁㅎㅓ` 머 · 뭐? → **코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미** |
+| 더 뻗기 | 귤 · 껍질 까기 | 겹겹이 벗겨지는 애니메이션 / 오류 깊이 표시 게이지 / 스택트레이스 껍질 변환 |
+| 엉뚱하게 | 귤 · 껍질 까기 + 새 난타 | `ㅂㅓㅅ` 벚 · 꽃잎처럼 날리는 오류 / `ㅍㅏㅊ` 파 · 눈물 나는 오류 양파링 |
+| 잇기 | 귤 · 껍질 까기 × 애 · 애완동물 | 귤냥이 껍질 디버거 |
+
+### 고친 것과 다시 확인한 것
+
+| 찾은 문제 | 고친 방법 | 다시 불러 본 결과 |
+|---|---|---|
+| 단어와 가지 짝이 가끔 뒤바뀜 | 출력 형식을 `word1 · word2 · word3` 슬롯으로 바꾸고 서버에서 짝 맞추기 | 짝 맞음 9/9 |
+| 긴 라벨 하나 때문에 답 전체가 실패할 수 있음 | 출력 형식에서 길이 제한을 빼고 서버에서 자르기 | 실패 0 |
+| 난타를 억지 소리로 읽음 (`ㅋㅛㅂㅡ` → 쿄브) | 해독 · 엉뚱하게 프롬프트에 "실제 낱말로 읽기" 규칙 추가 (`ㅋㅛㅂㅡ` → 큐브) | 실제 낱말 9/9 (해독), 6/6 (엉뚱하게) |
+
+> [!NOTE]
+> 해독은 아직 5초 목표를 못 맞춰요. 기다리는 동안 리트리버가 자판을 두드리고, 답이 오면 찾은 조각이 하나씩 나타나서 기다림을 메워요.
+
+<details>
+<summary><b>직접 재 보기</b></summary>
+
+<br>
+
+실제 API를 부르므로 돈이 들어요. `--yes` 없이 돌리면 예상 비용만 보여 줘요.
+
+```bash
+npm run measure -- --models claude-sonnet-5-5 --tasks combo,decode --runs 10
+```
+
+```bash
+npm run measure -- --models claude-sonnet-5-5 --tasks combo,decode --runs 10 --yes
+```
+
+`--tasks`에는 `combo,decode,grow,wild,bridge`를 쓸 수 있어요. 결과는 `scripts/results/`에 `.md`와 `.json`으로 남아요.
+
+</details>
+
+> [!TIP]
+> 화면을 고친 뒤 README 스크린샷을 다시 찍으려면 `npm run capture`를 돌려요. 녹화된 답을 쓰므로 키도 크레딧도 필요 없어요.
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
+## 🚧 아직 못 한 것
+
+- [ ] Render 배포 (6단계)
+- [ ] 해독 응답 5초 이하 — 지금 Sonnet p50 약 10초
+- [ ] PNG 안에 웹폰트 넣기 — 지금은 기기 기본 글꼴로 그려져요
+- [ ] 최종 발표 리허설
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
+## 🩺 문제 해결
+
+<details>
+<summary><b>화면에 "예시 응답 모드"가 떠요</b></summary>
+
+<br>
+
+키를 찾지 못했거나 `AI_PROVIDER=mock`이에요. `.env`에 `ANTHROPIC_API_KEY`가 있는지, `npm run dev:mock`(포트 3001)으로 띄운 건 아닌지 확인해 주세요. 키를 넣은 뒤에는 서버를 다시 띄워야 해요.
+
+</details>
+
+<details>
+<summary><b>"잠깐 쉬었다가 다시 해 주세요" / "오늘 쓸 수 있는 횟수를 다 썼어요"</b></summary>
+
+<br>
+
+요청 제한이에요. IP마다 1분에 20번(`RATE_LIMITED`), 서버 전체로 하루 `AI_DAILY_LIMIT`번(`DAILY_LIMIT`, 기본 500)까지 불러요. 리허설이 많은 날에는 `npm run dev:mock`을 쓰면 상한을 아낄 수 있어요.
+
+</details>
+
+<details>
+<summary><b>"AI에 연결하지 못했어요" / "AI 답이 늦어지고 있어요"</b></summary>
+
+<br>
+
+Claude 호출이 실패했거나 15초를 넘겼어요(`AI_UNAVAILABLE`, `AI_TIMEOUT`). 한 번은 자동으로 다시 해 봐요. 발표 당일처럼 꼭 화면이 나와야 하는 날에는 `AI_FALLBACK_TO_MOCK=true`로 두면 실패할 때 예시 응답으로 대신 답해요.
+
+</details>
+
+<details>
+<summary><b>"공유 링크를 열지 못했어요"가 떠요</b></summary>
+
+<br>
+
+링크가 중간에 잘렸거나 고쳐진 거예요. 압축을 풀어 본 내용이 맞지 않으면 열지 않아요. 메신저가 긴 주소를 자르지 않았는지, `#s=` 뒤가 끝까지 붙어 있는지 확인해 주세요.
+
+</details>
+
+<details>
+<summary><b><code>npm run capture</code>가 Chrome을 못 찾아요</b></summary>
+
+<br>
+
+브라우저를 따로 내려받지 않고 이 컴퓨터에 설치된 Google Chrome을 써요. Chrome을 설치한 뒤 다시 돌려 주세요.
+
+</details>
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
+## 📁 프로젝트 구조
 
 ```txt
-server/            Express 서버. API 키는 여기서만 쓴다.
-  ai/              AI 연결: anthropic(Claude) · mock(예시 응답) · prompts · schemas · normalize(재검증)
-  lib/             에러 봉투, 요청 id, 보안 헤더, 요청 제한, AI 호출 공통
-  routes/          /api 주소 (main.js = 메인: /ideas/combo, team.js = 팀: /ideas/random · /map/grow · wild · bridge)
-shared/            서버와 화면이 같이 쓰는 것: icons.js(아이콘), mash.js(난타)
-public/            브라우저로 가는 파일
-  css/             tokens(라이트/다크 색) · base · glass · start · chat · retriever · mindmap · archive
-  data/words.json  카테고리별 단어 풀
-  js/core/         dom, storage, theme, api, store, chatState, aiGate(AI 요청 하나씩 · 멈추기), session(자동 저장) (양쪽 공용)
-  js/ui/           화면 틀, 시작화면, 채팅 목록, 입력창, 결과 카드, 토스트 (양쪽 공용)
-  js/main/         [메인 기능] 단어장, 단어 뽑기, 단어 조합 · 창조 흐름
-  js/team/         [팀 기능] 랜덤 아이디어(난타 · 리트리버 로딩) · 보관함(archive · keeper · archiveDrawer) · 공유 링크(share) · 발표 모드(presenter)
-  js/team/mindmap/ [팀 기능] 마인드맵: model(트리) · layout(크기 · 빈자리) · viewport(이동·확대 계산) · render(SVG)
-                   · gestures · actions(넓히기) · mapControls(아래 막대) · export(PNG) · mapView
-scripts/           measure-latency.js (모델별 응답 시간 재기)
-tests/             node:test
+server/              Express 서버. API 키는 여기서만 써요
+  ai/                anthropic(Claude) · mock(예시 응답) · prompts · schemas · normalize(재검증)
+  lib/               에러 봉투 · 보안 헤더 · 요청 제한 · AI 호출 공통
+  routes/            main.js = /ideas/combo · team.js = /ideas/random · /map/grow · wild · bridge
+shared/              서버와 화면이 같이 쓰는 것: icons.js(아이콘) · mash.js(난타)
+public/              브라우저로 가는 파일
+  css/               tokens(라이트/다크 색) · base · glass · start · chat · retriever · mindmap · archive
+  data/words.json    분야별 단어 풀
+  js/core/           dom · storage · theme · api · store · chatState · aiGate · session (양쪽 공용)
+  js/ui/             화면 틀 · 시작화면 · 채팅 목록 · 입력창 · 결과 카드 · 토스트 (양쪽 공용)
+  js/main/           [메인 기능] 단어장 · 단어 뽑기 · 단어 조합 흐름
+  js/team/           [팀 기능] 랜덤 아이디어 · 리트리버 · 보관함 · 공유 링크 · 발표 모드
+  js/team/mindmap/   [팀 기능] model · layout · viewport · render · gestures · actions · mapControls · export
+scripts/             measure-latency.js(응답 시간 재기) · capture-readme.js(README 화면 찍기)
+  fixtures/          README 화면에 쓰는 녹화된 Sonnet 답
+  results/           실제 측정 결과 (.md · .json)
+docs/images/         README 스크린샷
+tests/               node:test 112개
 ```
 
-**메인 / 팀 나누기 규칙**: `js/main/`은 `js/team/`을 import하지 않는다. 두 기능은 `js/app.js`에서만 만난다. 테스트가 이 규칙을 검사한다.
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
-## 보안 규칙
+## 🧱 사용 환경
 
-- API 키는 서버 환경변수(`.env`, 배포 때는 Render 환경변수)에만 둔다. `public/`에 키가 들어가면 테스트가 실패한다.
-- 화면에 글을 넣을 때 `innerHTML`을 쓰지 않는다. `js/core/dom.js`의 `h()`로 만든다.
-- CSP가 인라인 스크립트·스타일을 막는다. 스타일은 CSS 파일에 쓰거나 `setStyle()`로 넣는다.
+| 구분 | 사용 |
+|---|---|
+| 런타임 | Node.js 20.19 이상 (`--env-file-if-exists`, `--watch`) |
+| 서버 | Express 5.3.0 |
+| AI | `@anthropic-ai/sdk` 0.135.0 · zod 4.6.7 구조화 출력 · Claude Sonnet 5.5 (effort low, 프롬프트 캐시) |
+| 화면 | Vanilla HTML · CSS · JS (ES 모듈, 빌드 없음, 프레임워크 없음) |
+| 마인드맵 | SVG를 직접 그려요 (라이브러리 없음) |
+| 저장 | 브라우저 localStorage (서버 DB 없음) |
+| 글꼴 | IBM Plex Sans KR · IBM Plex Mono |
+| 테스트 | `node:test` |
+| 스크린샷 | playwright-core 1.56.1 + 설치된 Chrome |
 
-## 진행 단계
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
-| 단계 | 주차 | 내용 | 상태 |
-|---|---|---|---|
-| 0. 뼈대 | 7~8 | Express + 정적 파일, 디자인 토큰, mock, 단어 풀, 시작화면 | 완료 |
-| 1. 메인 흐름 (AI 없이) | 9 | 채팅 UI, 카테고리, 단어 뽑기, 다시 뽑기 | 완료 |
-| 2. AI 연결 | 10 | Claude provider, 창조 · 랜덤 아이디어 API, 리트리버 로딩, 모델 확정 | 완료 (Sonnet 5.5) |
-| 3. 마인드맵 보기 | 10~11 | SVG 마인드맵, 확대·이동, 채팅 ⇄ 마인드맵 전환 (중간 발표) | 완료 |
-| 4. 넓히기 | 12 | 더 뻗기, 엉뚱하게, 직접 쓰기, 잇기, 접기 · 이름 고치기 · 지우기 | 완료 |
-| 5. 보관 · 공유 | 12~13 | 보관함, 공유 링크, PNG, 발표 모드, 새로고침해도 이어 보기 | 완료 |
-| 6. 다듬기 · 배포 | 13~14 | Render 배포, 측정 스크립트, 리허설 (최종 발표) | |
+## 📝 작업 기록
 
-## 다시 뽑기 속도 재기
+| 단계 | 주차 | 내용 | 커밋 | 상태 |
+|---|---|---|---|---|
+| 0. 뼈대 | 7~8 | Express + 정적 파일, 디자인 토큰, mock, 단어 풀, 시작화면 | [`482269b`](https://github.com/konga22/idea-wheels/commit/482269b) | ✅ |
+| 1. 메인 흐름 | 9 | 채팅 UI, 분야, 단어 뽑기, 다시 뽑기 | [`48b0fc1`](https://github.com/konga22/idea-wheels/commit/48b0fc1) | ✅ |
+| 2. AI 연결 | 10 | Claude 연결, 창조 · 해독 API, 리트리버 로딩, 모델 측정 → Sonnet 5.5 | [`671025a`](https://github.com/konga22/idea-wheels/commit/671025a) | ✅ |
+| 3. 마인드맵 보기 | 10~11 | SVG 마인드맵, 이동 · 확대, 채팅 ⇄ 마인드맵 전환 (중간 발표) | [`5b44a41`](https://github.com/konga22/idea-wheels/commit/5b44a41) | ✅ |
+| 4. 넓히기 | 12 | 더 뻗기, 엉뚱하게, 직접 쓰기, 잇기, 접기 · 이름 고치기 · 지우기 | [`2832917`](https://github.com/konga22/idea-wheels/commit/2832917) | ✅ |
+| 5. 보관 · 공유 | 12~13 | 보관함, 공유 링크, PNG, 발표 모드, 새로고침해도 이어 보기 | [`5934d0c`](https://github.com/konga22/idea-wheels/commit/5934d0c) | ✅ |
+| 6. 다듬기 · 배포 | 13~14 | Render 배포, 리허설 (최종 발표) | – | ⏳ |
 
-목표는 0.5초 이하다. 다시 뽑기를 누를 때마다 버튼을 누른 순간부터 화면에 반영될 때까지 걸린 시간이 `bb:reroll`로 남는다. 개발자 도구 콘솔에서 본다.
+설계와 결정 기록은 [기술 스펙](.codex/temp/bojobakwi-technical-spec.md)에 있어요.
 
-```js
-performance.getEntriesByName('bb:reroll').map((e) => e.duration)
-```
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
-## 모델별 응답 시간 재기
+## 🔐 보안
 
-목표는 창조 · 랜덤 아이디어 5초 이하(10번 중 9번)다. 실제 API를 부르므로 돈이 든다. `--yes` 없이 돌리면 예상 비용만 보여 준다.
+- API 키는 서버 환경변수에만 둬요. `public/`에 키 모양 글자가 들어가면 테스트가 실패해요.
+- 화면에 글을 넣을 때 `innerHTML`을 쓰지 않아요. `js/core/dom.js`의 `h()`로 만들어요.
+- CSP가 인라인 스크립트 · 스타일을 막아요. 스타일은 CSS 파일에 쓰거나 `setStyle()`로 넣어요.
+- AI 답은 그대로 믿지 않아요. 서버가 길이 · 아이콘 · 조각 위치를 다시 확인한 뒤에 보내요.
+- 서버에는 아이디어를 저장하지 않아요. 공유 링크의 `#` 뒤는 서버로 보내지지 않아요.
 
-```bash
-npm run measure -- --models claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5 --runs 10
-```
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
-```bash
-npm run measure -- --models claude-opus-5-5,claude-sonnet-5-5,claude-haiku-5-5 --runs 10 --yes
-```
+## 📄 라이선스
 
-모델은 `.env`의 `AI_MODEL` 하나로 바꾼다.
+학교 팀 과제로 만든 저장소예요. 따로 라이선스를 정하지 않았어요.
 
-## 저장 · 공유
+## 🙏 감사
 
-- 서버에 아무것도 저장하지 않는다. 모두 브라우저 localStorage(`bb.v1.*`)에 있다.
-  - `bb.v1.current` 지금 대화와 마인드맵 (자동 저장, 새로고침해도 이어진다)
-  - `bb.v1.index`, `bb.v1.idea.<id>` 보관함 (최대 100개, 넘으면 고정하지 않은 가장 오래된 것부터 지운다)
-  - `bb.v1.settings` 테마 · 발표 모드
-- 공유 링크는 마인드맵을 압축해 주소 뒤 `#s=`에 담는다. `#` 뒤는 서버로 보내지지 않는다. 받는 쪽은 보기 전용으로 열리고, "내 보관함에 담기"로 자기 것으로 만든다.
-- 발표 모드는 보관함 서랍의 스위치, 또는 주소에 `?presenter=1`을 붙여 켠다.
+- 공통 주제 **보조바퀴**를 같이 정하고, 같은 주제로 저마다의 팀 기능을 만든 다른 팀들
+- 아이디어를 만들어 준 [Claude](https://www.anthropic.com/claude)
+- 글꼴 [IBM Plex Sans KR](https://fonts.google.com/specimen/IBM+Plex+Sans+KR)
+
+<div align="center">
+
+<sub>팀 <b>낌꽌혂</b> · 보조바퀴를 달면 엉뚱한 생각도 넘어지지 않아요 🚲</sub>
+
+</div>
