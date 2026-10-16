@@ -1,0 +1,6355 @@
+{
+  "rows": [
+    {
+      "model": "claude-haiku-5-5",
+      "task": "combo",
+      "ok": 10,
+      "failures": 0,
+      "p50": 3347.2785829999993,
+      "p90": 4729.475459000001,
+      "max": 4970.814832999999,
+      "under5": 10,
+      "retries": 0,
+      "match": "-",
+      "in": 38,
+      "out": 380,
+      "cache": 1679,
+      "cacheWrite": 187,
+      "cost": "$0.0002"
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task": "decode",
+      "ok": 10,
+      "failures": 0,
+      "p50": 12111.387124999994,
+      "p90": 14551.570875000005,
+      "max": 16516.42845800001,
+      "under5": 0,
+      "retries": 0,
+      "match": "100%",
+      "in": 90,
+      "out": 2445,
+      "cache": 1967,
+      "cacheWrite": 219,
+      "cost": "$0.0013"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "combo",
+      "ok": 10,
+      "failures": 0,
+      "p50": 4613.894958000019,
+      "p90": 5350.912291999994,
+      "max": 6051.671834000008,
+      "under5": 8,
+      "retries": 0,
+      "match": "-",
+      "in": 39,
+      "out": 379,
+      "cache": 1679,
+      "cacheWrite": 187,
+      "cost": "$0.0047"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "decode",
+      "ok": 10,
+      "failures": 0,
+      "p50": 9823.665833999985,
+      "p90": 13484.108041,
+      "max": 14337.062584,
+      "under5": 0,
+      "retries": 0,
+      "match": "100%",
+      "in": 87,
+      "out": 1033,
+      "cache": 1967,
+      "cacheWrite": 219,
+      "cost": "$0.0114"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "task": "combo",
+      "ok": 10,
+      "failures": 0,
+      "p50": 7013.532833999954,
+      "p90": 8392.09375,
+      "max": 13339.52908300003,
+      "under5": 0,
+      "retries": 0,
+      "match": "-",
+      "in": 39,
+      "out": 381,
+      "cache": 1679,
+      "cacheWrite": 187,
+      "cost": "$0.0090"
+    },
+    {
+      "model": "claude-opus-5-5",
+      "task": "decode",
+      "ok": 10,
+      "failures": 0,
+      "p50": 11600.970791,
+      "p90": 14493.658791000023,
+      "max": 18631.403166000033,
+      "under5": 0,
+      "retries": 0,
+      "match": "100%",
+      "in": 86,
+      "out": 795,
+      "cache": 1967,
+      "cacheWrite": 219,
+      "cost": "$0.0177"
+    }
+  ],
+  "errors": [],
+  "raw": [
+    {
+      "model": "claude-haiku-5-5",
+      "task": "combo",
+      "samples": [
+        {
+          "ms": 4970.814832999999,
+          "in": 35,
+          "out": 374,
+          "cache": 0,
+          "cacheWrite": 1866,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "감자",
+              "두부",
+              "참깨"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "감자와 두부, 참깨로 만든 고소한 한 끼 스낵 키트",
+              "summary": "감자를 얇게 저며 두부 물에 담갔다가 참깨를 입혀 구워 먹는 간편 스낵 키트예요. 집에서 오븐만 있으면 바로 만들 수 있어요.",
+              "rootLabel": "두부 감자 참깨 스낵"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "감자",
+                  "icon": "potato",
+                  "children": [
+                    {
+                      "label": "얇게 저민 감자 베이스"
+                    },
+                    {
+                      "label": "바삭한 식감 만들기"
+                    },
+                    {
+                      "label": "포만감 있는 한 끼"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "두부",
+                  "icon": "cube",
+                  "children": [
+                    {
+                      "label": "단백질을 더하는 역할"
+                    },
+                    {
+                      "label": "부드러운 속 식감"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "냉동 간편식 라인업"
+                    },
+                    {
+                      "label": "아이 간식용 저염 버전"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "퇴근 후 간단히 먹을 직…"
+                    },
+                    {
+                      "label": "간식을 직접 만들고 싶은…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "참깨",
+                  "icon": "seaweed",
+                  "children": [
+                    {
+                      "label": "고소한 향 입히기"
+                    },
+                    {
+                      "label": "겉면 토핑 마감"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 3347.2785829999993,
+          "in": 38,
+          "out": 380,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "걸음수",
+              "위치",
+              "검색"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "걸음수에 따라 주변 가게 위치를 검색해 주는 산책 앱",
+              "summary": "하루 걸음수를 채우도록 동네 산책 코스를 짜 주고, 가는 길에 있는 가게를 검색해 보여 줘요. 걸음을 더 하면 근처 쿠폰이 열리는 식으로 쓸 수 있어요.",
+              "rootLabel": "걸음 따라 검색 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "걸음수",
+                  "icon": "route",
+                  "children": [
+                    {
+                      "label": "목표 걸음수 설정"
+                    },
+                    {
+                      "label": "실시간 걸음 집계"
+                    },
+                    {
+                      "label": "걸음 기록 달력"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "위치",
+                  "icon": "pin",
+                  "children": [
+                    {
+                      "label": "현재 위치 추적"
+                    },
+                    {
+                      "label": "주변 가게 핀 표시"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "동네 산책 챌린지 기능"
+                    },
+                    {
+                      "label": "걸음 기반 쿠폰 연동"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "운동이 필요한 직장인"
+                    },
+                    {
+                      "label": "동네를 걷고 싶은 은퇴자"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "검색",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "걸음 맞춤 가게 검색"
+                    },
+                    {
+                      "label": "코스 주변 키워드 찾기"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 4729.475459000001,
+          "in": 43,
+          "out": 379,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "유기견",
+              "장애인 이동권",
+              "1인가구"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "1인가구 집에서 임시 보호하는 유기견을 장애인 이동 도우미로 연결하는…",
+              "summary": "1인가구가 집에서 유기견을 임시 보호하며 훈련하고, 훈련이 끝난 개는 장애인 이동을 돕는 안내견으로 연결해요. 세 주체가 함께 돌보는 순환 구조예요.",
+              "rootLabel": "임시보호 안내견 순환"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "유기견",
+                  "icon": "paw",
+                  "children": [
+                    {
+                      "label": "임시 보호 훈련"
+                    },
+                    {
+                      "label": "보호소 입양 연계"
+                    },
+                    {
+                      "label": "안내견 자격 평가"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "장애인 이동권",
+                  "icon": "route",
+                  "children": [
+                    {
+                      "label": "이동 지원 경로"
+                    },
+                    {
+                      "label": "저상 버스 이용 안내"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "지자체 임시보호 제도 연계"
+                    },
+                    {
+                      "label": "기업 후원 훈련 프로그램"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "혼자 사는 직장인 1인가구"
+                    },
+                    {
+                      "label": "시각장애가 있는 통근자"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "1인가구",
+                  "icon": "house",
+                  "children": [
+                    {
+                      "label": "집 안 임시 보호처"
+                    },
+                    {
+                      "label": "혼자 사는 돌봄 지원"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 3392.3917920000004,
+          "in": 35,
+          "out": 366,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "녹차",
+              "커피",
+              "김치"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "녹차와 커피, 김치를 섞은 발효 음료 디저트 키트",
+              "summary": "녹차 라떼 베이스에 커피 향을 살짝 더하고 김치 국물로 산미를 준 발효 음료 키트예요. 집에서 얼음과 우유를 넣어 바로 만들어 마실 수 있어요.",
+              "rootLabel": "녹차 김치 커피 음료"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "녹차",
+                  "icon": "leaf",
+                  "children": [
+                    {
+                      "label": "녹차 가루 베이스"
+                    },
+                    {
+                      "label": "은은한 쌉쌀함"
+                    },
+                    {
+                      "label": "우린 찻잎 향"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "커피",
+                  "icon": "bar",
+                  "children": [
+                    {
+                      "label": "원두 추출 농축액"
+                    },
+                    {
+                      "label": "커피 향 마무리"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "계절별 한정 음료 라인"
+                    },
+                    {
+                      "label": "카페 메뉴용 농축 시럽"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "점심 후 입가심을 찾는…"
+                    },
+                    {
+                      "label": "발효 음식에 관심 많은…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "김치",
+                  "icon": "cup",
+                  "children": [
+                    {
+                      "label": "김치 국물 산미"
+                    },
+                    {
+                      "label": "유산균 발효 풍미"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 3108.8045839999977,
+          "in": 38,
+          "out": 381,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "알림",
+              "바코드",
+              "타이머"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "바코드로 찍은 식재료의 유통기한을 타이머로 세어 알림을 보내는 앱",
+              "summary": "장보고 온 식품의 바코드를 찍으면 유통기한을 자동으로 등록해요. 남은 날짜가 줄어들면 타이머처럼 카운트다운하고, 임박하면 알림으로 먼저 알려 줘요.",
+              "rootLabel": "유통기한 알림 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "알림",
+                  "icon": "bell",
+                  "children": [
+                    {
+                      "label": "임박 시점 푸시 알림"
+                    },
+                    {
+                      "label": "알림 시간 직접 설정"
+                    },
+                    {
+                      "label": "가족 공유 알림"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "바코드",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "제품 바코드 자동 인식"
+                    },
+                    {
+                      "label": "식품 정보 자동 등록"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "냉장고 사진 기반 재고…"
+                    },
+                    {
+                      "label": "레시피 추천 연동"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "자취를 시작한 대학생"
+                    },
+                    {
+                      "label": "장보기를 맡은 맞벌이 부부"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "타이머",
+                  "icon": "clock",
+                  "children": [
+                    {
+                      "label": "남은 기간 카운트다운"
+                    },
+                    {
+                      "label": "개봉 후 보관 타이머"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 3168.635707999998,
+          "in": 37,
+          "out": 408,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "저출생",
+              "유기견",
+              "기후"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "저출생과 유기견, 기후 문제를 한 번에 돕는 입양 연계 캠페인",
+              "summary": "아이를 기다리는 가정과 보호소 유기견을 짝지어 입양을 돕고, 입양 가정에는 탄소 줄이기 실천 과제를 함께 제안해요. 가족이 함께 돌보며 환경도 지키는 생활을 권하는 캠페인이에요.",
+              "rootLabel": "가족 돌봄 입양 캠페인"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "저출생",
+                  "icon": "person",
+                  "children": [
+                    {
+                      "label": "출산 가정 지원 연계"
+                    },
+                    {
+                      "label": "입양 가족 상담 프로그램"
+                    },
+                    {
+                      "label": "돌봄 육아 공동체"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "유기견",
+                  "icon": "paw",
+                  "children": [
+                    {
+                      "label": "보호소 유기견 입양"
+                    },
+                    {
+                      "label": "반려견 건강 기록"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "지자체 입양 지원금 연계"
+                    },
+                    {
+                      "label": "학교 가족 체험 교육"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "첫 아이를 준비하는 신혼…"
+                    },
+                    {
+                      "label": "혼자 살며 반려견을 원하…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "기후",
+                  "icon": "globe",
+                  "children": [
+                    {
+                      "label": "탄소 줄이기 실천 과제"
+                    },
+                    {
+                      "label": "친환경 반려용품 나눔"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 3664.4354999999996,
+          "in": 37,
+          "out": 364,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "옥수수",
+              "딸기",
+              "유자"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "옥수수, 딸기, 유자로 만든 여름 아이스크림 디저트 키트",
+              "summary": "옥수수 알갱이를 넣은 딸기 유자 아이스크림을 집에서 만들 수 있는 키트예요. 계절 과일과 곡물 맛을 함께 즐길 수 있어요.",
+              "rootLabel": "옥수수 유자 아이스크림"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "옥수수",
+                  "icon": "corn",
+                  "children": [
+                    {
+                      "label": "구운 옥수수 알갱이"
+                    },
+                    {
+                      "label": "옥수수 우유 베이스"
+                    },
+                    {
+                      "label": "달달한 옥수수 시럽"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "딸기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "딸기 유자 퓌레"
+                    },
+                    {
+                      "label": "딸기 조각 토핑"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "홈카페 디저트 세트 판매"
+                    },
+                    {
+                      "label": "계절별 과일 조합 확장"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "더위에 지친 초등학생 자녀"
+                    },
+                    {
+                      "label": "홈파티 준비하는 주부"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "유자",
+                  "icon": "citrus",
+                  "children": [
+                    {
+                      "label": "유자청 향 더하기"
+                    },
+                    {
+                      "label": "유자 껍질 가루"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 3149.3585840000014,
+          "in": 36,
+          "out": 363,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "투표",
+              "음악",
+              "번역"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "음악 취향을 투표로 모아 실시간 번역 자막과 함께 틀어 주는 앱",
+              "summary": "친구들이 곡에 투표하면 가장 인기 있는 곡이 다음 차례로 재생돼요. 가사는 여러 나라 언어로 실시간 번역 자막이 떠서 외국인 친구도 함께 즐길 수 있어요.",
+              "rootLabel": "투표 음악 번역 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "투표",
+                  "icon": "message",
+                  "children": [
+                    {
+                      "label": "실시간 곡 투표 창"
+                    },
+                    {
+                      "label": "다음 곡 자동 선정"
+                    },
+                    {
+                      "label": "투표 결과 알림"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "음악",
+                  "icon": "sound",
+                  "children": [
+                    {
+                      "label": "재생 목록 관리"
+                    },
+                    {
+                      "label": "곡별 분위기 태그"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "라이브 공연장 연동"
+                    },
+                    {
+                      "label": "노래방 점수제 결합"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "외국인 교환학생 모임"
+                    },
+                    {
+                      "label": "동아리 뒤풀이 참석자"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "번역",
+                  "icon": "globe",
+                  "children": [
+                    {
+                      "label": "가사 실시간 자막"
+                    },
+                    {
+                      "label": "다국어 언어 선택"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 3557.1094999999987,
+          "in": 39,
+          "out": 393,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "반려동물",
+              "저출생",
+              "재활용"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "반려동물 돌봄 기록을 모아 저출생 가정에 재활용 육아 정보로 나누는 커…",
+              "summary": "반려동물을 키우며 쌓인 돌봄 기록과 용품을 육아 준비 가정과 나눠요. 기르던 경험을 재활용해 아이 돌봄의 첫걸음을 가볍게 만들어요.",
+              "rootLabel": "펫 돌봄 나눔 플랫폼"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "반려동물",
+                  "icon": "paw",
+                  "children": [
+                    {
+                      "label": "돌봄 기록 데이터"
+                    },
+                    {
+                      "label": "반려동물 용품 대여"
+                    },
+                    {
+                      "label": "산책 중 만남 모임"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "저출생",
+                  "icon": "person",
+                  "children": [
+                    {
+                      "label": "육아 준비 가정 상담"
+                    },
+                    {
+                      "label": "출산 장려 캠페인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "지자체 육아 정책 연계"
+                    },
+                    {
+                      "label": "반려 가족 돌봄 교육"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "첫 아이를 준비하는 신혼…"
+                    },
+                    {
+                      "label": "반려견과 함께 사는 1인…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "재활용",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "중고 용품 순환"
+                    },
+                    {
+                      "label": "기록 자원 재사용"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 3276.2449579999957,
+          "in": 38,
+          "out": 391,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "바질",
+              "옥수수",
+              "시나몬"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "옥수수 수프에 바질 오일을 얹고 시나몬 향을 더한 디저트 겸용 간편식…",
+              "summary": "옥수수를 단맛 나게 끓인 수프 위에 바질 오일을 떨어뜨리고 시나몬 가루를 뿌려 먹어요. 식사와 디저트를 한 그릇에 담는 메뉴예요.",
+              "rootLabel": "옥수수 바질 시나몬 수프"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "바질",
+                  "icon": "corn",
+                  "children": [
+                    {
+                      "label": "옥수수 베이스 수프"
+                    },
+                    {
+                      "label": "단맛 내는 옥수수 알갱이"
+                    },
+                    {
+                      "label": "그릇 가장자리 옥수수칩"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "옥수수",
+                  "icon": "leaf",
+                  "children": [
+                    {
+                      "label": "바질 오일 드리즐"
+                    },
+                    {
+                      "label": "바질 페스토 토핑"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "계절 한정 과일 조합"
+                    },
+                    {
+                      "label": "냉동 수프 밀키트 확장"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "야근하는 직장인"
+                    },
+                    {
+                      "label": "아이 간식을 찾는 부모"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "시나몬",
+                  "icon": "cracker",
+                  "children": [
+                    {
+                      "label": "시나몬 설탕 가루"
+                    },
+                    {
+                      "label": "시나몬 스틱 장식"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "task": "decode",
+      "samples": [
+        {
+          "ms": 14078.057625000001,
+          "in": 97,
+          "out": 2774,
+          "cache": 0,
+          "cacheWrite": 2186,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "프로그램 개발",
+            "mash": ".;ㄹㅓㄹㅈㅗ;.ㅊㅛㅇㅠㅅ,ㄴㅎㅔㅋ;;ㄹㅓㅋ."
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅓㄹㅈㅗ",
+                "label": "얼조 · 허둥거림"
+              },
+              {
+                "jamo": "ㅊㅛㅇㅠ",
+                "label": "쇼유 · 소스"
+              },
+              {
+                "jamo": "ㅎㅔㅋ",
+                "label": "헤크 · 해킹"
+              }
+            ],
+            "idea": {
+              "title": "허둥대는 실수를 해킹 놀이로 잡아 주는 코드 리뷰 도구",
+              "summary": "개발자가 코드를 올리면 자주 생기는 실수 패턴을 해킹 퀴즈처럼 찾아내요. 팀원끼리 점수를 주고받으며 버그를 줄여 가요.",
+              "rootLabel": "실수 잡는 해킹 리뷰"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "얼조 · 허둥거림",
+                  "icon": "bolt",
+                  "jamo": "ㅓㄹㅈㅗ",
+                  "children": [
+                    {
+                      "label": "버그 패턴 기록"
+                    },
+                    {
+                      "label": "동료 리뷰 점수"
+                    },
+                    {
+                      "label": "실수 되돌리기 알림"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "쇼유 · 소스",
+                  "icon": "code",
+                  "jamo": "ㅊㅛㅇㅠ",
+                  "children": [
+                    {
+                      "label": "간편 소스 템플릿"
+                    },
+                    {
+                      "label": "코드 스니펫 공유"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "팀 단위 리뷰 대시보드"
+                    },
+                    {
+                      "label": "학습용 보안 문제집"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "신입 개발자를 가르치는…"
+                    },
+                    {
+                      "label": "코딩 동아리에서 함께 공…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "헤크 · 해킹",
+                  "icon": "shield",
+                  "jamo": "ㅎㅔㅋ",
+                  "children": [
+                    {
+                      "label": "보안 취약점 찾기"
+                    },
+                    {
+                      "label": "모의 해킹 챌린지"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 12765.568249999997,
+          "in": 88,
+          "out": 2586,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "음식 개발",
+            "mash": "ㅂㅇㅗㅋㅕ.,ㅅㅠ.,ㅈㅡ.ㅂㅔㅈㅈㅕㅈ,,"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅋㅕ",
+                "label": "켜 · 불 켜기"
+              },
+              {
+                "jamo": "ㅅㅠ",
+                "label": "슈 · 슈크림 빵"
+              },
+              {
+                "jamo": "ㅂㅔㅈㅈㅕㅈ",
+                "label": "베즈 · 베이지 색감"
+              }
+            ],
+            "idea": {
+              "title": "슈 껍질 속에 불빛을 넣어 밤에 켜지는 야식 간식",
+              "summary": "어두운 방에서 슈를 한입 베어 물면 속 LED 불빛이 켜져요. 베이지 톤 포장을 열면 불이 들어오는 간식이에요.",
+              "rootLabel": "야광 슈 간식 키트"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "켜 · 불 켜기",
+                  "icon": "bulb",
+                  "jamo": "ㅋㅕ",
+                  "children": [
+                    {
+                      "label": "야간 불빛 켜기"
+                    },
+                    {
+                      "label": "빛나는 포장 디자인"
+                    },
+                    {
+                      "label": "켜짐 표시 LED"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "슈 · 슈크림 빵",
+                  "icon": "cracker",
+                  "jamo": "ㅅㅠ",
+                  "children": [
+                    {
+                      "label": "바삭한 슈 껍질"
+                    },
+                    {
+                      "label": "슈크림 속 충전"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "어린이 야식 키트"
+                    },
+                    {
+                      "label": "파티용 빛 디저트"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "야근하는 직장인"
+                    },
+                    {
+                      "label": "밤에 간식 먹는 초등학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "베즈 · 베이지 색감",
+                  "icon": "cup",
+                  "jamo": "ㅂㅔㅈㅈㅕㅈ",
+                  "children": [
+                    {
+                      "label": "은은한 베이지 색감"
+                    },
+                    {
+                      "label": "맛 베이스 시트"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 11946.998291999997,
+          "in": 84,
+          "out": 2287,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "공모전 주제",
+            "mash": ".ㅈㅗㅎㅣㅈㄷㅊㅕㅈㅑ;ㅌㅏ;ㅂㅜㅅ,"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅈㅗㅎㅣ",
+                "label": "조희 · 종이"
+              },
+              {
+                "jamo": "ㅂㅜㅅ",
+                "label": "붓 · 그림"
+              },
+              {
+                "jamo": "ㅌㅏ",
+                "label": "타다 · 이동"
+              }
+            ],
+            "idea": {
+              "title": "종이 메모와 손그림을 엮어 공모전 아이디어를 키우는 노트",
+              "summary": "떠오른 아이디어를 손글씨나 그림으로 적으면 주제에 맞춰 정리해 줘요. 이동 중에도 바로 꺼내 볼 수 있어요.",
+              "rootLabel": "공모전 아이디어 노트"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "조희 · 종이",
+                  "icon": "note",
+                  "jamo": "ㅈㅗㅎㅣ",
+                  "children": [
+                    {
+                      "label": "종이 위 아이디어 스케치"
+                    },
+                    {
+                      "label": "손으로 쓴 메모 보관"
+                    },
+                    {
+                      "label": "주제별 메모 분류"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "붓 · 그림",
+                  "icon": "pencil",
+                  "jamo": "ㅂㅜㅅ",
+                  "children": [
+                    {
+                      "label": "공모전 포스터 손그림"
+                    },
+                    {
+                      "label": "손글씨 시그니처 디자인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "공모전 주제별 템플릿"
+                    },
+                    {
+                      "label": "팀원과 함께 쓰는 공유…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "공모전을 준비하는 대학생"
+                    },
+                    {
+                      "label": "출퇴근하며 아이디어 떠올…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "타다 · 이동",
+                  "icon": "route",
+                  "jamo": "ㅌㅏ",
+                  "children": [
+                    {
+                      "label": "버스 타고 현장 취재"
+                    },
+                    {
+                      "label": "이동 중 떠오른 아이디어"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 16516.42845800001,
+          "in": 101,
+          "out": 3197,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "학교 축제",
+            "mash": ",ㅋㅂㅔㅈㅔㅍ;ㅍㅏㄱㅕㅁㅍㅕㅊㅑ.ㅂㅑㅋㅗㅌㅌ;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅋㅗㅌㅌ",
+                "label": "코트 · 운동장"
+              },
+              {
+                "jamo": "ㅍㅏ",
+                "label": "파 · 파티"
+              },
+              {
+                "jamo": "ㅂㅔㅈㅔ",
+                "label": "배제 · 제외"
+              }
+            ],
+            "idea": {
+              "title": "축제 코트 자리를 예약하고 빈 시간에 파티 참여를 제안하는 앱",
+              "summary": "학생이 축제 코트 자리를 미리 잡아 두면 남는 시간에 맞춰 파티 참여를 제안받아요. 제외 규칙으로 자리를 비운 사람은 자동으로 빠져요.",
+              "rootLabel": "축제 코트 파티 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "코트 · 운동장",
+                  "icon": "map",
+                  "jamo": "ㅋㅗㅌㅌ",
+                  "children": [
+                    {
+                      "label": "코트 자리 예약"
+                    },
+                    {
+                      "label": "시간대별 대기 안내"
+                    },
+                    {
+                      "label": "빈 코트 실시간 표시"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "파 · 파티",
+                  "icon": "balloon",
+                  "jamo": "ㅍㅏ",
+                  "children": [
+                    {
+                      "label": "부스 파티 알림"
+                    },
+                    {
+                      "label": "동아리 공연 모집"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "학교 밖 행사로 확장"
+                    },
+                    {
+                      "label": "동아리 연합 예약 시스템"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "축제 부스를 운영하는 동…"
+                    },
+                    {
+                      "label": "공연 순서를 기다리는 신…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "배제 · 제외",
+                  "icon": "shield",
+                  "jamo": "ㅂㅔㅈㅔ",
+                  "children": [
+                    {
+                      "label": "참여 자격 확인"
+                    },
+                    {
+                      "label": "결석자 자리 비우기"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 14551.570875000005,
+          "in": 94,
+          "out": 2748,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "동아리 홍보",
+            "mash": "ㅈ;ㄴㅡㅅㅜ.ㅊㅗㅊㅂㅑㅂㅋㅇㅐㄹ;ㄱㅜ,;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㄴㅡㅅㅜ",
+                "label": "느슨 · 가벼운 소식"
+              },
+              {
+                "jamo": "ㅊㅗ",
+                "label": "초 · 촛불 이벤트"
+              },
+              {
+                "jamo": "ㅇㅐㄹ",
+                "label": "앨 · 앨범 사진첩"
+              }
+            ],
+            "idea": {
+              "title": "동아리 활동 앨범을 가벼운 소식 카드로 나눠 주는 홍보 서비스",
+              "summary": "동아리 활동 사진을 한 장짜리 앨범 카드로 묶어 매주 가벼운 소식과 함께 보내요. 받은 사람은 촛불처럼 짧게 훑고 가입 문의를 남길 수 있어요.",
+              "rootLabel": "동아리 앨범 소식 카드"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "느슨 · 가벼운 소식",
+                  "icon": "message",
+                  "jamo": "ㄴㅡㅅㅜ",
+                  "children": [
+                    {
+                      "label": "느슨한 일정 공지"
+                    },
+                    {
+                      "label": "가벼운 한 줄 소식"
+                    },
+                    {
+                      "label": "주간 안부 메시지"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "초 · 촛불 이벤트",
+                  "icon": "star",
+                  "jamo": "ㅊㅗ",
+                  "children": [
+                    {
+                      "label": "신입생 환영 촛불"
+                    },
+                    {
+                      "label": "부원 생일 점화식"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "시즌별 앨범 시리즈"
+                    },
+                    {
+                      "label": "부원 참여형 사진 공모"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "동아리 가입을 고민하는…"
+                    },
+                    {
+                      "label": "동아리 방을 궁금해하는…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "앨 · 앨범 사진첩",
+                  "icon": "camera",
+                  "jamo": "ㅇㅐㄹ",
+                  "children": [
+                    {
+                      "label": "활동 사진 모음"
+                    },
+                    {
+                      "label": "부원 인터뷰 앨범"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 11735.333209000004,
+          "in": 92,
+          "out": 2201,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "환경 캠페인",
+            "mash": ".,ㅊㅔ,;ㅇㅕ.ㅌㅍㅕㄴ,ㄱㅋㅏㅍㅑㄹㅇㅂ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅊㅔ",
+                "label": "체 · 체험"
+              },
+              {
+                "jamo": "ㅍㅕㄴ",
+                "label": "편 · 편지"
+              },
+              {
+                "jamo": "ㅍㅑㄹ",
+                "label": "팔 · 판매"
+              }
+            ],
+            "idea": {
+              "title": "중고 물건을 팔 때 환경 편지를 함께 보내는 체험형 캠페인",
+              "summary": "중고 물건을 팔거나 나눌 때 환경 메시지를 적은 손편지를 함께 전달해요. 받는 사람은 물건을 써 보는 체험을 하면서 재활용의 의미를 느끼게 돼요.",
+              "rootLabel": "편지 담은 중고 장터"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "체 · 체험",
+                  "icon": "star",
+                  "jamo": "ㅊㅔ",
+                  "children": [
+                    {
+                      "label": "직접 해보는 체험 부스"
+                    },
+                    {
+                      "label": "물건 쓰임 체험 전시"
+                    },
+                    {
+                      "label": "하루 체험 신청"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "편 · 편지",
+                  "icon": "mail",
+                  "jamo": "ㅍㅕㄴ",
+                  "children": [
+                    {
+                      "label": "손편지 기부 카드"
+                    },
+                    {
+                      "label": "받는 사람 답장 기록"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "동네 장터와 연결"
+                    },
+                    {
+                      "label": "학교 환경 수업 연계"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "중고 물건을 정리하는 대…"
+                    },
+                    {
+                      "label": "아이에게 물건을 물려주는…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "팔 · 판매",
+                  "icon": "store",
+                  "jamo": "ㅍㅑㄹ",
+                  "children": [
+                    {
+                      "label": "중고 물건 거래 장터"
+                    },
+                    {
+                      "label": "판매 수익 환경 기부"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 11635.900292000006,
+          "in": 76,
+          "out": 2028,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "편의점 신메뉴",
+            "mash": ",ㅂㅇㅜ,ㄱㅑ,ㅍㅜㅍ,;ㅊㅐ."
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅍㅜㅍ",
+                "label": "푸프 · 바삭한 간식"
+              },
+              {
+                "jamo": "ㅊㅐ",
+                "label": "채 · 채소"
+              },
+              {
+                "jamo": "ㅂㅇㅜ",
+                "label": "부 · 부풀다"
+              }
+            ],
+            "idea": {
+              "title": "채소 가루로 부풀린 푸프 간식을 편의점에서 데워 파는 신메뉴",
+              "summary": "편의점에서 채소 가루 반죽을 데우면 부풀어 오르는 푸프 간식을 팔아요. 가볍게 한입 먹기 좋아요.",
+              "rootLabel": "데우는 채소 푸프"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "푸프 · 바삭한 간식",
+                  "icon": "cracker",
+                  "jamo": "ㅍㅜㅍ",
+                  "children": [
+                    {
+                      "label": "편의점 소형 간식 코너"
+                    },
+                    {
+                      "label": "데우면 부풀어 오르는 포장"
+                    },
+                    {
+                      "label": "한입 크기 과자 라인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "채 · 채소",
+                  "icon": "leaf",
+                  "jamo": "ㅊㅐ",
+                  "children": [
+                    {
+                      "label": "계절 채소 가루 반죽"
+                    },
+                    {
+                      "label": "채소 원재료 표시"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "편의점 시즌 한정 라인업"
+                    },
+                    {
+                      "label": "채소 맛 간식 시리즈"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "야근하는 직장인"
+                    },
+                    {
+                      "label": "간식 고르는 대학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "부 · 부풀다",
+                  "icon": "balloon",
+                  "jamo": "ㅂㅇㅜ",
+                  "children": [
+                    {
+                      "label": "열에 팽창하는 반죽"
+                    },
+                    {
+                      "label": "전자레인지 조리 안내"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 12111.387124999994,
+          "in": 87,
+          "out": 2178,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "시험 공부 앱",
+            "mash": ".ㅈㅡㄴㅌㅅㅋㅣ.ㅍㅔㅍㅏㅌㅂㅏㄷㅑ,."
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅈㅡㄴ",
+                "label": "즌 · 구역"
+              },
+              {
+                "jamo": "ㅋㅣ",
+                "label": "키 · 열쇠"
+              },
+              {
+                "jamo": "ㅍㅏㅌ",
+                "label": "팥 · 간식"
+              }
+            ],
+            "idea": {
+              "title": "공부 구역에 들어가면 폰이 잠기고, 목표를 채우면 간식 쿠폰이 열리는…",
+              "summary": "공부할 장소를 구역으로 정하고 들어가면 방해 앱이 잠겨요. 목표 분량을 끝내면 근처 가게 간식 쿠폰이 열려요.",
+              "rootLabel": "구역 잠금 공부 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "즌 · 구역",
+                  "icon": "map",
+                  "jamo": "ㅈㅡㄴ",
+                  "children": [
+                    {
+                      "label": "공부 구역 지정"
+                    },
+                    {
+                      "label": "방해 금지 영역"
+                    },
+                    {
+                      "label": "집중 시간 표시"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "키 · 열쇠",
+                  "icon": "shield",
+                  "jamo": "ㅋㅣ",
+                  "children": [
+                    {
+                      "label": "앱 잠금 해제"
+                    },
+                    {
+                      "label": "목표 달성 잠금"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "독서실·도서관 제휴 확대"
+                    },
+                    {
+                      "label": "친구와 함께 구역 공부…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "시험을 앞둔 고등학생"
+                    },
+                    {
+                      "label": "도서관에서 공부하는 대학…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "팥 · 간식",
+                  "icon": "cracker",
+                  "jamo": "ㅍㅏㅌ",
+                  "children": [
+                    {
+                      "label": "달성 시 간식 쿠폰"
+                    },
+                    {
+                      "label": "휴식 시간 간식 추천"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 11230.667291999998,
+          "in": 77,
+          "out": 2124,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "반려동물",
+            "mash": ";ㅁㅏ,,ㅊㅜㅊ.ㅅㅗㅋ.ㄴㅣㅍㅣ."
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅁㅏㅊㅜㅊ",
+                "label": "맞춤 · 딱 맞는 것"
+              },
+              {
+                "jamo": "ㅅㅗㅋ",
+                "label": "소코 · 소쿠리 바구니"
+              },
+              {
+                "jamo": "ㄴㅣㅍㅣ",
+                "label": "니피 · 잎 소리"
+              }
+            ],
+            "idea": {
+              "title": "반려동물 맞춤 식단과 산책 기록을 한 바구니에 모아 주는 앱",
+              "summary": "반려동물의 체중, 산책 경로, 간식 기록을 입력하면 맞춤 식단과 산책 코스를 추천해요. 소쿠리에 담듯 한곳에 모아 두고 가족과 나눌 수 있어요.",
+              "rootLabel": "맞춤 바구니 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "맞춤 · 딱 맞는 것",
+                  "icon": "star",
+                  "jamo": "ㅁㅏㅊㅜㅊ",
+                  "children": [
+                    {
+                      "label": "보호자 체질에 맞춘 식단표"
+                    },
+                    {
+                      "label": "산책 코스 맞춤 추천"
+                    },
+                    {
+                      "label": "건강 이상 신호 알림"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "소코 · 소쿠리 바구니",
+                  "icon": "store",
+                  "jamo": "ㅅㅗㅋ",
+                  "children": [
+                    {
+                      "label": "간식 바구니 정기 배송"
+                    },
+                    {
+                      "label": "보호자끼리 나누는 공유…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "간식 정기 구독 연동"
+                    },
+                    {
+                      "label": "수의사 상담 연결"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "털 빠짐이 걱정되는 고양…"
+                    },
+                    {
+                      "label": "퇴근 후에만 산책시키는…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "니피 · 잎 소리",
+                  "icon": "leaf",
+                  "jamo": "ㄴㅣㅍㅣ",
+                  "children": [
+                    {
+                      "label": "산책 기록을 잎처럼 쌓기"
+                    },
+                    {
+                      "label": "털 빠짐 주간 체크"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 12735.65508299999,
+          "in": 102,
+          "out": 2323,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "지역 시장",
+            "mash": "..ㄹㅐㅇㅍㅠ;ㅊㅍㅜㄱ.,ㅂㅓㄹㅐ;;ㅋㅓㅂㅑㅈㅅㄴ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅂㅓㄹㅐ",
+                "label": "벌레 · 흠 있는 것"
+              },
+              {
+                "jamo": "ㅍㅜㄱ",
+                "label": "푹 · 오래 끓임"
+              },
+              {
+                "jamo": "ㅋㅓㅂ",
+                "label": "컵 · 포장 용기"
+              }
+            ],
+            "idea": {
+              "title": "벌레 먹은 시장 농산물을 푹 끓인 컵 수프로 바꿔 파는 중개 앱",
+              "summary": "시장 상인이 흠 난 농산물을 올리면 근처 주민이 컵 수프로 주문해요. 푹 끓인 수프는 다회용 컵에 담아 가져갈 수 있어요.",
+              "rootLabel": "시장 남은 재료 컵수프"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "벌레 · 흠 있는 것",
+                  "icon": "leaf",
+                  "jamo": "ㅂㅓㄹㅐ",
+                  "children": [
+                    {
+                      "label": "흠 난 농산물 수거"
+                    },
+                    {
+                      "label": "상인과 가격 협상"
+                    },
+                    {
+                      "label": "당일 재고 매칭"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "푹 · 오래 끓임",
+                  "icon": "bowl",
+                  "jamo": "ㅍㅜㄱ",
+                  "children": [
+                    {
+                      "label": "시장 육수 레시피"
+                    },
+                    {
+                      "label": "야간 조리 공유 주방"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "동네 다른 시장으로 확장"
+                    },
+                    {
+                      "label": "학교 급식 재료 연계"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "전통시장 소상공인"
+                    },
+                    {
+                      "label": "퇴근길 1인 가구"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "컵 · 포장 용기",
+                  "icon": "cup",
+                  "jamo": "ㅋㅓㅂ",
+                  "children": [
+                    {
+                      "label": "다회용 컵 회수"
+                    },
+                    {
+                      "label": "포장 주문 예약"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "combo",
+      "samples": [
+        {
+          "ms": 6051.671834000008,
+          "in": 38,
+          "out": 392,
+          "cache": 0,
+          "cacheWrite": 1866,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "계란",
+              "레몬",
+              "초콜릿"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "레몬 커드를 품은 반숙 계란 모양 초콜릿 디저트",
+              "summary": "계란 모양 초콜릿 껍질을 톡 깨면 노른자처럼 노란 레몬 커드가 흘러나와요. 달콤쌉싸름한 맛과 새콤한 맛을 한입에 즐겨요.",
+              "rootLabel": "레몬 노른자 초콜릿"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "계란",
+                  "icon": "cracker",
+                  "children": [
+                    {
+                      "label": "계란 모양 초콜릿 껍질"
+                    },
+                    {
+                      "label": "노른자 닮은 커드 속"
+                    },
+                    {
+                      "label": "계란 흰자 머랭 토핑"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "레몬",
+                  "icon": "citrus",
+                  "children": [
+                    {
+                      "label": "새콤한 레몬 커드"
+                    },
+                    {
+                      "label": "레몬 제스트 향 더하기"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "부활절 한정 선물 세트"
+                    },
+                    {
+                      "label": "라임·유자 맛 시리즈"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "홈카페를 즐기는 직장인"
+                    },
+                    {
+                      "label": "선물을 찾는 디저트 애호가"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "초콜릿",
+                  "icon": "cube",
+                  "children": [
+                    {
+                      "label": "다크초콜릿 단단한 껍질"
+                    },
+                    {
+                      "label": "화이트초콜릿 흰자 장식"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 4479.229250000004,
+          "in": 40,
+          "out": 392,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "캘린더",
+              "음성인식",
+              "음악"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "일정 내용을 읽어 그날 분위기에 맞는 음악을 말로 틀어 주는 캘린더 앱",
+              "summary": "오늘 일정을 음성으로 물어보면 캘린더를 읽어 주고, 일정 성격에 맞는 음악을 바로 틀어 줘요. 발표 전에는 차분한 곡, 운동 시간에는 빠른 곡이 나와요.",
+              "rootLabel": "일정 음악 비서"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "캘린더",
+                  "icon": "calendar",
+                  "children": [
+                    {
+                      "label": "일정 성격 분류"
+                    },
+                    {
+                      "label": "시간대별 재생 계획"
+                    },
+                    {
+                      "label": "이동 시간 맞춤 플레이리…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "음성인식",
+                  "icon": "mic",
+                  "children": [
+                    {
+                      "label": "말로 일정 추가"
+                    },
+                    {
+                      "label": "음성으로 곡 변경"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "스마트 스피커 연동"
+                    },
+                    {
+                      "label": "팀 공유 캘린더 음악"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "아침 준비가 바쁜 직장인"
+                    },
+                    {
+                      "label": "손이 자유롭지 않은 요리…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "음악",
+                  "icon": "sound",
+                  "children": [
+                    {
+                      "label": "분위기별 곡 추천"
+                    },
+                    {
+                      "label": "일정 시작 알림 음악"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 4613.686500000011,
+          "in": 40,
+          "out": 362,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "공원",
+              "에너지",
+              "공공 도서관"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "공원 걸음 에너지를 모아 도서관 야간 독서등을 켜는 캠페인",
+              "summary": "공원에서 걷고 뛴 만큼 발전 바닥판과 앱에 에너지가 쌓여요. 모인 에너지로 공공 도서관의 야간 독서등을 밝히고, 주민 기록을 공개해요.",
+              "rootLabel": "걸음 불빛 캠페인"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "공원",
+                  "icon": "tree",
+                  "children": [
+                    {
+                      "label": "발전 바닥판 산책로"
+                    },
+                    {
+                      "label": "운동 기구 연결"
+                    },
+                    {
+                      "label": "주민 걸음 챌린지"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "에너지",
+                  "icon": "bolt",
+                  "children": [
+                    {
+                      "label": "걸음 발전량 측정"
+                    },
+                    {
+                      "label": "독서등 전력 공급"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "도서관 간 전력 기부 대회"
+                    },
+                    {
+                      "label": "대출 도서와 걸음 연계"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "퇴근 후 산책하는 직장인"
+                    },
+                    {
+                      "label": "야간 자습하는 중학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "공공 도서관",
+                  "icon": "book",
+                  "children": [
+                    {
+                      "label": "야간 독서 공간"
+                    },
+                    {
+                      "label": "발전량 전광판"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 3902.522541000013,
+          "in": 35,
+          "out": 337,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "참깨",
+              "감자",
+              "라면"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "참깨 소스를 감자 전분 면에 비벼 먹는 고소한 비빔 라면",
+              "summary": "감자 전분으로 만든 쫄깃한 면에 볶은 참깨 소스를 더한 비빔 라면이에요. 끓인 뒤 소스만 비비면 되어서 간편하고 고소해요.",
+              "rootLabel": "참깨 감자 라면"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "참깨",
+                  "icon": "salt",
+                  "children": [
+                    {
+                      "label": "볶은 참깨 소스"
+                    },
+                    {
+                      "label": "참깨 토핑 가루"
+                    },
+                    {
+                      "label": "참기름 향 마무리"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "감자",
+                  "icon": "potato",
+                  "children": [
+                    {
+                      "label": "감자 전분 면"
+                    },
+                    {
+                      "label": "으깬 감자 토핑"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "비건 참깨 버전"
+                    },
+                    {
+                      "label": "편의점 컵 제품"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "자취하는 대학생"
+                    },
+                    {
+                      "label": "야식 즐기는 직장인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "라면",
+                  "icon": "bowl",
+                  "children": [
+                    {
+                      "label": "간편 비빔 조리"
+                    },
+                    {
+                      "label": "봉지 라면 형태"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 4613.894958000019,
+          "in": 38,
+          "out": 382,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "캘린더",
+              "일기",
+              "메모"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "캘린더 칸마다 하루 일기와 메모를 겹쳐 한 해를 되돌아보는 앱",
+              "summary": "일정 옆에 한 줄 메모를 남기면 밤에 그 메모를 모아 일기 초안을 만들어 줘요. 한 달이 지나면 캘린더가 감정 색으로 채워진 회고 지도가 돼요.",
+              "rootLabel": "메모 일기 캘린더"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "캘린더",
+                  "icon": "calendar",
+                  "children": [
+                    {
+                      "label": "감정 색 달력 보기"
+                    },
+                    {
+                      "label": "일정별 기분 태그"
+                    },
+                    {
+                      "label": "월말 회고 지도"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "일기",
+                  "icon": "book",
+                  "children": [
+                    {
+                      "label": "메모 기반 초안 생성"
+                    },
+                    {
+                      "label": "밤 아홉 시 한 줄 질문"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "작년 오늘 되돌아보기"
+                    },
+                    {
+                      "label": "친구와 일기 교환"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "일기가 매번 끊기는 직장인"
+                    },
+                    {
+                      "label": "시험 기간 공부 기록하는…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "메모",
+                  "icon": "note",
+                  "children": [
+                    {
+                      "label": "일정 옆 즉석 메모"
+                    },
+                    {
+                      "label": "음성 메모 받아쓰기"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 4898.004583000002,
+          "in": 40,
+          "out": 383,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "공원",
+              "장애인 이동권",
+              "기후"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "폭염·폭우 때 휠체어도 갈 수 있는 쉼터 공원길을 알려 주는 지도 캠페인",
+              "summary": "시민이 공원 길의 턱, 그늘, 비 가림 정보를 직접 제보해 기후 상황별 이동 가능 지도를 만들어요. 폭염이나 폭우 때 누구나 안전한 공원 경로를 찾을 수 있어요.",
+              "rootLabel": "기후 약자 공원길"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "공원",
+                  "icon": "tree",
+                  "children": [
+                    {
+                      "label": "그늘 쉼터 위치"
+                    },
+                    {
+                      "label": "휠체어 접근 동선"
+                    },
+                    {
+                      "label": "턱·경사 제보 지점"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "장애인 이동권",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "시민 제보 참여"
+                    },
+                    {
+                      "label": "당사자 현장 검증"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "지자체 공원 정비 연계"
+                    },
+                    {
+                      "label": "실시간 기상 알림 연동"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "휠체어 이용 노인"
+                    },
+                    {
+                      "label": "유모차 끄는 부모"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "기후",
+                  "icon": "thermometer",
+                  "children": [
+                    {
+                      "label": "폭염 시 그늘 경로"
+                    },
+                    {
+                      "label": "폭우 시 침수 우회로"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 4759.294667000009,
+          "in": 38,
+          "out": 371,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "시나몬",
+              "고추장",
+              "들기름"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "시나몬 고추장 들기름 소스를 얹어 굽는 달콤매콤 가래떡",
+              "summary": "들기름에 시나몬을 우려 고추장과 볶아 소스를 만들어요. 구운 가래떡에 발라 먹으면 달콤하고 매콤하고 고소한 간식이 돼요.",
+              "rootLabel": "시나몬 고추장 떡"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "시나몬",
+                  "icon": "cracker",
+                  "children": [
+                    {
+                      "label": "달콤한 향 내기"
+                    },
+                    {
+                      "label": "들기름에 우려 향 입히기"
+                    },
+                    {
+                      "label": "떡 위 가루 마무리"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "고추장",
+                  "icon": "garlic",
+                  "children": [
+                    {
+                      "label": "매콤한 소스 베이스"
+                    },
+                    {
+                      "label": "단맛과 균형 맞추기"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "소스 병 포장 상품화"
+                    },
+                    {
+                      "label": "겨울 한정 호떡 메뉴"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "야식을 찾는 직장인"
+                    },
+                    {
+                      "label": "새 간식을 찾는 분식집…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "들기름",
+                  "icon": "droplet",
+                  "children": [
+                    {
+                      "label": "고소한 코팅 역할"
+                    },
+                    {
+                      "label": "구울 때 겉면 바삭하게"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 4715.0138330000045,
+          "in": 40,
+          "out": 387,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "랭킹",
+              "날씨",
+              "가계부"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "날씨별 소비 패턴으로 절약 랭킹을 매기는 가계부 앱",
+              "summary": "비 오는 날, 더운 날 등 날씨마다 지출을 기록하고 같은 날씨에 가장 덜 쓴 사람을 랭킹으로 보여 줘요. 날씨 핑계 충동구매를 줄이는 재미를 줘요.",
+              "rootLabel": "날씨 절약 랭킹"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "랭킹",
+                  "icon": "trophy",
+                  "children": [
+                    {
+                      "label": "날씨별 절약왕 순위"
+                    },
+                    {
+                      "label": "친구끼리 주간 리그"
+                    },
+                    {
+                      "label": "절약 뱃지 보상"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "날씨",
+                  "icon": "cloudRain",
+                  "children": [
+                    {
+                      "label": "지출 시점 날씨 자동 기록"
+                    },
+                    {
+                      "label": "비 오는 날 배달 경고"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "날씨 예보 기반 예산 추천"
+                    },
+                    {
+                      "label": "지역별 절약 랭킹 대결"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "자취하는 사회초년생"
+                    },
+                    {
+                      "label": "배달 잦은 대학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "가계부",
+                  "icon": "book",
+                  "children": [
+                    {
+                      "label": "날씨 태그 지출 내역"
+                    },
+                    {
+                      "label": "날씨별 소비 리포트"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 4366.294832999993,
+          "in": 41,
+          "out": 399,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "미세먼지",
+              "1인가구",
+              "재활용"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "미세먼지 농도에 맞춰 1인가구 재활용 배출 시간을 조율하는 이웃 캠페인",
+              "summary": "미세먼지 나쁨 날엔 분리배출을 미루고 좋음 날엔 이웃과 함께 모아 내놓아요. 혼자 사는 사람들이 배출 당번을 나누고 실내 공기도 지켜요.",
+              "rootLabel": "맑은날 배출 캠페인"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "미세먼지",
+                  "icon": "cloudRain",
+                  "children": [
+                    {
+                      "label": "농도별 배출 신호등"
+                    },
+                    {
+                      "label": "나쁨 날 배출 미루기"
+                    },
+                    {
+                      "label": "좋음 날 모아 내놓기"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "1인가구",
+                  "icon": "person",
+                  "children": [
+                    {
+                      "label": "이웃 배출 당번제"
+                    },
+                    {
+                      "label": "혼자 사는 집 맞춤 소량…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "지자체 배출 앱 연동"
+                    },
+                    {
+                      "label": "공기질 센서 수거함 설치"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "원룸촌 자취 대학생"
+                    },
+                    {
+                      "label": "오피스텔 사는 직장인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "재활용",
+                  "icon": "leaf",
+                  "children": [
+                    {
+                      "label": "재활용품 포인트 적립"
+                    },
+                    {
+                      "label": "분리배출 요령 카드뉴스"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 5350.912291999994,
+          "in": 37,
+          "out": 383,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "고구마",
+              "바닐라",
+              "김치"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "김치 국물 소스를 곁들인 바닐라 군고구마 아이스크림",
+              "summary": "군고구마를 갈아 바닐라 아이스크림에 섞고 발효 김치 국물로 만든 새콤한 시럽을 뿌려요. 달콤함 뒤에 은은한 감칠맛이 남아 겨울 디저트로 먹기 좋아요.",
+              "rootLabel": "김치 고구마 아이스크림"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "고구마",
+                  "icon": "potato",
+                  "children": [
+                    {
+                      "label": "군고구마 페이스트"
+                    },
+                    {
+                      "label": "껍질 구운 칩 토핑"
+                    },
+                    {
+                      "label": "단맛 농도 조절"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "바닐라",
+                  "icon": "icecream",
+                  "children": [
+                    {
+                      "label": "바닐라빈 베이스"
+                    },
+                    {
+                      "label": "고구마 단맛 보완"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "김치 종류별 시즌 한정 맛"
+                    },
+                    {
+                      "label": "편의점 미니컵 출시"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "새로운 디저트를 찾는 2…"
+                    },
+                    {
+                      "label": "한식 퓨전 카페 사장님"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "김치",
+                  "icon": "jar",
+                  "children": [
+                    {
+                      "label": "김치 국물 시럽"
+                    },
+                    {
+                      "label": "잘게 다진 김치 칩"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "decode",
+      "samples": [
+        {
+          "ms": 10738.517457999988,
+          "in": 97,
+          "out": 1234,
+          "cache": 0,
+          "cacheWrite": 2186,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "프로그램 개발",
+            "mash": ".ㅇㅐ,ㅁㅎㅓㅅㄱㅣㅍ,ㄱㅠㄹㅛㅊ,.ㅂㅛㄷㅍ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅇㅐ",
+                "label": "애 · 애완동물"
+              },
+              {
+                "jamo": "ㄱㅠㄹ",
+                "label": "귤 · 껍질 까기"
+              },
+              {
+                "jamo": "ㅁㅎㅓ",
+                "label": "머 · 뭐?"
+              }
+            ],
+            "idea": {
+              "title": "코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미",
+              "summary": "에러가 나면 귤껍질 까듯 원인을 단계별로 보여 주고, '뭐?' 버튼으로 모르는 용어를 바로 풀어 줘요. 고친 버그는 애완 버그로 모여 키울 수 있어요.",
+              "rootLabel": "귤껍질 디버거"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "애 · 애완동물",
+                  "icon": "paw",
+                  "jamo": "ㅇㅐ",
+                  "children": [
+                    {
+                      "label": "고친 버그 수집"
+                    },
+                    {
+                      "label": "버그 키우기 도감"
+                    },
+                    {
+                      "label": "연속 해결 먹이"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "귤 · 껍질 까기",
+                  "icon": "citrus",
+                  "jamo": "ㄱㅠㄹ",
+                  "children": [
+                    {
+                      "label": "껍질 단계별 원인"
+                    },
+                    {
+                      "label": "알맹이 해결책"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "팀 버그 도감 공유"
+                    },
+                    {
+                      "label": "IDE 플러그인 확장"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "코딩 부트캠프 수강생"
+                    },
+                    {
+                      "label": "첫 취업한 신입 개발자"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "머 · 뭐?",
+                  "icon": "question",
+                  "jamo": "ㅁㅎㅓ",
+                  "children": [
+                    {
+                      "label": "뭐? 용어 풀이 버튼"
+                    },
+                    {
+                      "label": "되묻기 챗"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 10604.782624999993,
+          "in": 77,
+          "out": 1175,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "음식 개발",
+            "mash": ";ㄱㅔㅈㅛ;ㄴㅠ,ㅈㅑ,ㄱㅅㅑㅁ;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㄱㅔ",
+                "label": "게 · 게살 육수"
+              },
+              {
+                "jamo": "ㄴㅠ",
+                "label": "뉴 · 신메뉴"
+              },
+              {
+                "jamo": "ㅅㅑㅁ",
+                "label": "샘 · 샘물"
+              }
+            ],
+            "idea": {
+              "title": "샘물처럼 맑은 게 육수 신메뉴를 시험하고 기록하는 레시피 개발 앱",
+              "summary": "게살과 대체 재료, 물 종류를 바꿔 가며 육수를 만들고 맛과 맑기를 점수로 남겨요. 점수가 높은 조합은 신메뉴 후보로 자동 정리돼요.",
+              "rootLabel": "맑은 게 육수 개발"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "게 · 게살 육수",
+                  "icon": "bowl",
+                  "jamo": "ㄱㅔ",
+                  "children": [
+                    {
+                      "label": "식물성 게살 대체재"
+                    },
+                    {
+                      "label": "감칠맛 비율표"
+                    },
+                    {
+                      "label": "맑은 국물 레시피"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "뉴 · 신메뉴",
+                  "icon": "book",
+                  "jamo": "ㄴㅠ",
+                  "children": [
+                    {
+                      "label": "시식 평가 기록"
+                    },
+                    {
+                      "label": "메뉴 이름 후보"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "계절별 육수 추천"
+                    },
+                    {
+                      "label": "시식단 투표 기능"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "신메뉴 준비하는 식당 사장"
+                    },
+                    {
+                      "label": "레시피 연구하는 식품학과…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "샘 · 샘물",
+                  "icon": "droplet",
+                  "jamo": "ㅅㅑㅁ",
+                  "children": [
+                    {
+                      "label": "물 종류별 맛 비교"
+                    },
+                    {
+                      "label": "맑기 점수 측정"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 13484.108041,
+          "in": 84,
+          "out": 1421,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "공모전 주제",
+            "mash": "ㅂㅁㅌㅑㅊ.ㅇㅏㅇㅎㅣ,,ㄴㅛㅂㄹㅓ;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅇㅏㅇ",
+                "label": "앙 · 짖는 소리"
+              },
+              {
+                "jamo": "ㅎㅣ",
+                "label": "히 · 웃음"
+              },
+              {
+                "jamo": "ㄹㅓ",
+                "label": "러너 · 달리기"
+              }
+            ],
+            "idea": {
+              "title": "강아지 짖음과 웃음을 모아 산책 중 공모전 주제를 뽑는 앱",
+              "summary": "산책하며 강아지가 짖으면 소리 크기에 맞춰 공모전 주제 카드가 나와요. 함께 웃은 순간과 달린 코스가 쌓여 팀의 아이디어 지도가 돼요.",
+              "rootLabel": "멍멍 주제 뽑기 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "앙 · 짖는 소리",
+                  "icon": "sound",
+                  "jamo": "ㅇㅏㅇ",
+                  "children": [
+                    {
+                      "label": "짖음 소리 녹음"
+                    },
+                    {
+                      "label": "소리 크기 분석"
+                    },
+                    {
+                      "label": "주제 카드 뽑기"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "히 · 웃음",
+                  "icon": "star",
+                  "jamo": "ㅎㅣ",
+                  "children": [
+                    {
+                      "label": "웃음 감지 점수"
+                    },
+                    {
+                      "label": "재밌는 순간 저장"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "팀원 투표 기능"
+                    },
+                    {
+                      "label": "공모전 일정 연동"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "반려견과 산책하는 직장인"
+                    },
+                    {
+                      "label": "아이디어 막힌 공모전 준…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "러너 · 달리기",
+                  "icon": "route",
+                  "jamo": "ㄹㅓ",
+                  "children": [
+                    {
+                      "label": "산책 코스 기록"
+                    },
+                    {
+                      "label": "걸음 수 연동"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 9713.449458999996,
+          "in": 82,
+          "out": 1210,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "학교 축제",
+            "mash": ".ㄱㅔㄱㄱㅊㅜㄱ;ㅅㅗ;.ㅍㅛㅊㅔㅋ,;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㄱㅔ",
+                "label": "게 · 게걸음"
+              },
+              {
+                "jamo": "ㅅㅗ",
+                "label": "소 · 소 울음"
+              },
+              {
+                "jamo": "ㅊㅔㅋ",
+                "label": "체크 · 확인"
+              }
+            ],
+            "idea": {
+              "title": "게걸음과 소 울음 미션을 체크하며 부스를 도는 축제 스탬프 랠리",
+              "summary": "부스마다 게걸음으로 들어가거나 소 울음을 흉내 내는 짧은 미션을 해요. 성공하면 체크인이 찍히고, 다 모으면 경품을 받아요.",
+              "rootLabel": "게걸음 스탬프 랠리"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "게 · 게걸음",
+                  "icon": "route",
+                  "jamo": "ㄱㅔ",
+                  "children": [
+                    {
+                      "label": "옆으로만 걷는 구간"
+                    },
+                    {
+                      "label": "부스 사이 게걸음 경로"
+                    },
+                    {
+                      "label": "최고 속도 기록"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "소 · 소 울음",
+                  "icon": "sound",
+                  "jamo": "ㅅㅗ",
+                  "children": [
+                    {
+                      "label": "소 울음 흉내 미션"
+                    },
+                    {
+                      "label": "음량 측정 점수"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "반별 점수 대항전"
+                    },
+                    {
+                      "label": "축제 후 영상 모음"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "축제를 준비하는 학생회"
+                    },
+                    {
+                      "label": "부스를 운영하는 동아리원"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "체크 · 확인",
+                  "icon": "pin",
+                  "jamo": "ㅊㅔㅋ",
+                  "children": [
+                    {
+                      "label": "부스 QR 체크인"
+                    },
+                    {
+                      "label": "완주 스탬프판"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 6093.571292000037,
+          "in": 99,
+          "out": 463,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "동아리 홍보",
+            "mash": "..ㅍㅕㅌㅍㅏㄴㅋㅏㅂㅅㅍㅠㅌㅇㅕ;ㄴㅡㄱㅏ.ㅍ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅍㅏㄴ",
+                "label": "판 · 게시판·무대"
+              },
+              {
+                "jamo": "ㅋㅏㅂ",
+                "label": "캅 · 컵"
+              },
+              {
+                "jamo": "ㅌㅇㅕ",
+                "label": "텨 · 튀어"
+              }
+            ],
+            "idea": {
+              "title": "컵 슬리브에 동아리 소개와 입부 QR을 담아 학생 식당에서 나눠 주는…",
+              "summary": "학교 카페와 식당 컵에 동아리 슬리브를 끼워 드려요. 뒷면 QR로 판 투표를 하고, 튀어나오는 깜짝 공연 알림도 받을 수 있어요.",
+              "rootLabel": "컵 슬리브 홍보"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "판 · 게시판·무대",
+                  "icon": "flag",
+                  "jamo": "ㅍㅏㄴ",
+                  "children": [
+                    {
+                      "label": "동아리방 앞 게시판"
+                    },
+                    {
+                      "label": "계절별 포스터 교체"
+                    },
+                    {
+                      "label": "현장 투표 스티커"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "캅 · 컵",
+                  "icon": "cup",
+                  "jamo": "ㅋㅏㅂ",
+                  "children": [
+                    {
+                      "label": "컵 슬리브 홍보"
+                    },
+                    {
+                      "label": "입부 신청 QR"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "학과 간 연합 슬리브"
+                    },
+                    {
+                      "label": "공연 일정 자동 알림"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "신입생을 모으는 동아리…"
+                    },
+                    {
+                      "label": "학교 카페 아르바이트생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "텨 · 튀어",
+                  "icon": "bolt",
+                  "jamo": "ㅌㅇㅕ",
+                  "children": [
+                    {
+                      "label": "깜짝 공연 알림"
+                    },
+                    {
+                      "label": "즉석 체험 부스"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 12231.679166999995,
+          "in": 92,
+          "out": 1318,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "환경 캠페인",
+            "mash": "ㅂㅋㅗㅊㅠ;ㅅㅗ;;ㄹㅏㅍㅡㅎ;;ㅎㅗㅍㅓ;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅅㅗㄹㅏ",
+                "label": "소라 · 바다 소리"
+              },
+              {
+                "jamo": "ㅎㅗㅍㅓ",
+                "label": "호퍼 · 깔때기 통"
+              },
+              {
+                "jamo": "ㅏㅍㅡ",
+                "label": "아프 · 아픈 지구"
+              }
+            ],
+            "idea": {
+              "title": "쓰레기를 넣으면 아픈 바다의 소리를 들려주는 소라 모양 분리수거함",
+              "summary": "깔때기 모양 투입구에 쓰레기를 넣으면 소라 속에서 바다가 아파하는 소리가 나요. 분리배출을 올바르게 하면 소리가 점점 맑아져서 해변 캠페인에 쓸 수 있어요.",
+              "rootLabel": "소라 분리수거함"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "소라 · 바다 소리",
+                  "icon": "sound",
+                  "jamo": "ㅅㅗㄹㅏ",
+                  "children": [
+                    {
+                      "label": "귀에 대면 나오는 바다…"
+                    },
+                    {
+                      "label": "해변 쓰레기 알리는 음성"
+                    },
+                    {
+                      "label": "소리로 보는 오염 변화"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "호퍼 · 깔때기 통",
+                  "icon": "cube",
+                  "jamo": "ㅎㅗㅍㅓ",
+                  "children": [
+                    {
+                      "label": "쓰레기 넣는 깔때기 투입구"
+                    },
+                    {
+                      "label": "무게를 재는 분리수거함"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "지역별 바다 상태 지도"
+                    },
+                    {
+                      "label": "학교 간 분리배출 대결"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "해변 정화 활동 봉사자"
+                    },
+                    {
+                      "label": "소풍 온 초등학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "아프 · 아픈 지구",
+                  "icon": "thermometer",
+                  "jamo": "ㅏㅍㅡ",
+                  "children": [
+                    {
+                      "label": "바다 오염도를 아픔으로…"
+                    },
+                    {
+                      "label": "수치를 증상 안내문으로…"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 9823.665833999985,
+          "in": 74,
+          "out": 1080,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "편의점 신메뉴",
+            "mash": ";;ㄹㅓ.ㅎㅛ,;ㅊㅡ.ㅊㅓㅊ;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅊㅓㅊ",
+                "label": "첫 · 첫 맛"
+              },
+              {
+                "jamo": "ㅎㅛ",
+                "label": "효 · 효도"
+              },
+              {
+                "jamo": "ㄹㅓ",
+                "label": "러 · 러닝"
+              }
+            ],
+            "idea": {
+              "title": "러닝 완주 인증으로 신메뉴 첫 맛을 부모님께 보내는 서비스",
+              "summary": "러닝 코스 중간의 편의점에서 신메뉴를 첫 주에 맛보고 완주를 인증하면, 같은 메뉴가 부모님 댁으로 배송돼요. 부모님은 맛 후기를 영상으로 답해요.",
+              "rootLabel": "러닝 효도 신메뉴"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "첫 · 첫 맛",
+                  "icon": "star",
+                  "jamo": "ㅊㅓㅊ",
+                  "children": [
+                    {
+                      "label": "출시 첫 주 한정"
+                    },
+                    {
+                      "label": "첫 맛 평가 투표"
+                    },
+                    {
+                      "label": "첫 구매 인증"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "효 · 효도",
+                  "icon": "house",
+                  "jamo": "ㅎㅛ",
+                  "children": [
+                    {
+                      "label": "부모님 택배 발송"
+                    },
+                    {
+                      "label": "맛 후기 영상 편지"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "지역 러닝 크루 연계"
+                    },
+                    {
+                      "label": "부모님 취향 추천 기능"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "주말 러닝 크루 직장인"
+                    },
+                    {
+                      "label": "멀리 사는 부모님을 둔…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "러 · 러닝",
+                  "icon": "route",
+                  "jamo": "ㄹㅓ",
+                  "children": [
+                    {
+                      "label": "러닝 코스 매장 지도"
+                    },
+                    {
+                      "label": "완주 인증 쿠폰"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 6114.884582999977,
+          "in": 83,
+          "out": 451,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "시험 공부 앱",
+            "mash": ";.ㅌㅜ;ㄷㅣㄴ,ㅇㅐ;ㅂㅡㄷㅐ;ㅇ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅌㅜ",
+                "label": "투 · 던지기"
+              },
+              {
+                "jamo": "ㅇㅐ",
+                "label": "애 · 아이"
+              },
+              {
+                "jamo": "ㅂㅡㄷㅐ",
+                "label": "부대 · 군대"
+              }
+            ],
+            "idea": {
+              "title": "투표로 난이도를 정하고 공부할수록 캐릭터가 자라는 스터디 부대 앱",
+              "summary": "친구들과 부대를 만들어 문제 난이도를 투표로 정해요. 모두 풀면 부대 아기 캐릭터가 자라고, 한 명이라도 빠지면 성장이 멈춰요.",
+              "rootLabel": "스터디 부대 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "투 · 던지기",
+                  "icon": "flag",
+                  "jamo": "ㅌㅜ",
+                  "children": [
+                    {
+                      "label": "투표로 문제 난이도 정하기"
+                    },
+                    {
+                      "label": "오답 투표 결과 공개"
+                    },
+                    {
+                      "label": "친구 투표 대결"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "애 · 아이",
+                  "icon": "paw",
+                  "jamo": "ㅇㅐ",
+                  "children": [
+                    {
+                      "label": "아기 캐릭터 키우기"
+                    },
+                    {
+                      "label": "오답 시 캐릭터 성장 멈춤"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "과목별 부대 대항전"
+                    },
+                    {
+                      "label": "캐릭터 진화 도감"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "같이 공부하는 수험생 친…"
+                    },
+                    {
+                      "label": "학원 반 단위 학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "부대 · 군대",
+                  "icon": "users",
+                  "jamo": "ㅂㅡㄷㅐ",
+                  "children": [
+                    {
+                      "label": "스터디 부대 편성"
+                    },
+                    {
+                      "label": "부대원 출석 점호"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 5739.516583999968,
+          "in": 90,
+          "out": 442,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "반려동물",
+            "mash": "ㄱㅁㅎㅕㄱㅐ;ㅋㅔㄱ,ㅅㅇㅑㅎㅕㄷㅌㅍㅏ;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅅㅇㅑ",
+                "label": "샤 · 샤워"
+              },
+              {
+                "jamo": "ㅋㅔㄱ",
+                "label": "켁 · 사레"
+              },
+              {
+                "jamo": "ㅕㄷㅌㅍㅏ",
+                "label": "파 · 대파"
+              }
+            ],
+            "idea": {
+              "title": "반려동물 샤워 기록과 기침 소리, 위험 음식을 함께 살피는 건강 앱",
+              "summary": "샤워 주기를 기록하고 켁켁거리는 기침 소리를 녹음해 변화를 보여 줘요. 대파 같은 위험 음식을 먹었을 때는 바로 경고해 줘요.",
+              "rootLabel": "켁켁 건강 일지"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "샤 · 샤워",
+                  "icon": "droplet",
+                  "jamo": "ㅅㅇㅑ",
+                  "children": [
+                    {
+                      "label": "목욕 주기 기록"
+                    },
+                    {
+                      "label": "샴푸 잔량 알림"
+                    },
+                    {
+                      "label": "물 온도 체크"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "켁 · 사레",
+                  "icon": "sound",
+                  "jamo": "ㅋㅔㄱ",
+                  "children": [
+                    {
+                      "label": "기침 소리 녹음"
+                    },
+                    {
+                      "label": "빈도 변화 그래프"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "수의사 상담 연결"
+                    },
+                    {
+                      "label": "품종별 위험 알림"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "노령견을 돌보는 보호자"
+                    },
+                    {
+                      "label": "고양이 두 마리 집사"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "파 · 대파",
+                  "icon": "garlic",
+                  "jamo": "ㅕㄷㅌㅍㅏ",
+                  "children": [
+                    {
+                      "label": "위험 음식 사전"
+                    },
+                    {
+                      "label": "급식 실수 경고"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 14337.062584,
+          "in": 95,
+          "out": 1535,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "지역 시장",
+            "mash": "..ㅊㅗㄴㅔㅂ;.ㄴㅜㅅㅊㅛ;ㅋㅛㄹㅕ;,ㅂㅛㅌ.;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅊㅗ",
+                "label": "초 · 촛불, 초읽기"
+              },
+              {
+                "jamo": "ㅋㅛㄹ",
+                "label": "콜 · 호출"
+              },
+              {
+                "jamo": "ㅂㅛㅌ",
+                "label": "봇 · 챗봇"
+              }
+            ],
+            "idea": {
+              "title": "마감 촛불 타이머와 배달 콜을 챗봇으로 묶은 시장 앱",
+              "summary": "가게마다 마감 시간이 다가오면 촛불이 줄어드는 타이머가 떨이 시작을 알려 줘요. 손님은 봇에게 재고를 묻고 콜 버튼으로 동네 배달을 부를 수 있어요.",
+              "rootLabel": "촛불 떨이 시장봇"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "초 · 촛불, 초읽기",
+                  "icon": "clock",
+                  "jamo": "ㅊㅗ",
+                  "children": [
+                    {
+                      "label": "마감 카운트다운"
+                    },
+                    {
+                      "label": "촛불 켜진 가게 표시"
+                    },
+                    {
+                      "label": "떨이 시작 알림"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "콜 · 호출",
+                  "icon": "bell",
+                  "jamo": "ㅋㅛㄹ",
+                  "children": [
+                    {
+                      "label": "장바구니 배달 콜"
+                    },
+                    {
+                      "label": "상인 호출 버튼"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "전통시장 상품권 연동"
+                    },
+                    {
+                      "label": "상인용 음성 등록"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "퇴근길에 장 보는 직장인"
+                    },
+                    {
+                      "label": "거동이 불편한 동네 어르신"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "봇 · 챗봇",
+                  "icon": "message",
+                  "jamo": "ㅂㅛㅌ",
+                  "children": [
+                    {
+                      "label": "재고 답변 봇"
+                    },
+                    {
+                      "label": "흥정 도우미 봇"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "task": "combo",
+      "samples": [
+        {
+          "ms": 7193.034791999962,
+          "in": 37,
+          "out": 373,
+          "cache": 0,
+          "cacheWrite": 1866,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "오트밀",
+              "떡",
+              "마늘"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "오트밀 반죽에 흑마늘을 넣어 구운 아침 대용 구운 떡",
+              "summary": "오트밀을 섞은 쌀 반죽에 달큰한 흑마늘 조청을 채워 구운 떡이에요. 전자레인지에 20초 데우면 쫀득하고 든든한 아침 한 끼가 돼요.",
+              "rootLabel": "흑마늘 오트 구운떡"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "오트밀",
+                  "icon": "bowl",
+                  "children": [
+                    {
+                      "label": "쌀가루와 귀리 반반"
+                    },
+                    {
+                      "label": "식이섬유 든든함"
+                    },
+                    {
+                      "label": "고소한 귀리 식감"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "떡",
+                  "icon": "cube",
+                  "children": [
+                    {
+                      "label": "쫀득한 구운떡 모양"
+                    },
+                    {
+                      "label": "한입 크기 소포장"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "꿀마늘 디저트 버전"
+                    },
+                    {
+                      "label": "편의점 냉동 간편식"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "아침 거르는 직장인"
+                    },
+                    {
+                      "label": "운동 후 간식 찾는 사람"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "마늘",
+                  "icon": "garlic",
+                  "children": [
+                    {
+                      "label": "흑마늘 조청 소"
+                    },
+                    {
+                      "label": "알싸함 줄인 숙성"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 8392.09375,
+          "in": 39,
+          "out": 347,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "위젯",
+              "알림",
+              "스캐너"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "영수증을 스캔해 유통기한을 위젯으로 띄우고 알려 주는 앱",
+              "summary": "장 본 영수증을 스캔하면 식재료별 유통기한이 홈 화면 위젯에 줄 서요. 임박한 재료는 알림으로 레시피와 함께 알려 줘요.",
+              "rootLabel": "냉장고 유통기한 위젯"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "위젯",
+                  "icon": "cube",
+                  "children": [
+                    {
+                      "label": "임박 순 재료 목록"
+                    },
+                    {
+                      "label": "남은 일수 색상 표시"
+                    },
+                    {
+                      "label": "한 번 눌러 소비 처리"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "알림",
+                  "icon": "bell",
+                  "children": [
+                    {
+                      "label": "임박 재료 레시피 추천"
+                    },
+                    {
+                      "label": "장보기 전 재고 알림"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "가족 냉장고 공유"
+                    },
+                    {
+                      "label": "음식물 절약 통계"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "자취하는 직장인"
+                    },
+                    {
+                      "label": "장보기 담당 부모"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "스캐너",
+                  "icon": "camera",
+                  "children": [
+                    {
+                      "label": "영수증 품목 인식"
+                    },
+                    {
+                      "label": "바코드 유통기한 판독"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 5970.743041000038,
+          "in": 43,
+          "out": 375,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "저출생",
+              "장애인 이동권",
+              "전통시장"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "유모차와 휠체어가 함께 다니는 무장애 전통시장 길 만들기 캠페인",
+              "summary": "유모차 부모와 휠체어 이용자가 함께 시장을 걸으며 턱과 좁은 통로를 지도에 기록해요. 개선된 점포엔 '같이 가게' 인증을 달아 아이 키우기 좋은 동네 시장을 만들어요.",
+              "rootLabel": "같이 가게 시장길"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "저출생",
+                  "icon": "balloon",
+                  "children": [
+                    {
+                      "label": "유모차 부모 동행단"
+                    },
+                    {
+                      "label": "아이 쉼터·수유 공간"
+                    },
+                    {
+                      "label": "가족 단골 할인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "장애인 이동권",
+                  "icon": "route",
+                  "children": [
+                    {
+                      "label": "턱·통로 장벽 지도"
+                    },
+                    {
+                      "label": "경사로 설치 지원"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "전국 시장 지도 확산"
+                    },
+                    {
+                      "label": "지자체 예산 연계"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "유모차 끄는 초보 부모"
+                    },
+                    {
+                      "label": "휠체어로 장 보는 주민"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "전통시장",
+                  "icon": "store",
+                  "children": [
+                    {
+                      "label": "같이 가게 인증 점포"
+                    },
+                    {
+                      "label": "상인 환대 교육"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 13339.52908300003,
+          "in": 37,
+          "out": 382,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "치즈",
+              "요거트",
+              "녹차"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "녹차 요거트를 굳혀 치즈처럼 썰어 먹는 디저트 치즈",
+              "summary": "녹차 가루를 섞은 요거트를 하룻밤 물기를 빼 치즈처럼 단단하게 만들어요. 크래커에 올리거나 꿀을 뿌려 간식으로 썰어 먹어요.",
+              "rootLabel": "녹차 요거트 치즈"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "치즈",
+                  "icon": "cheese",
+                  "children": [
+                    {
+                      "label": "썰리는 단단한 식감"
+                    },
+                    {
+                      "label": "크래커 페어링 플레이트"
+                    },
+                    {
+                      "label": "숙성 기간별 맛 차이"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "요거트",
+                  "icon": "cup",
+                  "children": [
+                    {
+                      "label": "하룻밤 물빼기 공정"
+                    },
+                    {
+                      "label": "새콤한 유산균 베이스"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "유자·흑임자 맛 확장"
+                    },
+                    {
+                      "label": "카페 디저트 납품"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "와인 대신 차 즐기는 직…"
+                    },
+                    {
+                      "label": "저당 간식 찾는 다이어터"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "녹차",
+                  "icon": "leaf",
+                  "children": [
+                    {
+                      "label": "말차 가루 마블링"
+                    },
+                    {
+                      "label": "쌉쌀함과 꿀 조합"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 7019.514790999994,
+          "in": 38,
+          "out": 380,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "알람",
+              "캘린더",
+              "위치"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "일정 장소까지 이동시간을 계산해 알람 시각을 바꿔 주는 앱",
+              "summary": "캘린더 일정의 장소와 지금 내 위치를 비교해, 교통 상황에 맞춰 출발 알람 시각을 알아서 앞당기거나 늦춰 줘요. 늦잠 대신 딱 맞는 시간에 깨워 줘요.",
+              "rootLabel": "움직이는 알람 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "알람",
+                  "icon": "bell",
+                  "children": [
+                    {
+                      "label": "출발 시각 자동 조정"
+                    },
+                    {
+                      "label": "단계별 준비 알람"
+                    },
+                    {
+                      "label": "지각 위험 경고음"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "캘린더",
+                  "icon": "calendar",
+                  "children": [
+                    {
+                      "label": "일정 장소 자동 추출"
+                    },
+                    {
+                      "label": "다음 일정 연쇄 계산"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "약속 상대와 위치 공유"
+                    },
+                    {
+                      "label": "날씨 반영 이동시간"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "외근 많은 영업사원"
+                    },
+                    {
+                      "label": "등교 잦게 늦는 대학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "위치",
+                  "icon": "pin",
+                  "children": [
+                    {
+                      "label": "현재 위치 실시간 확인"
+                    },
+                    {
+                      "label": "도착 예상 시간 계산"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 6057.621249999967,
+          "in": 46,
+          "out": 404,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "미세먼지",
+              "공공 도서관",
+              "디지털 격차"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "미세먼지 나쁜 날 도서관을 디지털 배움 쉼터로 여는 캠페인",
+              "summary": "미세먼지가 심한 날이면 공공 도서관이 공기 맑은 쉼터가 되고, 그곳에서 어르신께 스마트폰으로 대기 정보를 보는 법을 알려 드려요. 바깥 활동이 막힌 날을 배움의 날로 바꿔요.",
+              "rootLabel": "맑은숨 디지털 쉼터"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "미세먼지",
+                  "icon": "cloudRain",
+                  "children": [
+                    {
+                      "label": "나쁨 예보 시 자동 개관"
+                    },
+                    {
+                      "label": "실내 공기질 전광판"
+                    },
+                    {
+                      "label": "마스크 나눔 코너"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "공공 도서관",
+                  "icon": "book",
+                  "children": [
+                    {
+                      "label": "열람실 속 배움 부스"
+                    },
+                    {
+                      "label": "사서와 청소년 멘토단"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "복지관·주민센터 확대"
+                    },
+                    {
+                      "label": "폭염·한파 쉼터 연계"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "홀로 사는 어르신"
+                    },
+                    {
+                      "label": "봉사 시간 찾는 고등학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "디지털 격차",
+                  "icon": "link",
+                  "children": [
+                    {
+                      "label": "대기질 앱 사용 교실"
+                    },
+                    {
+                      "label": "키오스크 연습 체험"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 8010.0297919999575,
+          "in": 39,
+          "out": 401,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "고추장",
+              "레몬",
+              "초콜릿"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "고추장 카카오 반죽에 레몬 껍질을 더한 매콤 상큼 브라우니",
+              "summary": "고추장의 감칠맛 나는 매운맛을 다크 초콜릿 반죽에 섞고, 레몬 글레이즈로 마무리해요. 한입마다 달고 맵고 상큼한 맛이 차례로 퍼져요.",
+              "rootLabel": "매콤 레몬 브라우니"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "고추장",
+                  "icon": "jar",
+                  "children": [
+                    {
+                      "label": "반죽 속 고추장 페이스트"
+                    },
+                    {
+                      "label": "맵기 단계 선택"
+                    },
+                    {
+                      "label": "발효 감칠맛 강조"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "레몬",
+                  "icon": "citrus",
+                  "children": [
+                    {
+                      "label": "레몬 제스트 글레이즈"
+                    },
+                    {
+                      "label": "매운맛 씻어 주는 산미"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "한국 디저트 선물세트"
+                    },
+                    {
+                      "label": "매운맛 초콜릿 바 출시"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "매운 디저트 좋아하는 직…"
+                    },
+                    {
+                      "label": "한국 맛 찾는 외국인 관…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "초콜릿",
+                  "icon": "bar",
+                  "children": [
+                    {
+                      "label": "70% 다크 초콜릿 베이스"
+                    },
+                    {
+                      "label": "꾸덕한 브라우니 식감"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 7013.532833999954,
+          "in": 37,
+          "out": 399,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "번역",
+              "알람",
+              "채팅"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "외국 친구와 채팅하며 그 나라 말로 깨워 주는 번역 알람 앱",
+              "summary": "외국 친구와 나눈 채팅 문장을 번역해 두었다가, 아침 알람 때 친구 목소리 톤의 외국어 문장으로 깨워 줘요. 정답 뜻을 맞혀야 알람이 꺼져요.",
+              "rootLabel": "번역 채팅 알람"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "번역",
+                  "icon": "globe",
+                  "children": [
+                    {
+                      "label": "채팅 문장 자동 번역"
+                    },
+                    {
+                      "label": "외국어 뜻 맞히기 퀴즈"
+                    },
+                    {
+                      "label": "원문·번역 함께 보기"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "알람",
+                  "icon": "bell",
+                  "children": [
+                    {
+                      "label": "퀴즈 풀어야 꺼지는 알람"
+                    },
+                    {
+                      "label": "친구 녹음 음성 알람"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "언어 교환 스터디 모드"
+                    },
+                    {
+                      "label": "시차 맞춤 모닝콜 교환"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "아침잠 많은 어학 준비생"
+                    },
+                    {
+                      "label": "해외 펜팔 하는 대학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "채팅",
+                  "icon": "message",
+                  "children": [
+                    {
+                      "label": "외국 친구 매칭 채팅"
+                    },
+                    {
+                      "label": "대화 속 표현 저장"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 6860.040249999962,
+          "in": 40,
+          "out": 370,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "농촌",
+              "지역축제",
+              "1인가구"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "1인가구가 농촌 축제 준비를 함께하며 한 철 살아보는 캠페인",
+              "summary": "도시의 1인가구가 농촌 마을에 2주간 머물며 지역축제 준비를 돕고, 축제 날엔 직접 부스를 운영해요. 마을은 일손을 얻고, 참가자는 혼밥 대신 함께 먹는 이웃을 얻어요.",
+              "rootLabel": "축제 일손 한철살이"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "농촌",
+                  "icon": "leaf",
+                  "children": [
+                    {
+                      "label": "빈집 활용 숙소"
+                    },
+                    {
+                      "label": "어르신 농사 멘토"
+                    },
+                    {
+                      "label": "마을 공동 밥상"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "지역축제",
+                  "icon": "balloon",
+                  "children": [
+                    {
+                      "label": "축제 준비 일손"
+                    },
+                    {
+                      "label": "참가자 운영 부스"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "계절별 축제 순회"
+                    },
+                    {
+                      "label": "귀촌 체험 연계"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "번아웃 온 직장인"
+                    },
+                    {
+                      "label": "인구 줄어든 마을"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "1인가구",
+                  "icon": "person",
+                  "children": [
+                    {
+                      "label": "혼자 신청 가능"
+                    },
+                    {
+                      "label": "축제 뒤 이웃 모임"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 5653.922291999974,
+          "in": 36,
+          "out": 376,
+          "cache": 1866,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "레몬",
+              "단호박",
+              "버터"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "레몬 버터로 굽고 상큼하게 마무리한 단호박 디저트 타르트",
+              "summary": "구운 단호박 필링에 브라운 버터의 고소함을 더하고, 레몬 커드를 얇게 올려 달콤함을 산뜻하게 잡아줘요. 가을 카페 시즌 메뉴로 내기 좋아요.",
+              "rootLabel": "레몬 단호박 타르트"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "레몬",
+                  "icon": "citrus",
+                  "children": [
+                    {
+                      "label": "레몬 커드 상층"
+                    },
+                    {
+                      "label": "레몬 제스트 크럼블"
+                    },
+                    {
+                      "label": "단맛 균형 산미"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "단호박",
+                  "icon": "potato",
+                  "children": [
+                    {
+                      "label": "구운 단호박 필링"
+                    },
+                    {
+                      "label": "단호박 퓌레 반죽"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "한입 미니 타르트"
+                    },
+                    {
+                      "label": "레몬 단호박 아이스크림"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "가을 메뉴 찾는 카페 사장"
+                    },
+                    {
+                      "label": "선물용 디저트 찾는 직장인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "버터",
+                  "icon": "cheese",
+                  "children": [
+                    {
+                      "label": "브라운 버터 풍미"
+                    },
+                    {
+                      "label": "버터 사블레 크러스트"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "task": "decode",
+      "samples": [
+        {
+          "ms": 7785.739459000004,
+          "in": 92,
+          "out": 469,
+          "cache": 0,
+          "cacheWrite": 2186,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "프로그램 개발",
+            "mash": "ㅋㅈㅔㅊㅊㅑㄱㅋㅐ;ㅎㅕㅍㅂㅜㄴ.,ㅁㅔ;,"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅊㅑㄱ",
+                "label": "착 · 착 달라붙기"
+              },
+              {
+                "jamo": "ㅂㅜㄴ",
+                "label": "분 · 시간 단위"
+              },
+              {
+                "jamo": "ㅁㅔ",
+                "label": "메 · 염소 울음"
+              }
+            ],
+            "idea": {
+              "title": "10분 넘게 막힌 코드 줄에 착 붙어 우는 염소 도우미",
+              "summary": "같은 에러 줄에서 10분 이상 머물면 염소가 그 줄에 착 붙어 '메에' 울며 쉬거나 질문하라고 알려 줘요. 해결하면 걸린 시간을 기록해 회고에 써요.",
+              "rootLabel": "막힘 알림 염소"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "착 · 착 달라붙기",
+                  "icon": "link",
+                  "jamo": "ㅊㅑㄱ",
+                  "children": [
+                    {
+                      "label": "커서 따라붙는 도우미"
+                    },
+                    {
+                      "label": "에러 줄에 착 붙는 메모"
+                    },
+                    {
+                      "label": "함수별 스티커 태그"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "분 · 시간 단위",
+                  "icon": "clock",
+                  "jamo": "ㅂㅜㄴ",
+                  "children": [
+                    {
+                      "label": "버그별 소요 분 기록"
+                    },
+                    {
+                      "label": "10분 막힘 경고"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "팀원 막힘 지도 공유"
+                    },
+                    {
+                      "label": "막힘 패턴 통계 리포트"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "혼자 공부하는 입문 개발자"
+                    },
+                    {
+                      "label": "코딩 수업 담당 강사"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "메 · 염소 울음",
+                  "icon": "paw",
+                  "jamo": "ㅁㅔ",
+                  "children": [
+                    {
+                      "label": "막히면 우는 염소"
+                    },
+                    {
+                      "label": "해결 시 염소 춤"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 14493.658791000023,
+          "in": 78,
+          "out": 877,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "음식 개발",
+            "mash": "ㅍㄹㅠ..ㄷㅏㅊㄹㅡㅊㅊ.ㅇㅓㅂㅅ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅇㅓㅂㅅ",
+                "label": "없 · 빼기"
+              },
+              {
+                "jamo": "ㄷㅏ",
+                "label": "다 · 전부 담기"
+              },
+              {
+                "jamo": "ㅍㄹㅠ",
+                "label": "플루 · 감기"
+              }
+            ],
+            "idea": {
+              "title": "감기 증상에 맞춰 빼고 담는 맞춤 회복 국물 키트",
+              "summary": "목·코·몸살 증상을 고르면 자극 성분은 빼고 필요한 영양은 다 담은 국물 큐브 조합을 받아요. 뜨거운 물만 부으면 바로 먹어요.",
+              "rootLabel": "감기 회복 국물 키트"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "없 · 빼기",
+                  "icon": "shield",
+                  "jamo": "ㅇㅓㅂㅅ",
+                  "children": [
+                    {
+                      "label": "알레르기 성분 제외"
+                    },
+                    {
+                      "label": "자극 향신료 빼기"
+                    },
+                    {
+                      "label": "첨가물 없는 육수"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "다 · 전부 담기",
+                  "icon": "bowl",
+                  "jamo": "ㄷㅏ",
+                  "children": [
+                    {
+                      "label": "한 그릇 영양 설계"
+                    },
+                    {
+                      "label": "건더기 동결건조 큐브"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "계절별 한정 레시피"
+                    },
+                    {
+                      "label": "약국 편의점 입점"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "자취하는 직장인"
+                    },
+                    {
+                      "label": "아픈 아이 둔 부모"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "플루 · 감기",
+                  "icon": "thermometer",
+                  "jamo": "ㅍㄹㅠ",
+                  "children": [
+                    {
+                      "label": "목감기용 생강 배합"
+                    },
+                    {
+                      "label": "코감기용 따뜻한 향"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 7168.124708999996,
+          "in": 91,
+          "out": 514,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "공모전 주제",
+            "mash": ".ㄱㅅㅗㅁㅔㅅ,ㄴㅏㄹㅏㅇ,;ㅋㅡㄷㅌㅛㄹ,"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅅㅗㅁㅔㅅ",
+                "label": "소멧 · 솜 메시지"
+              },
+              {
+                "jamo": "ㄴㅏㄹㅏ",
+                "label": "나라 · 지역"
+              },
+              {
+                "jamo": "ㅋㅡㄷ",
+                "label": "큳 · 크다·킥"
+              }
+            ],
+            "idea": {
+              "title": "동네 사람들이 남긴 솜털 쪽지를 모아 공모전 주제로 키우는 지도",
+              "summary": "주민이 동네 지도에 가벼운 불편이나 바람을 한 줄 쪽지로 남기면, 비슷한 쪽지가 뭉쳐 커지며 공모전 주제로 추천돼요. 주최 측은 진짜 필요한 주제를 골라 쓸 수 있어요.",
+              "rootLabel": "솜쪽지 주제 지도"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "소멧 · 솜 메시지",
+                  "icon": "message",
+                  "jamo": "ㅅㅗㅁㅔㅅ",
+                  "children": [
+                    {
+                      "label": "솜처럼 가벼운 한줄 제안"
+                    },
+                    {
+                      "label": "익명 아이디어 쪽지"
+                    },
+                    {
+                      "label": "부드러운 피드백 문화"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "나라 · 지역",
+                  "icon": "globe",
+                  "jamo": "ㄴㅏㄹㅏ",
+                  "children": [
+                    {
+                      "label": "지역 문제 주제 지도"
+                    },
+                    {
+                      "label": "나라별 공모전 비교"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "학교 공모전 연동"
+                    },
+                    {
+                      "label": "주제별 수상작 아카이브"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "공모전 기획 공무원"
+                    },
+                    {
+                      "label": "주제 찾는 대학생 팀"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "큳 · 크다·킥",
+                  "icon": "bolt",
+                  "jamo": "ㅋㅡㄷ",
+                  "children": [
+                    {
+                      "label": "작은 쪽지를 큰 주제로"
+                    },
+                    {
+                      "label": "인기 쪽지 킥 투표"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 6146.839208999998,
+          "in": 83,
+          "out": 443,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "학교 축제",
+            "mash": ";ㅋㅔㅁㅜㅎㄱㅂㅜㅍ,ㄹㅐ;ㅁㅊㅡㅅ,"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅋㅔㅁㅜ",
+                "label": "케무 · 연기"
+              },
+              {
+                "jamo": "ㅂㅜㅍ",
+                "label": "부풀 · 풍선"
+              },
+              {
+                "jamo": "ㄹㅐ",
+                "label": "래 · 노래"
+              }
+            ],
+            "idea": {
+              "title": "반별 응원 노래 크기만큼 풍선이 부풀고 연기가 터지는 축제 무대",
+              "summary": "반 친구들이 응원가를 부르면 마이크 음량만큼 대형 풍선이 부풀어요. 가장 먼저 터뜨린 반 무대에는 연기 효과가 피어올라요.",
+              "rootLabel": "응원가 풍선 대결"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "케무 · 연기",
+                  "icon": "balloon",
+                  "jamo": "ㅋㅔㅁㅜ",
+                  "children": [
+                    {
+                      "label": "안개 연출 포토존"
+                    },
+                    {
+                      "label": "연기 속 숨은 보물"
+                    },
+                    {
+                      "label": "무대 등장 효과"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "부풀 · 풍선",
+                  "icon": "cube",
+                  "jamo": "ㅂㅜㅍ",
+                  "children": [
+                    {
+                      "label": "부푸는 반 깃발 풍선"
+                    },
+                    {
+                      "label": "응원 소리로 부풀기"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "실시간 반별 순위판"
+                    },
+                    {
+                      "label": "졸업 앨범 영상 기록"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "축제 준비 학생회"
+                    },
+                    {
+                      "label": "반 대항 응원 단장"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "래 · 노래",
+                  "icon": "mic",
+                  "jamo": "ㄹㅐ",
+                  "children": [
+                    {
+                      "label": "반별 응원가 녹음"
+                    },
+                    {
+                      "label": "노래 점수 랭킹"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 11928.862000000023,
+          "in": 71,
+          "out": 1069,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "동아리 홍보",
+            "mash": ".,ㅈㅐ;ㅅㅕ,ㄱㅏ;ㅍㅡㅌ,"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅈㅐ",
+                "label": "재 · 다시 재생"
+              },
+              {
+                "jamo": "ㅅㅕ",
+                "label": "셔 · 셔터"
+              },
+              {
+                "jamo": "ㅍㅡㅌ",
+                "label": "픗 · 풋프린트"
+              }
+            ],
+            "idea": {
+              "title": "캠퍼스 발자국 QR을 따라가며 동아리 활동 장면을 재생하는 홍보 지도",
+              "summary": "동아리가 활동하던 자리마다 발자국 스티커를 붙여요. 신입생이 QR을 찍으면 그 자리에서 찍은 활동 영상이 재생되고, 끝까지 따라가면 동아리방에 도착해요.",
+              "rootLabel": "동아리 발자국 지도"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "재 · 다시 재생",
+                  "icon": "sound",
+                  "jamo": "ㅈㅐ",
+                  "children": [
+                    {
+                      "label": "활동 순간 짧은 재생"
+                    },
+                    {
+                      "label": "QR 찍으면 영상 재생"
+                    },
+                    {
+                      "label": "지난 공연 다시 보기"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "셔 · 셔터",
+                  "icon": "camera",
+                  "jamo": "ㅅㅕ",
+                  "children": [
+                    {
+                      "label": "부원이 찍는 셔터 기록"
+                    },
+                    {
+                      "label": "신입 인증샷 미션"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "축제 기간 스탬프 투어"
+                    },
+                    {
+                      "label": "동아리 연합 발자국 코스"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "동아리 고르는 신입생"
+                    },
+                    {
+                      "label": "부원 모집하는 동아리 회장"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "픗 · 풋프린트",
+                  "icon": "paw",
+                  "jamo": "ㅍㅡㅌ",
+                  "children": [
+                    {
+                      "label": "캠퍼스 발자국 스티커"
+                    },
+                    {
+                      "label": "발자국 따라가기 지도"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 18631.403166000033,
+          "in": 92,
+          "out": 1020,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "환경 캠페인",
+            "mash": ".,ㅁㅔ,,ㅌㅛㅂㅕㅍㅎㄷㅓㄴ;ㄷㅡㅍㅡ.ㅈ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㄷㅓㄴ",
+                "label": "던 · 던지기"
+              },
+              {
+                "jamo": "ㅌㅛㅂㅕ",
+                "label": "툐벼 · 투표"
+              },
+              {
+                "jamo": "ㅁㅔ",
+                "label": "메 · 메아리"
+              }
+            ],
+            "idea": {
+              "title": "쓰레기를 던져 투표하고 메아리로 답해 주는 거리 수거함",
+              "summary": "\"여름 vs 겨울\" 같은 질문이 붙은 두 칸 수거함에 캔이나 꽁초를 던져 투표해요. 들어갈 때마다 동네 사람이 녹음한 메아리가 울리고 득표 현황이 떠요.",
+              "rootLabel": "메아리 투표 수거함"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "던 · 던지기",
+                  "icon": "balloon",
+                  "jamo": "ㄷㅓㄴ",
+                  "children": [
+                    {
+                      "label": "골인하면 점수 적립"
+                    },
+                    {
+                      "label": "분리배출 칸 선택"
+                    },
+                    {
+                      "label": "던지기 거리 표시선"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "툐벼 · 투표",
+                  "icon": "flag",
+                  "jamo": "ㅌㅛㅂㅕ",
+                  "children": [
+                    {
+                      "label": "매주 바뀌는 질문"
+                    },
+                    {
+                      "label": "칸별 득표 전광판"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "축제·경기장 대결 버전"
+                    },
+                    {
+                      "label": "동네별 수거량 랭킹"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "번화가 담배꽁초 단속 구청"
+                    },
+                    {
+                      "label": "캠페인 여는 대학 환경동…"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "메 · 메아리",
+                  "icon": "sound",
+                  "jamo": "ㅁㅔ",
+                  "children": [
+                    {
+                      "label": "투입 때 응답 메아리"
+                    },
+                    {
+                      "label": "동네 목소리 녹음"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 14223.45437500003,
+          "in": 88,
+          "out": 1091,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "편의점 신메뉴",
+            "mash": "ㅇㄱㅜ.ㅌㅓㅇㅠㄹㅇㅇㅜ,ㄱㅔㅌㅛㅅ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㄱㅜ",
+                "label": "구 · 굽기"
+              },
+              {
+                "jamo": "ㅌㅓㅇ",
+                "label": "텅 · 빈 속"
+              },
+              {
+                "jamo": "ㄱㅔ",
+                "label": "게 · 꽃게"
+              }
+            ],
+            "idea": {
+              "title": "속이 텅 빈 구운 빵에 게살 마요를 직접 채워 먹는 편의점 빵",
+              "summary": "속을 비워 바삭하게 구운 컵 빵과 게살 마요 소스팩을 함께 팔아요. 손님이 계산 뒤 소스를 짜 넣어 눅눅하지 않게 바로 먹어요.",
+              "rootLabel": "텅 빈 게살 구이빵"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "구 · 굽기",
+                  "icon": "cracker",
+                  "jamo": "ㄱㅜ",
+                  "children": [
+                    {
+                      "label": "매장 오븐 재가열"
+                    },
+                    {
+                      "label": "바삭한 겉껍질"
+                    },
+                    {
+                      "label": "구운 자국 브랜딩"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "텅 · 빈 속",
+                  "icon": "cup",
+                  "jamo": "ㅌㅓㅇ",
+                  "children": [
+                    {
+                      "label": "속 빈 컵 모양 빵"
+                    },
+                    {
+                      "label": "직접 채우는 재미"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "소스팩 맛 시즌 교체"
+                    },
+                    {
+                      "label": "편의점 앱 조합 투표"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "야간 근무 후 직장인"
+                    },
+                    {
+                      "label": "하굣길 출출한 고등학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "게 · 꽃게",
+                  "icon": "paw",
+                  "jamo": "ㄱㅔ",
+                  "children": [
+                    {
+                      "label": "게살 마요 소스팩"
+                    },
+                    {
+                      "label": "집게발 모양 손잡이"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 7273.507708000019,
+          "in": 97,
+          "out": 491,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "시험 공부 앱",
+            "mash": ".ㅊㅠㄷㅐㅊ.,ㅋㅑㅌㅛㅎ.ㅇㅜㅇ,ㄴㅐㅈㅏ,."
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅇㅜㅇ",
+                "label": "웅 · 웅얼거림"
+              },
+              {
+                "jamo": "ㄴㅐㅈㅏ",
+                "label": "내 자 · 잠자기"
+              },
+              {
+                "jamo": "ㅊㅠㄷㅐ",
+                "label": "추대 · 칭호 수여"
+              }
+            ],
+            "idea": {
+              "title": "자기 전 웅얼거린 암기 녹음으로 복습하고 칭호를 주는 앱",
+              "summary": "잠들기 전 외울 내용을 웅얼거리듯 녹음하면 다음 날 아침 다시 들려주며 퀴즈를 내요. 꾸준히 해낸 친구는 반 친구들 투표로 '암기왕'에 추대돼요.",
+              "rootLabel": "웅얼 암기 잠자리"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "웅 · 웅얼거림",
+                  "icon": "mic",
+                  "jamo": "ㅇㅜㅇ",
+                  "children": [
+                    {
+                      "label": "중얼중얼 암기 녹음"
+                    },
+                    {
+                      "label": "웅얼 소리로 졸음 감지"
+                    },
+                    {
+                      "label": "속삭임 복습 모드"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "내 자 · 잠자기",
+                  "icon": "clock",
+                  "jamo": "ㄴㅐㅈㅏ",
+                  "children": [
+                    {
+                      "label": "자기 전 10분 복습"
+                    },
+                    {
+                      "label": "수면 중 녹음 재생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "스마트 스피커 연동"
+                    },
+                    {
+                      "label": "과목별 녹음 공유방"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "기말고사 앞둔 고등학생"
+                    },
+                    {
+                      "label": "자격증 준비 직장인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "추대 · 칭호 수여",
+                  "icon": "trophy",
+                  "jamo": "ㅊㅠㄷㅐ",
+                  "children": [
+                    {
+                      "label": "암기왕 칭호 추대"
+                    },
+                    {
+                      "label": "친구 투표 명예의 전당"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 11600.970791,
+          "in": 89,
+          "out": 973,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "반려동물",
+            "mash": "ㅁ.ㅅㅡ,ㅋㅑㅌㅇㅓ;ㅊㅑㅈㅜ.,ㅇㅠㄹ.;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅋㅑㅌ",
+                "label": "캣 · 고양이"
+              },
+              {
+                "jamo": "ㅊㅑㅈㅜ",
+                "label": "차주 · 차 주인"
+              },
+              {
+                "jamo": "ㅇㅠㄹ",
+                "label": "율 · 율동·리듬"
+              }
+            ],
+            "idea": {
+              "title": "차 흔들림에 맞춘 리듬으로 고양이 멀미를 달래는 앱",
+              "summary": "차가 흔들리는 박자를 휴대폰이 읽어 골골송 같은 리듬으로 바꿔 틀어 줘요. 이동장 속 고양이 울음이 줄어드는지 기록해 다음 이동에 반영해요.",
+              "rootLabel": "고양이 드라이브 리듬"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "캣 · 고양이",
+                  "icon": "paw",
+                  "jamo": "ㅋㅑㅌ",
+                  "children": [
+                    {
+                      "label": "이동장 속 고양이"
+                    },
+                    {
+                      "label": "울음·숨소리 감지"
+                    },
+                    {
+                      "label": "스트레스 단계 기록"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "차주 · 차 주인",
+                  "icon": "bus",
+                  "jamo": "ㅊㅑㅈㅜ",
+                  "children": [
+                    {
+                      "label": "주행 흔들림 측정"
+                    },
+                    {
+                      "label": "병원 가는 길 모드"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "강아지 버전 확장"
+                    },
+                    {
+                      "label": "동물병원 대기실 연동"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "병원 다니는 노묘 집사"
+                    },
+                    {
+                      "label": "장거리 이사하는 집사"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "율 · 율동·리듬",
+                  "icon": "sound",
+                  "jamo": "ㅇㅠㄹ",
+                  "children": [
+                    {
+                      "label": "흔들림 맞춤 리듬"
+                    },
+                    {
+                      "label": "골골송 박자 재생"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 12258.524792000011,
+          "in": 79,
+          "out": 1002,
+          "cache": 2186,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "input": {
+            "topic": "지역 시장",
+            "mash": ";ㅌㅋㅜ,ㅇㄴㅗㅎㅠ,ㅎㅛ;ㅁㅠㄴ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅁㅠㄴ",
+                "label": "뮨 · 문 닫기"
+              },
+              {
+                "jamo": "ㅋㅜ",
+                "label": "쿠 · 쿠폰"
+              },
+              {
+                "jamo": "ㄴㅗㅎㅠ",
+                "label": "노휴 · 노후 노포"
+              }
+            ],
+            "idea": {
+              "title": "시장 가게가 문 닫기 직전 떨이 쿠폰과 노포 이야기를 띄우는 앱",
+              "summary": "시장 가게가 셔터를 내리기 30분 전 남은 물건 떨이 쿠폰을 알려 줘요. 쿠폰을 쓰면 그 가게 사장님이 몇십 년 장사한 이야기도 함께 읽을 수 있어요.",
+              "rootLabel": "시장 마감 떨이 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "뮨 · 문 닫기",
+                  "icon": "clock",
+                  "jamo": "ㅁㅠㄴ",
+                  "children": [
+                    {
+                      "label": "가게별 마감 시각 표시"
+                    },
+                    {
+                      "label": "마감 30분 전 알림"
+                    },
+                    {
+                      "label": "셔터 내림 실시간 지도"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "쿠 · 쿠폰",
+                  "icon": "card",
+                  "jamo": "ㅋㅜ",
+                  "children": [
+                    {
+                      "label": "떨이 반값 쿠폰"
+                    },
+                    {
+                      "label": "단골 도장 적립"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "음식물 낭비 절감 집계"
+                    },
+                    {
+                      "label": "노포 이야기 지도 투어"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "퇴근길 장보는 직장인"
+                    },
+                    {
+                      "label": "혼자 사는 대학생"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "노휴 · 노후 노포",
+                  "icon": "book",
+                  "jamo": "ㄴㅗㅎㅠ",
+                  "children": [
+                    {
+                      "label": "사장님 장사 연차 소개"
+                    },
+                    {
+                      "label": "오래된 가게 이야기 카드"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

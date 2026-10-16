@@ -1,0 +1,691 @@
+{
+  "rows": [
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "combo",
+      "ok": 3,
+      "failures": 0,
+      "p50": 5444.317625,
+      "p90": 14404.569624999998,
+      "max": 14404.569624999998,
+      "under5": 1,
+      "retries": 0,
+      "pairing": "9/9 (0)",
+      "match": "-",
+      "in": 40,
+      "out": 405,
+      "cache": 2030,
+      "cacheWrite": 0,
+      "cost": "$0.0045"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "decode",
+      "ok": 3,
+      "failures": 0,
+      "p50": 6025.014374999999,
+      "p90": 11977.258042000001,
+      "max": 11977.258042000001,
+      "under5": 0,
+      "retries": 0,
+      "pairing": "-",
+      "match": "100%",
+      "in": 98,
+      "out": 730,
+      "cache": 2309,
+      "cacheWrite": 0,
+      "cost": "$0.0080"
+    }
+  ],
+  "errors": [],
+  "raw": [
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "combo",
+      "samples": [
+        {
+          "ms": 5444.317625,
+          "in": 38,
+          "out": 398,
+          "cache": 2030,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "pairing": {
+            "matched": 3,
+            "moved": 0
+          },
+          "input": {
+            "category": "음식 개발",
+            "words": [
+              "초콜릿",
+              "꿀",
+              "바질"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "꿀에 절인 바질 잎을 초콜릿으로 감싼 한입 간식",
+              "summary": "바질 잎을 꿀에 살짝 절여 다크초콜릿으로 코팅해요. 달콤함 뒤에 허브 향이 은은하게 올라와 커피나 와인 안주로 잘 어울려요.",
+              "rootLabel": "꿀바질 초콜릿"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "초콜릿",
+                  "icon": "bar",
+                  "children": [
+                    {
+                      "label": "카카오 70% 다크 코팅"
+                    },
+                    {
+                      "label": "바삭한 얇은 껍질"
+                    },
+                    {
+                      "label": "템퍼링으로 윤기 내기"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "꿀",
+                  "icon": "honey",
+                  "children": [
+                    {
+                      "label": "바질 잎 절임용 시럽"
+                    },
+                    {
+                      "label": "아카시아꿀의 부드러운 단맛"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "레몬 제스트 맛 추가"
+                    },
+                    {
+                      "label": "선물용 허브 세트 구성"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "카페 디저트 손님"
+                    },
+                    {
+                      "label": "와인 즐기는 직장인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "바질",
+                  "icon": "leaf",
+                  "children": [
+                    {
+                      "label": "상큼한 허브 향 담당"
+                    },
+                    {
+                      "label": "잎 그대로 살린 식감"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 4900.6581670000005,
+          "in": 41,
+          "out": 400,
+          "cache": 2030,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "pairing": {
+            "matched": 3,
+            "moved": 0
+          },
+          "input": {
+            "category": "프로그램 개발",
+            "words": [
+              "사진첩",
+              "스캐너",
+              "위젯"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "오래된 종이 사진을 스캔하면 홈 화면 위젯으로 걸어 주는 앱",
+              "summary": "앨범 속 종이 사진을 폰 스캐너로 찍으면 자동으로 보정해 사진첩에 모아 줘요. 그날 날짜와 맞는 옛 사진을 홈 화면 위젯에 매일 하나씩 띄워 줘요.",
+              "rootLabel": "추억 위젯 스캔앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "사진첩",
+                  "icon": "camera",
+                  "children": [
+                    {
+                      "label": "연도별 디지털 앨범"
+                    },
+                    {
+                      "label": "사진 뒷면 메모 저장"
+                    },
+                    {
+                      "label": "가족 공유 앨범"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "스캐너",
+                  "icon": "barcode",
+                  "children": [
+                    {
+                      "label": "테두리 자동 인식"
+                    },
+                    {
+                      "label": "빛 반사 보정"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "AI 흑백사진 색칠"
+                    },
+                    {
+                      "label": "가족 목소리 해설 녹음"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "부모님 앨범 보관자"
+                    },
+                    {
+                      "label": "손주 둔 할머니"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "위젯",
+                  "icon": "grid",
+                  "children": [
+                    {
+                      "label": "오늘 날짜 옛 사진"
+                    },
+                    {
+                      "label": "탭하면 사연 보기"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 14404.569624999998,
+          "in": 42,
+          "out": 416,
+          "cache": 2030,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "pairing": {
+            "matched": 3,
+            "moved": 0
+          },
+          "input": {
+            "category": "공모전 주제",
+            "words": [
+              "공공 도서관",
+              "물 부족",
+              "농촌"
+            ]
+          },
+          "data": {
+            "idea": {
+              "title": "농촌 마을 도서관에서 빗물을 모으고 물 절약법을 빌려주는 캠페인",
+              "summary": "농촌 공공 도서관 지붕에 빗물 저금통을 달고, 물 절약 도구와 책을 함께 빌려줘요. 주민이 아낀 물 양을 도서관 대출 포인트로 바꿔 마을 물 부족 문제를 함께 풀어요.",
+              "rootLabel": "물 아끼는 마을도서관"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "word",
+                  "label": "공공 도서관",
+                  "icon": "book",
+                  "children": [
+                    {
+                      "label": "물 절약 도구 대여"
+                    },
+                    {
+                      "label": "빗물 저금통 지붕"
+                    },
+                    {
+                      "label": "절약 포인트 대출증"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "물 부족",
+                  "icon": "droplet",
+                  "children": [
+                    {
+                      "label": "마을별 물 사용 기록"
+                    },
+                    {
+                      "label": "가뭄철 절수 챌린지"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "이웃 마을 도서관 연결"
+                    },
+                    {
+                      "label": "빗물 활용 농사 강좌"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "마을 도서관 사서"
+                    },
+                    {
+                      "label": "밭농사 짓는 어르신"
+                    }
+                  ]
+                },
+                {
+                  "kind": "word",
+                  "label": "농촌",
+                  "icon": "tree",
+                  "children": [
+                    {
+                      "label": "밭 물주기 노하우 공유"
+                    },
+                    {
+                      "label": "이동 도서관 순회"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "decode",
+      "samples": [
+        {
+          "ms": 5570.540958000001,
+          "in": 97,
+          "out": 496,
+          "cache": 2309,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "pairing": null,
+          "input": {
+            "topic": "프로그램 개발",
+            "mash": ".ㄱㅑ,ㄷㅜㅌㅂㅡㄴ;ㅌㅓㅁㅓ;ㅂㅐㅍㅁㅜㄹ;"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅂㅐㅍㅁㅜㄹ",
+                "label": "배풀물 · 버그 물"
+              },
+              {
+                "jamo": "ㄷㅜㅌㅂㅡㄴ",
+                "label": "두튼 · 둔한 속도"
+              },
+              {
+                "jamo": "ㅌㅓㅁㅓ",
+                "label": "터머 · 터미널"
+              }
+            ],
+            "idea": {
+              "title": "버그와 느린 코드를 터미널에서 물처럼 흐르는 로그로 보여 주는 개발 도구",
+              "summary": "코드를 실행하면 터미널에 느린 구간과 버그 위치가 물줄기처럼 이어져 나와요. 둔한 곳은 굵게 표시돼서 어디부터 고칠지 바로 알 수 있어요.",
+              "rootLabel": "물줄기 로그 도구"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "배풀물 · 버그 물",
+                  "icon": "code",
+                  "jamo": "ㅂㅐㅍㅁㅜㄹ",
+                  "children": [
+                    {
+                      "label": "버그 발생 위치 표시"
+                    },
+                    {
+                      "label": "재현 단계 자동 기록"
+                    },
+                    {
+                      "label": "물 흐르듯 이어지는 로그"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "두튼 · 둔한 속도",
+                  "icon": "clock",
+                  "jamo": "ㄷㅜㅌㅂㅡㄴ",
+                  "children": [
+                    {
+                      "label": "느린 코드 구간 탐지"
+                    },
+                    {
+                      "label": "실행 시간 순위표"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "편집기 확장 프로그램 출시"
+                    },
+                    {
+                      "label": "팀 단위 성능 리포트 제공"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "코딩 입문 대학생"
+                    },
+                    {
+                      "label": "야근하는 개발자"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "터머 · 터미널",
+                  "icon": "bulb",
+                  "jamo": "ㅌㅓㅁㅓ",
+                  "children": [
+                    {
+                      "label": "명령어 실수 교정"
+                    },
+                    {
+                      "label": "터미널 안내 말풍선"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 11977.258042000001,
+          "in": 92,
+          "out": 1210,
+          "cache": 2309,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "pairing": null,
+          "input": {
+            "topic": "음식 개발",
+            "mash": ",ㄷㅛㅅㅎㄹㅔ,ㄹㅠㅂㄴㅗㅈ,.ㄷㅏㅂㄱㅑㅅ"
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㄹㅔ",
+                "label": "레 · 레시피"
+              },
+              {
+                "jamo": "ㄴㅗㅈ",
+                "label": "노 · 노릇노릇"
+              },
+              {
+                "jamo": "ㄷㅏㅂ",
+                "label": "답 · 시식 답변"
+              }
+            ],
+            "idea": {
+              "title": "시식 답변과 굽기 색으로 레시피를 고쳐 주는 신메뉴 개발 앱",
+              "summary": "시식자가 굽기 색 카드를 고르고 질문에 답하면 레시피 수정안이 나와요. 버전별로 기록해 두어 어떤 변화가 반응이 좋았는지 비교할 수 있어요.",
+              "rootLabel": "신메뉴 시식 앱"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "레 · 레시피",
+                  "icon": "book",
+                  "jamo": "ㄹㅔ",
+                  "children": [
+                    {
+                      "label": "버전별 레시피 기록"
+                    },
+                    {
+                      "label": "재료 비율 자동 조정"
+                    },
+                    {
+                      "label": "수정 이력 비교"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "노 · 노릇노릇",
+                  "icon": "camera",
+                  "jamo": "ㄴㅗㅈ",
+                  "children": [
+                    {
+                      "label": "굽기 색 단계 카드"
+                    },
+                    {
+                      "label": "사진으로 익힘 판독"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "지역 시식단 모집"
+                    },
+                    {
+                      "label": "AI 레시피 추천"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "동네 빵집 사장"
+                    },
+                    {
+                      "label": "푸드트럭 창업자"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "답 · 시식 답변",
+                  "icon": "message",
+                  "jamo": "ㄷㅏㅂ",
+                  "children": [
+                    {
+                      "label": "한 줄 시식 설문"
+                    },
+                    {
+                      "label": "답변 기반 개선 제안"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "ms": 6025.014374999999,
+          "in": 105,
+          "out": 484,
+          "cache": 2309,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 3,
+          "fragments": 3,
+          "pairing": null,
+          "input": {
+            "topic": "공모전 주제",
+            "mash": ",ㅅㅗㅋㅐㅌ;ㄴㅗㄱㅗㅎ..ㄱㅡㅎㅅㅔ;ㅇㅔㅅㅜㅅㅎ."
+          },
+          "data": {
+            "fragments": [
+              {
+                "jamo": "ㅅㅗㅋㅐ",
+                "label": "소캐 · 솜뭉치 속"
+              },
+              {
+                "jamo": "ㄴㅗㄱㅗ",
+                "label": "노고 · 수고"
+              },
+              {
+                "jamo": "ㅇㅔㅅㅜ",
+                "label": "에스유 · 수"
+              }
+            ],
+            "idea": {
+              "title": "공모전 참가자의 수고를 기록하고 응원으로 쌓아 주는 아이디어 모음 플랫폼",
+              "summary": "공모전 준비 과정의 아이디어 조각과 노고를 기록해 서로 응원해요. 결과만이 아니라 과정도 별로 남겨서 끝까지 참여하게 도와줘요.",
+              "rootLabel": "공모전 노고 기록판"
+            },
+            "seed": {
+              "branches": [
+                {
+                  "kind": "frag",
+                  "label": "소캐 · 솜뭉치 속",
+                  "icon": "cloudRain",
+                  "jamo": "ㅅㅗㅋㅐ",
+                  "children": [
+                    {
+                      "label": "공모전 아이디어 솜 모으기"
+                    },
+                    {
+                      "label": "익명 속마음 투표"
+                    },
+                    {
+                      "label": "작은 힌트 카드 공유"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "노고 · 수고",
+                  "icon": "trophy",
+                  "jamo": "ㄴㅗㄱㅗ",
+                  "children": [
+                    {
+                      "label": "참가자 수고 기록판"
+                    },
+                    {
+                      "label": "응원 한마디 쌓기"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "더 키워 보기",
+                  "icon": "bulb",
+                  "children": [
+                    {
+                      "label": "수상작 과정 아카이브화"
+                    },
+                    {
+                      "label": "팀원 모집 기능 추가"
+                    }
+                  ]
+                },
+                {
+                  "kind": "aspect",
+                  "label": "누가 쓰나",
+                  "icon": "users",
+                  "children": [
+                    {
+                      "label": "공모전 준비하는 대학생"
+                    },
+                    {
+                      "label": "야근하며 출품하는 직장인"
+                    }
+                  ]
+                },
+                {
+                  "kind": "frag",
+                  "label": "에스유 · 수",
+                  "icon": "star",
+                  "jamo": "ㅇㅔㅅㅜ",
+                  "children": [
+                    {
+                      "label": "숫자 점수 대신 별 표시"
+                    },
+                    {
+                      "label": "심사 결과 한눈에 보기"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+/* [팀] 리트리버 로딩: 두벌식 자판 + 발도장 + 찾은 조각 + 3단계 문구 */
+
+.bb-stage { display: flex; justify-content: center; padding: 10px; border-radius: 16px; background: var(--stage); }
+.bb-keys { position: relative; width: 100%; max-width: 316px; aspect-ratio: 316 / 98; font-size: 11px; color: var(--key-text); }
+.bb-key, .bb-paw { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 7px; }
+.bb-key { background: var(--key); border: 1px solid var(--key-line); }
+.bb-paw { background: var(--paw-tile); opacity: 0; animation: bb-stamp 2.8s ease-out infinite; }
+.bb-paw-icon { fill: var(--paw); flex: none; }
+@keyframes bb-stamp {
+  0% { opacity: 0; transform: scale(1.6) rotate(-14deg); }
+  6% { opacity: 1; transform: scale(0.9) rotate(0); }
+  10% { transform: scale(1); }
+  30% { opacity: 1; }
+  42%, 100% { opacity: 0; transform: scale(1); }
+}
+
+.bb-found-list { display: flex; flex-wrap: wrap; gap: 8px; min-height: 33px; }
+.bb-found {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px 6px 9px;
+  border-radius: 14px;
+  background: var(--found-bg);
+  border: 1px solid var(--found-line);
+  color: var(--found-text);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--found-glow);
+}
+
+.bb-shimmer {
+  display: block;
+  width: 84px;
+  height: 33px;
+  border-radius: 14px;
+  background-image: linear-gradient(90deg, var(--shimmer-a) 0, var(--shimmer-b) 50%, var(--shimmer-a) 100%);
+  background-size: 180px 100%;
+  animation: bb-shimmer 1.2s linear infinite;
+}
+@keyframes bb-shimmer { 0% { background-position: -180px 0; } 100% { background-position: 180px 0; } }
+
+.bb-ticker { display: flex; align-items: center; gap: 10px; }
+.bb-ticker__window { flex: 1; height: 20px; overflow: hidden; }
+.bb-ticker__lines { display: flex; flex-direction: column; transition: transform 420ms var(--ease-sheet); }
+.bb-ticker__lines span { height: 20px; line-height: 20px; font-size: 13px; color: var(--ink3); white-space: nowrap; }
+.bb-ticker__step { font-family: var(--font-mono); font-size: 12px; color: var(--ink4); }
+
+/* 끝난 뒤 요약 */
+.bb-decoded { display: flex; flex-direction: column; gap: 8px; }
+.bb-decoded__head { display: flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink3); }
+.bb-decoded__check { color: var(--blue-icon); }
+.bb-decoded__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bb-decoded__chips .bb-found {
+  padding: 5px 10px 5px 6px;
+  border-radius: 12px;
+  background: var(--decoded-chip);
+  border-color: var(--decoded-line);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+}

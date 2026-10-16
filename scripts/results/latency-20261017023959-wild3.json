@@ -1,0 +1,149 @@
+{
+  "rows": [
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "wild",
+      "ok": 3,
+      "failures": 0,
+      "p50": 2527.509208,
+      "p90": 2953.7190419999997,
+      "max": 2953.7190419999997,
+      "under5": 3,
+      "retries": 0,
+      "pairing": "-",
+      "match": "100%",
+      "in": 183,
+      "out": 108,
+      "cache": 1192,
+      "cacheWrite": 596,
+      "cost": "$0.0032"
+    }
+  ],
+  "errors": [],
+  "raw": [
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "wild",
+      "samples": [
+        {
+          "ms": 2953.7190419999997,
+          "in": 186,
+          "out": 111,
+          "cache": 0,
+          "cacheWrite": 1788,
+          "retries": 0,
+          "verified": 2,
+          "fragments": 2,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미"
+            },
+            "path": [
+              "귤껍질 디버거",
+              "귤 · 껍질 까기"
+            ],
+            "siblings": [
+              "껍질 단계별 원인",
+              "알맹이 해결책"
+            ],
+            "mash": ";,ㅂㅓㅅㄷㅕㄴ.ㅍㅏㅊ;ㄹㅠㅋㅔㅊㅈㅜㅍㅎ"
+          },
+          "data": {
+            "children": [
+              {
+                "label": "벚 · 꽃잎처럼 날리는 오류",
+                "icon": "tree",
+                "jamo": "ㅂㅓㅅ"
+              },
+              {
+                "label": "파 · 눈물 나는 오류 양파링",
+                "icon": "leaf",
+                "jamo": "ㅍㅏㅊ"
+              }
+            ]
+          }
+        },
+        {
+          "ms": 2527.509208,
+          "in": 165,
+          "out": 113,
+          "cache": 1788,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 2,
+          "fragments": 2,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "레몬 커드를 품은 반숙 계란 모양 초콜릿 디저트"
+            },
+            "path": [
+              "레몬 노른자 초콜릿",
+              "레몬"
+            ],
+            "siblings": [
+              "새콤한 레몬 커드",
+              "레몬 제스트 향 더하기"
+            ],
+            "mash": ",.ㄴㅛ.ㄴㅓㅊ.ㅍㅕ.ㅋㄴㅔ.ㅌ"
+          },
+          "data": {
+            "children": [
+              {
+                "label": "넛 · 레몬 껍질 견과 크런치",
+                "icon": "seeds",
+                "jamo": "ㄴㅓㅊ"
+              },
+              {
+                "label": "네트 · 레몬 그물 설탕장식",
+                "icon": "grid",
+                "jamo": "ㅋㄴㅔㅌ"
+              }
+            ]
+          }
+        },
+        {
+          "ms": 2450.165833,
+          "in": 197,
+          "out": 100,
+          "cache": 1788,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 2,
+          "fragments": 2,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "폭염·폭우 때 휠체어도 갈 수 있는 쉼터 공원길을 알려 주는 지도 캠페인"
+            },
+            "path": [
+              "기후 약자 공원길",
+              "공원"
+            ],
+            "siblings": [
+              "그늘 쉼터 위치",
+              "휠체어 접근 동선",
+              "턱·경사 제보 지점"
+            ],
+            "mash": "ㅊ;ㅌㅜㄴㅠ.;ㅈㅡ;,ㄷㅗㅎ,ㅌㅔㅅㅑ,"
+          },
+          "data": {
+            "children": [
+              {
+                "label": "투나 · 참치 캔 급식대",
+                "icon": "bulb",
+                "jamo": "ㅌㅜㄴㅠ"
+              },
+              {
+                "label": "도 · 공원 음계 길",
+                "icon": "note",
+                "jamo": "ㄷㅗㅎ"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "rows": [
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "grow",
+      "ok": 3,
+      "failures": 0,
+      "p50": 2741.905584,
+      "p90": 5161.053166000001,
+      "max": 5161.053166000001,
+      "under5": 2,
+      "retries": 0,
+      "pairing": "-",
+      "match": "-",
+      "in": 116,
+      "out": 94,
+      "cache": 751,
+      "cacheWrite": 375,
+      "cost": "$0.0023"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "wild",
+      "ok": 3,
+      "failures": 0,
+      "p50": 3396.8573749999996,
+      "p90": 3830.972458,
+      "max": 3830.972458,
+      "under5": 3,
+      "retries": 0,
+      "pairing": "-",
+      "match": "100%",
+      "in": 192,
+      "out": 111,
+      "cache": 877,
+      "cacheWrite": 438,
+      "cost": "$0.0028"
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "bridge",
+      "ok": 3,
+      "failures": 0,
+      "p50": 3633.873042000003,
+      "p90": 4245.794833,
+      "max": 4245.794833,
+      "under5": 3,
+      "retries": 0,
+      "pairing": "-",
+      "match": "-",
+      "in": 104,
+      "out": 111,
+      "cache": 649,
+      "cacheWrite": 325,
+      "cost": "$0.0023"
+    }
+  ],
+  "errors": [],
+  "raw": [
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "grow",
+      "samples": [
+        {
+          "ms": 5161.053166000001,
+          "in": 113,
+          "out": 97,
+          "cache": 0,
+          "cacheWrite": 1126,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미"
+            },
+            "path": [
+              "귤껍질 디버거",
+              "귤 · 껍질 까기"
+            ],
+            "siblings": [
+              "껍질 단계별 원인",
+              "알맹이 해결책"
+            ]
+          },
+          "data": {
+            "children": [
+              {
+                "label": "겹겹이 벗겨지는 애니메이션",
+                "icon": "citrus"
+              },
+              {
+                "label": "오류 깊이 표시 게이지",
+                "icon": "thermometer"
+              },
+              {
+                "label": "스택트레이스 껍질 변환",
+                "icon": "code"
+              }
+            ]
+          }
+        },
+        {
+          "ms": 2524.8076250000004,
+          "in": 107,
+          "out": 96,
+          "cache": 1126,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "레몬 커드를 품은 반숙 계란 모양 초콜릿 디저트"
+            },
+            "path": [
+              "레몬 노른자 초콜릿",
+              "레몬"
+            ],
+            "siblings": [
+              "새콤한 레몬 커드",
+              "레몬 제스트 향 더하기"
+            ]
+          },
+          "data": {
+            "children": [
+              {
+                "label": "레몬 품종별 산미 비교",
+                "icon": "citrus"
+              },
+              {
+                "label": "초콜릿과 산도 균형",
+                "icon": "thermometer"
+              },
+              {
+                "label": "레몬 껍질 설탕 절임 고명",
+                "icon": "jar"
+              }
+            ]
+          }
+        },
+        {
+          "ms": 2741.905584,
+          "in": 129,
+          "out": 89,
+          "cache": 1126,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "폭염·폭우 때 휠체어도 갈 수 있는 쉼터 공원길을 알려 주는 지도 캠페인"
+            },
+            "path": [
+              "기후 약자 공원길",
+              "공원"
+            ],
+            "siblings": [
+              "그늘 쉼터 위치",
+              "휠체어 접근 동선",
+              "턱·경사 제보 지점"
+            ]
+          },
+          "data": {
+            "children": [
+              {
+                "label": "폭우 시 침수 구간",
+                "icon": "cloudRain"
+              },
+              {
+                "label": "무더위 식수대·미스트",
+                "icon": "droplet"
+              },
+              {
+                "label": "장애 친화 화장실",
+                "icon": "wheelchair"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "wild",
+      "samples": [
+        {
+          "ms": 3396.8573749999996,
+          "in": 186,
+          "out": 109,
+          "cache": 0,
+          "cacheWrite": 1315,
+          "retries": 0,
+          "verified": 2,
+          "fragments": 2,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미"
+            },
+            "path": [
+              "귤껍질 디버거",
+              "귤 · 껍질 까기"
+            ],
+            "siblings": [
+              "껍질 단계별 원인",
+              "알맹이 해결책"
+            ],
+            "mash": "ㄷ.ㄱㅗㅅ.ㅂㅜㅌㅍ.ㅎㅡㅌㅑ.,ㅋㅛㅂㅡ."
+          },
+          "data": {
+            "children": [
+              {
+                "label": "곳 · 껍질 속 숨은 장소",
+                "icon": "pin",
+                "jamo": "ㄱㅗㅅ"
+              },
+              {
+                "label": "쿄브 · 껍질 까는 소리",
+                "icon": "sound",
+                "jamo": "ㅋㅛㅂㅡ"
+              }
+            ]
+          }
+        },
+        {
+          "ms": 2598.850375,
+          "in": 188,
+          "out": 117,
+          "cache": 1315,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 2,
+          "fragments": 2,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "레몬 커드를 품은 반숙 계란 모양 초콜릿 디저트"
+            },
+            "path": [
+              "레몬 노른자 초콜릿",
+              "레몬"
+            ],
+            "siblings": [
+              "새콤한 레몬 커드",
+              "레몬 제스트 향 더하기"
+            ],
+            "mash": ",ㅅㄹㅔㅁㅍㅌㅔㄱㅓㅌㄹㄴㅣㄷㅁㅜㄹ,ㅈㅓㄷ;ㅋ"
+          },
+          "data": {
+            "children": [
+              {
+                "label": "테거트 · 레몬 껍질 과녁…",
+                "icon": "flag",
+                "jamo": "ㅌㅔㄱㅓㅌ"
+              },
+              {
+                "label": "물 · 레몬 얼음 물방울 막",
+                "icon": "droplet",
+                "jamo": "ㅁㅜㄹ"
+              }
+            ]
+          }
+        },
+        {
+          "ms": 3830.972458,
+          "in": 201,
+          "out": 106,
+          "cache": 1315,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 2,
+          "fragments": 2,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "폭염·폭우 때 휠체어도 갈 수 있는 쉼터 공원길을 알려 주는 지도 캠페인"
+            },
+            "path": [
+              "기후 약자 공원길",
+              "공원"
+            ],
+            "siblings": [
+              "그늘 쉼터 위치",
+              "휠체어 접근 동선",
+              "턱·경사 제보 지점"
+            ],
+            "mash": ";ㅁㅑㅍ;ㅇㅏㅍㅁㅎㅕㅋㅑㅅㄱㅛㅁㅣㅍ.ㄹ"
+          },
+          "data": {
+            "children": [
+              {
+                "label": "먐 · 공원 간식 소리지도",
+                "icon": "sound",
+                "jamo": "ㅁㅑㅍ"
+              },
+              {
+                "label": "암 · 벤치 암호 스탬프",
+                "icon": "pin",
+                "jamo": "ㅇㅏㅍㅁ"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "task": "bridge",
+      "samples": [
+        {
+          "ms": 4245.794833,
+          "in": 109,
+          "out": 105,
+          "cache": 0,
+          "cacheWrite": 974,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미"
+            },
+            "a": {
+              "path": [
+                "귤껍질 디버거",
+                "귤 · 껍질 까기"
+              ]
+            },
+            "b": {
+              "path": [
+                "귤껍질 디버거",
+                "애 · 애완동물"
+              ]
+            }
+          },
+          "data": {
+            "label": "귤냥이 껍질 디버거",
+            "summary": "고양이 캐릭터가 오류를 귤껍질 한 겹씩 까며 원인을 알려주고, 개발자가 코드를 고칠 때마다 반응하며 함께 키워가요.",
+            "icon": "paw"
+          }
+        },
+        {
+          "ms": 3633.873042000003,
+          "in": 100,
+          "out": 111,
+          "cache": 974,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "레몬 커드를 품은 반숙 계란 모양 초콜릿 디저트"
+            },
+            "a": {
+              "path": [
+                "레몬 노른자 초콜릿",
+                "레몬"
+              ]
+            },
+            "b": {
+              "path": [
+                "레몬 노른자 초콜릿",
+                "누가 쓰나"
+              ]
+            }
+          },
+          "data": {
+            "label": "입덧 완화 레몬 에그 초콜릿",
+            "summary": "입덧으로 입맛 잃은 임산부가 새콤한 레몬 커드와 부드러운 초콜릿을 한입에 먹으며 속을 달래고 기운도 챙겨요.",
+            "icon": "citrus"
+          }
+        },
+        {
+          "ms": 2591.0636669999985,
+          "in": 103,
+          "out": 117,
+          "cache": 974,
+          "cacheWrite": 0,
+          "retries": 0,
+          "verified": 0,
+          "fragments": 0,
+          "pairing": null,
+          "input": {
+            "idea": {
+              "title": "폭염·폭우 때 휠체어도 갈 수 있는 쉼터 공원길을 알려 주는 지도 캠페인"
+            },
+            "a": {
+              "path": [
+                "기후 약자 공원길",
+                "공원"
+              ]
+            },
+            "b": {
+              "path": [
+                "기후 약자 공원길",
+                "기후"
+              ]
+            }
+          },
+          "data": {
+            "label": "날씨 따라 바뀌는 쉼터 공원길 지도",
+            "summary": "공원 입구마다 휠체어 경사로와 그늘·대피 쉼터를 표시하고, 실시간 폭염·폭우 경보에 따라 안전한 길을 바꿔 안내해요.",
+            "icon": "map"
+          }
+        }
+      ]
+    }
+  ]
+}
