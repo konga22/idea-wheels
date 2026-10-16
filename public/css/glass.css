@@ -1,0 +1,140 @@
+/* 글라스 UI 공통 부품: 배경 마인드맵, 유리 패널, 상단 버튼, 입력창, 토스트 */
+
+.bb-app { position: relative; min-height: 100dvh; }
+
+/* 유리 뒤에 비치는 마인드맵 자리 */
+.bb-map-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.bb-ghost { position: absolute; left: 50%; top: 50%; width: 390px; height: 844px; transform: translate(-50%, -50%); }
+.bb-ghost__edges { position: absolute; inset: 0; color: var(--ghost-edge); }
+.bb-ghost__node { position: absolute; transform: translate(-50%, -50%); }
+.bb-ghost__root {
+  padding: 16px 24px;
+  border-radius: 20px;
+  background: var(--invert);
+  color: var(--on-invert);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bb-ghost__slot { width: 104px; height: 48px; border-radius: 16px; border: 1.5px dashed; }
+.bb-ghost__slot--orange { border-color: var(--ghost-o-line); background: var(--ghost-o); }
+.bb-ghost__slot--blue { border-color: var(--ghost-b-line); background: var(--ghost-b); }
+
+/* 채팅 화면 전체를 덮는 유리 패널 */
+.bb-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  -webkit-backdrop-filter: blur(14px) var(--panel-filter);
+  backdrop-filter: blur(14px) var(--panel-filter);
+}
+.bb-column { width: 100%; max-width: 560px; margin: 0 auto; }
+
+.bb-topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 16px 0;
+}
+
+.bb-glass-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
+  transition: transform 120ms var(--ease-out);
+}
+.bb-glass-btn:active:not(:disabled) { transform: scale(0.96); }
+.bb-glass-btn:disabled { opacity: 0.4; box-shadow: none; }
+
+/* 아래 입력창 */
+.bb-composer {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 3;
+  transform: translateX(-50%);
+  width: min(560px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 10px 10px;
+  border-radius: 28px;
+  background: var(--composer);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--composer-shadow);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.bb-composer__input {
+  height: 28px;
+  padding: 2px 8px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--ink);
+}
+.bb-composer__input::placeholder { color: var(--placeholder); }
+.bb-composer__row { display: flex; align-items: center; gap: 6px; }
+
+.bb-chip {
+  height: 44px;
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 22px;
+  border: 1px solid var(--chip-line);
+  background: var(--chip);
+  color: var(--ink2);
+  font-size: 14px;
+  font-weight: 500;
+}
+.bb-chip--combo[aria-pressed="true"] { background: var(--blue-tint); border-color: var(--blue-line); color: var(--blue-text); font-weight: 600; }
+.bb-chip--random[aria-pressed="true"] { background: var(--orange-tint); border-color: var(--orange-line); color: var(--orange-text); font-weight: 600; }
+
+.bb-send {
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 22px;
+  background: var(--invert);
+  color: var(--on-invert);
+}
+.bb-send:disabled { background: var(--muted); color: var(--muted-icon); }
+
+/* 토스트 */
+.bb-toast-region {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 74px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+/* 마인드맵 화면에서는 확대 버튼 아래에 띄운다 */
+.in-map .bb-toast-region { top: 124px; }
+.bb-toast {
+  padding: 10px 16px;
+  border-radius: 20px;
+  background: var(--toast);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  animation: bb-in 320ms var(--ease-out) both;
+}

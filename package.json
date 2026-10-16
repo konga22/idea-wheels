@@ -1,0 +1,22 @@
+{
+  "name": "bojobakwi",
+  "version": "0.0.1",
+  "private": true,
+  "description": "보조바퀴 — 단어 조합과 난반사 랜덤으로 아이디어를 넓혀 가는 마인드맵 웹앱",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env server/index.js",
+    "dev:mock": "node --watch --env-file-if-exists=.env server/index.js --mock --port 3001",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test tests/",
+    "measure": "node --env-file-if-exists=.env scripts/measure-latency.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.135.0",
+    "express": "5.3.0",
+    "zod": "4.6.7"
+  }
+}
