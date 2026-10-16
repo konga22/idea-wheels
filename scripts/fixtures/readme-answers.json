@@ -1,0 +1,659 @@
+{
+  "note": "README 화면 캡처용. 2026-10-17 측정 때 Sonnet 5.5가 실제로 낸 답을 그대로 옮겼다 (scripts/results/).",
+  "combo": {
+    "input": {
+      "category": "음식 개발",
+      "words": [
+        "고구마",
+        "바닐라",
+        "김치"
+      ]
+    },
+    "data": {
+      "idea": {
+        "title": "김치 국물 소스를 곁들인 바닐라 군고구마 아이스크림",
+        "summary": "군고구마를 갈아 바닐라 아이스크림에 섞고 발효 김치 국물로 만든 새콤한 시럽을 뿌려요. 달콤함 뒤에 은은한 감칠맛이 남아 겨울 디저트로 먹기 좋아요.",
+        "rootLabel": "김치 고구마 아이스크림"
+      },
+      "seed": {
+        "branches": [
+          {
+            "kind": "word",
+            "label": "고구마",
+            "icon": "potato",
+            "children": [
+              {
+                "label": "군고구마 페이스트"
+              },
+              {
+                "label": "껍질 구운 칩 토핑"
+              },
+              {
+                "label": "단맛 농도 조절"
+              }
+            ]
+          },
+          {
+            "kind": "word",
+            "label": "바닐라",
+            "icon": "icecream",
+            "children": [
+              {
+                "label": "바닐라빈 베이스"
+              },
+              {
+                "label": "고구마 단맛 보완"
+              }
+            ]
+          },
+          {
+            "kind": "aspect",
+            "label": "더 키워 보기",
+            "icon": "bulb",
+            "children": [
+              {
+                "label": "김치 종류별 시즌 한정 맛"
+              },
+              {
+                "label": "편의점 미니컵 출시"
+              }
+            ]
+          },
+          {
+            "kind": "aspect",
+            "label": "누가 쓰나",
+            "icon": "users",
+            "children": [
+              {
+                "label": "새로운 디저트를 찾는 2…"
+              },
+              {
+                "label": "한식 퓨전 카페 사장님"
+              }
+            ]
+          },
+          {
+            "kind": "word",
+            "label": "김치",
+            "icon": "jar",
+            "children": [
+              {
+                "label": "김치 국물 시럽"
+              },
+              {
+                "label": "잘게 다진 김치 칩"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "latencyMs": 5351
+  },
+  "decode": {
+    "input": {
+      "topic": "프로그램 개발",
+      "mash": ".ㅇㅐ,ㅁㅎㅓㅅㄱㅣㅍ,ㄱㅠㄹㅛㅊ,.ㅂㅛㄷㅍ"
+    },
+    "data": {
+      "fragments": [
+        {
+          "jamo": "ㅇㅐ",
+          "label": "애 · 애완동물"
+        },
+        {
+          "jamo": "ㄱㅠㄹ",
+          "label": "귤 · 껍질 까기"
+        },
+        {
+          "jamo": "ㅁㅎㅓ",
+          "label": "머 · 뭐?"
+        }
+      ],
+      "idea": {
+        "title": "코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미",
+        "summary": "에러가 나면 귤껍질 까듯 원인을 단계별로 보여 주고, '뭐?' 버튼으로 모르는 용어를 바로 풀어 줘요. 고친 버그는 애완 버그로 모여 키울 수 있어요.",
+        "rootLabel": "귤껍질 디버거"
+      },
+      "seed": {
+        "branches": [
+          {
+            "kind": "frag",
+            "label": "애 · 애완동물",
+            "icon": "paw",
+            "jamo": "ㅇㅐ",
+            "children": [
+              {
+                "label": "고친 버그 수집"
+              },
+              {
+                "label": "버그 키우기 도감"
+              },
+              {
+                "label": "연속 해결 먹이"
+              }
+            ]
+          },
+          {
+            "kind": "frag",
+            "label": "귤 · 껍질 까기",
+            "icon": "citrus",
+            "jamo": "ㄱㅠㄹ",
+            "children": [
+              {
+                "label": "껍질 단계별 원인"
+              },
+              {
+                "label": "알맹이 해결책"
+              }
+            ]
+          },
+          {
+            "kind": "aspect",
+            "label": "더 키워 보기",
+            "icon": "bulb",
+            "children": [
+              {
+                "label": "팀 버그 도감 공유"
+              },
+              {
+                "label": "IDE 플러그인 확장"
+              }
+            ]
+          },
+          {
+            "kind": "aspect",
+            "label": "누가 쓰나",
+            "icon": "users",
+            "children": [
+              {
+                "label": "코딩 부트캠프 수강생"
+              },
+              {
+                "label": "첫 취업한 신입 개발자"
+              }
+            ]
+          },
+          {
+            "kind": "frag",
+            "label": "머 · 뭐?",
+            "icon": "question",
+            "jamo": "ㅁㅎㅓ",
+            "children": [
+              {
+                "label": "뭐? 용어 풀이 버튼"
+              },
+              {
+                "label": "되묻기 챗"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "latencyMs": 10739
+  },
+  "grow": {
+    "input": {
+      "idea": {
+        "title": "코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미"
+      },
+      "path": [
+        "귤껍질 디버거",
+        "귤 · 껍질 까기"
+      ],
+      "siblings": [
+        "껍질 단계별 원인",
+        "알맹이 해결책"
+      ]
+    },
+    "data": {
+      "children": [
+        {
+          "label": "겹겹이 벗겨지는 애니메이션",
+          "icon": "citrus"
+        },
+        {
+          "label": "오류 깊이 표시 게이지",
+          "icon": "thermometer"
+        },
+        {
+          "label": "스택트레이스 껍질 변환",
+          "icon": "code"
+        }
+      ]
+    },
+    "latencyMs": 5161
+  },
+  "wild": {
+    "input": {
+      "idea": {
+        "title": "코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미"
+      },
+      "path": [
+        "귤껍질 디버거",
+        "귤 · 껍질 까기"
+      ],
+      "siblings": [
+        "껍질 단계별 원인",
+        "알맹이 해결책"
+      ],
+      "mash": ";,ㅂㅓㅅㄷㅕㄴ.ㅍㅏㅊ;ㄹㅠㅋㅔㅊㅈㅜㅍㅎ"
+    },
+    "data": {
+      "children": [
+        {
+          "label": "벚 · 꽃잎처럼 날리는 오류",
+          "icon": "tree",
+          "jamo": "ㅂㅓㅅ"
+        },
+        {
+          "label": "파 · 눈물 나는 오류 양파링",
+          "icon": "leaf",
+          "jamo": "ㅍㅏㅊ"
+        }
+      ]
+    },
+    "latencyMs": 2954
+  },
+  "bridge": {
+    "input": {
+      "idea": {
+        "title": "코드 오류를 귤처럼 한 겹씩 까서 설명해 주는 디버깅 도우미"
+      },
+      "a": {
+        "path": [
+          "귤껍질 디버거",
+          "귤 · 껍질 까기"
+        ]
+      },
+      "b": {
+        "path": [
+          "귤껍질 디버거",
+          "애 · 애완동물"
+        ]
+      }
+    },
+    "data": {
+      "label": "귤냥이 껍질 디버거",
+      "summary": "고양이 캐릭터가 오류를 귤껍질 한 겹씩 까며 원인을 알려주고, 개발자가 코드를 고칠 때마다 반응하며 함께 키워가요.",
+      "icon": "paw"
+    },
+    "latencyMs": 4246
+  },
+  "archive": [
+    {
+      "input": {
+        "category": "음식 개발",
+        "words": [
+          "계란",
+          "레몬",
+          "초콜릿"
+        ]
+      },
+      "data": {
+        "idea": {
+          "title": "레몬 커드를 품은 반숙 계란 모양 초콜릿 디저트",
+          "summary": "계란 모양 초콜릿 껍질을 톡 깨면 노른자처럼 노란 레몬 커드가 흘러나와요. 달콤쌉싸름한 맛과 새콤한 맛을 한입에 즐겨요.",
+          "rootLabel": "레몬 노른자 초콜릿"
+        },
+        "seed": {
+          "branches": [
+            {
+              "kind": "word",
+              "label": "계란",
+              "icon": "cracker",
+              "children": [
+                {
+                  "label": "계란 모양 초콜릿 껍질"
+                },
+                {
+                  "label": "노른자 닮은 커드 속"
+                },
+                {
+                  "label": "계란 흰자 머랭 토핑"
+                }
+              ]
+            },
+            {
+              "kind": "word",
+              "label": "레몬",
+              "icon": "citrus",
+              "children": [
+                {
+                  "label": "새콤한 레몬 커드"
+                },
+                {
+                  "label": "레몬 제스트 향 더하기"
+                }
+              ]
+            },
+            {
+              "kind": "aspect",
+              "label": "더 키워 보기",
+              "icon": "bulb",
+              "children": [
+                {
+                  "label": "부활절 한정 선물 세트"
+                },
+                {
+                  "label": "라임·유자 맛 시리즈"
+                }
+              ]
+            },
+            {
+              "kind": "aspect",
+              "label": "누가 쓰나",
+              "icon": "users",
+              "children": [
+                {
+                  "label": "홈카페를 즐기는 직장인"
+                },
+                {
+                  "label": "선물을 찾는 디저트 애호가"
+                }
+              ]
+            },
+            {
+              "kind": "word",
+              "label": "초콜릿",
+              "icon": "cube",
+              "children": [
+                {
+                  "label": "다크초콜릿 단단한 껍질"
+                },
+                {
+                  "label": "화이트초콜릿 흰자 장식"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "latencyMs": 6052
+    },
+    {
+      "input": {
+        "category": "공모전 주제",
+        "words": [
+          "공원",
+          "장애인 이동권",
+          "기후"
+        ]
+      },
+      "data": {
+        "idea": {
+          "title": "폭염·폭우 때 휠체어도 갈 수 있는 쉼터 공원길을 알려 주는 지도 캠페인",
+          "summary": "시민이 공원 길의 턱, 그늘, 비 가림 정보를 직접 제보해 기후 상황별 이동 가능 지도를 만들어요. 폭염이나 폭우 때 누구나 안전한 공원 경로를 찾을 수 있어요.",
+          "rootLabel": "기후 약자 공원길"
+        },
+        "seed": {
+          "branches": [
+            {
+              "kind": "word",
+              "label": "공원",
+              "icon": "tree",
+              "children": [
+                {
+                  "label": "그늘 쉼터 위치"
+                },
+                {
+                  "label": "휠체어 접근 동선"
+                },
+                {
+                  "label": "턱·경사 제보 지점"
+                }
+              ]
+            },
+            {
+              "kind": "word",
+              "label": "장애인 이동권",
+              "icon": "users",
+              "children": [
+                {
+                  "label": "시민 제보 참여"
+                },
+                {
+                  "label": "당사자 현장 검증"
+                }
+              ]
+            },
+            {
+              "kind": "aspect",
+              "label": "더 키워 보기",
+              "icon": "bulb",
+              "children": [
+                {
+                  "label": "지자체 공원 정비 연계"
+                },
+                {
+                  "label": "실시간 기상 알림 연동"
+                }
+              ]
+            },
+            {
+              "kind": "aspect",
+              "label": "누가 쓰나",
+              "icon": "users",
+              "children": [
+                {
+                  "label": "휠체어 이용 노인"
+                },
+                {
+                  "label": "유모차 끄는 부모"
+                }
+              ]
+            },
+            {
+              "kind": "word",
+              "label": "기후",
+              "icon": "thermometer",
+              "children": [
+                {
+                  "label": "폭염 시 그늘 경로"
+                },
+                {
+                  "label": "폭우 시 침수 우회로"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "latencyMs": 4898
+    },
+    {
+      "input": {
+        "topic": "환경 캠페인",
+        "mash": "ㅂㅋㅗㅊㅠ;ㅅㅗ;;ㄹㅏㅍㅡㅎ;;ㅎㅗㅍㅓ;"
+      },
+      "data": {
+        "fragments": [
+          {
+            "jamo": "ㅅㅗㄹㅏ",
+            "label": "소라 · 바다 소리"
+          },
+          {
+            "jamo": "ㅎㅗㅍㅓ",
+            "label": "호퍼 · 깔때기 통"
+          },
+          {
+            "jamo": "ㅏㅍㅡ",
+            "label": "아프 · 아픈 지구"
+          }
+        ],
+        "idea": {
+          "title": "쓰레기를 넣으면 아픈 바다의 소리를 들려주는 소라 모양 분리수거함",
+          "summary": "깔때기 모양 투입구에 쓰레기를 넣으면 소라 속에서 바다가 아파하는 소리가 나요. 분리배출을 올바르게 하면 소리가 점점 맑아져서 해변 캠페인에 쓸 수 있어요.",
+          "rootLabel": "소라 분리수거함"
+        },
+        "seed": {
+          "branches": [
+            {
+              "kind": "frag",
+              "label": "소라 · 바다 소리",
+              "icon": "sound",
+              "jamo": "ㅅㅗㄹㅏ",
+              "children": [
+                {
+                  "label": "귀에 대면 나오는 바다…"
+                },
+                {
+                  "label": "해변 쓰레기 알리는 음성"
+                },
+                {
+                  "label": "소리로 보는 오염 변화"
+                }
+              ]
+            },
+            {
+              "kind": "frag",
+              "label": "호퍼 · 깔때기 통",
+              "icon": "cube",
+              "jamo": "ㅎㅗㅍㅓ",
+              "children": [
+                {
+                  "label": "쓰레기 넣는 깔때기 투입구"
+                },
+                {
+                  "label": "무게를 재는 분리수거함"
+                }
+              ]
+            },
+            {
+              "kind": "aspect",
+              "label": "더 키워 보기",
+              "icon": "bulb",
+              "children": [
+                {
+                  "label": "지역별 바다 상태 지도"
+                },
+                {
+                  "label": "학교 간 분리배출 대결"
+                }
+              ]
+            },
+            {
+              "kind": "aspect",
+              "label": "누가 쓰나",
+              "icon": "users",
+              "children": [
+                {
+                  "label": "해변 정화 활동 봉사자"
+                },
+                {
+                  "label": "소풍 온 초등학생"
+                }
+              ]
+            },
+            {
+              "kind": "frag",
+              "label": "아프 · 아픈 지구",
+              "icon": "thermometer",
+              "jamo": "ㅏㅍㅡ",
+              "children": [
+                {
+                  "label": "바다 오염도를 아픔으로…"
+                },
+                {
+                  "label": "수치를 증상 안내문으로…"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "latencyMs": 12232
+    },
+    {
+      "input": {
+        "category": "프로그램 개발",
+        "words": [
+          "랭킹",
+          "날씨",
+          "가계부"
+        ]
+      },
+      "data": {
+        "idea": {
+          "title": "날씨별 소비 패턴으로 절약 랭킹을 매기는 가계부 앱",
+          "summary": "비 오는 날, 더운 날 등 날씨마다 지출을 기록하고 같은 날씨에 가장 덜 쓴 사람을 랭킹으로 보여 줘요. 날씨 핑계 충동구매를 줄이는 재미를 줘요.",
+          "rootLabel": "날씨 절약 랭킹"
+        },
+        "seed": {
+          "branches": [
+            {
+              "kind": "word",
+              "label": "랭킹",
+              "icon": "trophy",
+              "children": [
+                {
+                  "label": "날씨별 절약왕 순위"
+                },
+                {
+                  "label": "친구끼리 주간 리그"
+                },
+                {
+                  "label": "절약 뱃지 보상"
+                }
+              ]
+            },
+            {
+              "kind": "word",
+              "label": "날씨",
+              "icon": "cloudRain",
+              "children": [
+                {
+                  "label": "지출 시점 날씨 자동 기록"
+                },
+                {
+                  "label": "비 오는 날 배달 경고"
+                }
+              ]
+            },
+            {
+              "kind": "aspect",
+              "label": "더 키워 보기",
+              "icon": "bulb",
+              "children": [
+                {
+                  "label": "날씨 예보 기반 예산 추천"
+                },
+                {
+                  "label": "지역별 절약 랭킹 대결"
+                }
+              ]
+            },
+            {
+              "kind": "aspect",
+              "label": "누가 쓰나",
+              "icon": "users",
+              "children": [
+                {
+                  "label": "자취하는 사회초년생"
+                },
+                {
+                  "label": "배달 잦은 대학생"
+                }
+              ]
+            },
+            {
+              "kind": "word",
+              "label": "가계부",
+              "icon": "book",
+              "children": [
+                {
+                  "label": "날씨 태그 지출 내역"
+                },
+                {
+                  "label": "날씨별 소비 리포트"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "latencyMs": 4715
+    }
+  ]
+}
