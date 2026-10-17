@@ -1,0 +1,21 @@
+# Render 배포 설정 (Blueprint). 필드 설명: https://render.com/docs/blueprint-spec
+# API 키(ANTHROPIC_API_KEY)는 여기에 쓰지 않는다. 키가 없으면 예시 응답 모드로 뜬다.
+# 키를 넣을 때는 Render 대시보드 → 서비스 → Environment에서 넣는다. (README › 빠른 시작 › Render에 배포하기)
+services:
+  - type: web
+    name: idea-wheels
+    runtime: node # 버전은 .node-version (22)
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit # main에 push하면 다시 배포
+    envVars:
+      - key: NODE_ENV
+        value: production # 프록시 뒤의 실제 IP로 요청 제한을 센다 (server/config.js)
+      - key: AI_MODEL
+        value: claude-sonnet-5-5
+      - key: AI_DAILY_LIMIT
+        value: "500"

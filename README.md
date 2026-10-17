@@ -108,6 +108,21 @@ npm run dev
 
 </details>
 
+<details>
+<summary><b>Render에 배포하기</b></summary>
+
+<br>
+
+설정은 [`render.yaml`](render.yaml)에 있어요. Node 버전은 [`.node-version`](.node-version)(22)을 따라요.
+
+1. Render에서 **New → Blueprint**를 누르고 이 레포를 고른 뒤 **Apply**를 눌러요.
+2. 배포가 끝나면 `https://<서비스 이름>.onrender.com/slides`로 발표 페이지가 열려요.
+3. `main`에 push하면 다시 배포돼요.
+
+키 없이 배포하면 예시 응답 모드로 떠요. 발표 페이지는 녹화된 답으로 그대로 돌아가요. Claude를 쓰려면 서비스의 **Environment**에 `ANTHROPIC_API_KEY`를 넣어요. 키는 둔 채 크레딧을 막고 싶으면 `AI_PROVIDER=mock`으로 바꿔요. 무료 플랜은 한동안 안 쓰면 잠들어요. 그래서 발표 전에 한 번 미리 열어 두세요.
+
+</details>
+
 <p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
 ## 🖥 화면 안내
