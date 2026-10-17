@@ -12,10 +12,10 @@
 [![Express](https://img.shields.io/badge/Express-5.3-000000?logo=express&logoColor=white)](https://expressjs.com)
 [![Claude](https://img.shields.io/badge/Claude-Sonnet_5.5-D97757?logo=anthropic&logoColor=white)](https://docs.claude.com)
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-no_build-F7DF1E?logo=javascript&logoColor=black)](#-사용-환경)
-[![Tests](https://img.shields.io/badge/tests-112_passing-2ea44f)](#-테스트)
+[![Tests](https://img.shields.io/badge/tests-125_passing-2ea44f)](#-테스트)
 [![Team](https://img.shields.io/badge/team-%EB%82%8C%EA%BD%8C%ED%98%82-8A2BE2)](#-작업-기록)
 
-[빠른 시작](#-빠른-시작) · [화면 안내](#-화면-안내) · [동작 원리](#-동작-원리) · [실제 테스트](#-실제-테스트) · [작업 기록](#-작업-기록)
+[빠른 시작](#-빠른-시작) · [화면 안내](#-화면-안내) · [발표 페이지](#-발표-페이지) · [동작 원리](#-동작-원리) · [실제 테스트](#-실제-테스트) · [작업 기록](#-작업-기록)
 
 <table>
   <tr>
@@ -45,6 +45,7 @@
 - 🗂 **보관함** — 아이디어를 브라우저에 100개까지 모아 둬요. 고정 · 찾기 · 이름 바꾸기가 되고, 새로고침해도 하던 대화가 이어져요.
 - 🔗 **공유 링크 · PNG** — 서버에 아무것도 저장하지 않고, 마인드맵을 압축해 주소 뒤에 담아 보내요. 그림 파일로 내려받을 수도 있어요.
 - 🎤 **발표 모드** — AI가 난타의 어느 글자를 어떻게 읽었는지 칠해서 보여 줘요. 발표장에서 "이게 왜 귤이야?"에 바로 답할 수 있어요.
+- 🖥 **발표 페이지** — `/slides`에서 슬라이드 옆 폰 화면에 진짜 앱이 돌아가요. 슬라이드를 넘기면 앱도 그 장면으로 가고, 녹화된 Sonnet 답을 써서 발표에 크레딧이 들지 않아요.
 - 🔑 **API 키 없이도 실행** — 키가 없으면 예시 응답 모드로 떠요. 화면 작업과 발표 리허설에 크레딧이 들지 않아요.
 
 <p align="right"><a href="#top">⬆ 맨 위로</a></p>
@@ -87,7 +88,7 @@ npm run dev
 | `npm run dev` | 서버를 띄우고, 파일을 고치면 알아서 다시 띄워요 (포트 3000) |
 | `npm run dev:mock` | 키가 있어도 예시 응답으로 띄워요 (포트 3001, 리허설 · 화면 작업용) |
 | `npm start` | 배포용으로 띄워요 |
-| `npm test` | 테스트 112개를 돌려요 |
+| `npm test` | 테스트 125개를 돌려요 |
 | `npm run measure` | 모델별 응답 시간을 재요 (`--yes` 없으면 예상 비용만 보여 줘요) |
 | `npm run capture` | README 화면을 다시 찍어요 (설치된 Chrome 사용, 크레딧 안 씀) |
 
@@ -166,6 +167,35 @@ npm run dev
 
 <p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
+## 🎤 발표 페이지
+
+서버를 띄우고 http://localhost:3000/slides 를 열어요. 왼쪽은 슬라이드 13장, 오른쪽은 폰 안에서 도는 **진짜 앱**이에요.
+
+<p align="center">
+  <img src="docs/images/11-slides.png" width="820" alt="발표 페이지: 왼쪽 해독 설명 슬라이드, 오른쪽 폰 속 앱이 같은 해독 결과를 보여 주는 화면">
+  <br>
+  <sub>6번 슬라이드. 왼쪽 설명과 같은 해독을 오른쪽 앱이 발표 모드로 보여 줘요.</sub>
+</p>
+
+- **슬라이드를 넘기면 앱도 그 장면으로 가요.** 앱이 실제 버튼을 차례로 눌러서 만들어요. 예를 들어 "가지 넓히기" 장에서는 더 뻗기 → 엉뚱하게 → 잇기를 눌러요.
+- **발표 중에 앱을 직접 눌러도 돼요.** 다음 슬라이드로 넘기면 그 장면을 처음부터 다시 틀어요.
+- **녹화 답**(기본)은 Sonnet 5.5가 실제로 낸 답(`public/data/demo-answers.json`)을 써요. 녹화에 없는 요청은 서버에 `x-bb-ai: mock`을 붙여 예시 응답으로 받아요. 그래서 키가 있어도 크레딧이 들지 않아요.
+- **실제 AI**로 바꾸면 서버가 평소처럼 답해요. 키가 있으면 진짜 Claude를 불러요.
+- 앱 화면은 저장소를 `bb.demo.v1.*`로 따로 써서 내 보관함 · 대화를 건드리지 않아요.
+
+| 키 | 하는 일 |
+|---|---|
+| `→` · `PageDown` · `Space` | 다음 슬라이드 |
+| `←` · `PageUp` | 이전 슬라이드 |
+| `Home` · `End` | 처음 · 끝 |
+| `F` | 전체 화면 |
+| `R` | 지금 장면을 처음부터 다시 |
+
+> [!TIP]
+> 발표 리모컨은 보통 `PageUp` · `PageDown`을 보내요. 앱 화면을 누른 뒤에도 이 두 키는 늘 슬라이드를 넘겨요. 화살표 키는 앱에서 글을 쓰거나 마인드맵을 움직이는 중이면 앱이 받아요.
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
 ## 🧭 동작 원리
 
 화면은 빌드 없이 ES 모듈로 바로 돌아요. 서버는 정적 파일을 주고 `/api`로 Claude를 대신 불러 줘요. **API 키는 서버 밖으로 나가지 않아요.**
@@ -222,6 +252,7 @@ sequenceDiagram
 | 난타 | `shared/mash.js` | 난타 만들기 · 대조 · 글자 위치 찾기. 서버와 화면이 같이 써요 |
 | 마인드맵 | `public/js/team/mindmap/` | 트리 모델 · 빈자리 배치 · 이동/확대 계산 · SVG 그리기 · 넓히기 동작 · PNG |
 | 보관 · 공유 | `public/js/team/archive.js` · `share.js` | localStorage 보관함, `#s=` 압축 링크 (deflate-raw + base64url) |
+| 발표 페이지 | `public/slides/` · `public/js/demo/` | 슬라이드, 녹화 답 찾기, 장면을 버튼 눌러 틀기 (`?demo=1`일 때만 불러와요) |
 
 > [!NOTE]
 > **메인 / 팀 나누기 규칙** — `js/main/`은 `js/team/`을 import하지 않아요. 두 기능은 `js/app.js`에서만 만나고, 테스트가 이 규칙을 검사해요.
@@ -234,17 +265,18 @@ sequenceDiagram
 npm test
 ```
 
-`node:test`로 **112개**가 돌아요. 실제 API는 부르지 않아요.
+`node:test`로 **125개**가 돌아요. 실제 API는 부르지 않아요.
 
 | 파일 | 개수 | 확인하는 것 |
 |---|---:|---|
 | `ai.test.js` | 24 | Claude 요청 모양(effort · 캐시 위치), 거절 · 다시 묻기 · 에러 코드, 서버 재검증 · 단어와 가지 짝, 난타 검사 |
-| `routes.test.js` | 12 | `/api` 주소별 응답 · 입력 검증, 요청 제한, 연결이 끊기면 AI 호출 취소 |
+| `routes.test.js` | 13 | `/api` 주소별 응답 · 입력 검증, 요청 제한, 연결이 끊기면 AI 호출 취소, `x-bb-ai: mock` |
+| `demo.test.js` | 11 | 발표 페이지: 녹화 답 찾기 · 녹화 단어와 난타 · 보관함 장면 · 장면 이어 틀기 |
 | `flows.test.js` | 11 | 창조 · 랜덤 아이디어 흐름(성공 · 실패 · 멈춤), AI 요청 하나씩 |
 | `archive.test.js` | 10 | 보관함 100개 정리, 공유 링크 왕복 · 잘린 링크 거부, 대화 되살리기, 발표 모드 글자 위치 |
 | `mindmap.test.js` | 10 | 트리 모델, 글자 줄바꿈 · 카드 크기, 화면 맞추기 · 확대 · 두 손가락 |
 | `mapedit.test.js` | 9 | 가지 붙이기 · 잇기 · 지우기 · 접기, 새 가지 빈자리 배치 |
-| `server.test.js` | 9 | 보안 헤더 · 에러 봉투 · 본문 크기 제한, 브라우저 파일에 키가 없는지, 메인 → 팀 import 금지 |
+| `server.test.js` | 10 | 보안 헤더 · 에러 봉투 · 본문 크기 제한, 브라우저 파일에 키가 없는지, 메인 → 팀 import 금지, 발표 페이지 |
 | `combo.test.js` | 8 | 분야 고르기 · 단어 카드 · 다시 뽑기 (1000번 뽑아도 0.5초 안) |
 | `words.test.js` | 7 | 단어 풀 형식, 겹치지 않게 뽑기 |
 | `config.test.js` | 6 | 키 유무에 따른 AI 고르기, 이상한 설정값 |
@@ -391,18 +423,19 @@ server/              Express 서버. API 키는 여기서만 써요
   routes/            main.js = /ideas/combo · team.js = /ideas/random · /map/grow · wild · bridge
 shared/              서버와 화면이 같이 쓰는 것: icons.js(아이콘) · mash.js(난타)
 public/              브라우저로 가는 파일
-  css/               tokens(라이트/다크 색) · base · glass · start · chat · retriever · mindmap · archive
-  data/words.json    분야별 단어 풀
+  css/               tokens(라이트/다크 색) · base · glass · start · chat · retriever · mindmap · archive · slides
+  data/              words.json(분야별 단어 풀) · demo-answers.json(녹화된 Sonnet 답)
   js/core/           dom · storage · theme · api · store · chatState · aiGate · session (양쪽 공용)
   js/ui/             화면 틀 · 시작화면 · 채팅 목록 · 입력창 · 결과 카드 · 토스트 (양쪽 공용)
   js/main/           [메인 기능] 단어장 · 단어 뽑기 · 단어 조합 흐름
   js/team/           [팀 기능] 랜덤 아이디어 · 리트리버 · 보관함 · 공유 링크 · 발표 모드
   js/team/mindmap/   [팀 기능] model · layout · viewport · render · gestures · actions · mapControls · export
+  js/demo/           발표 페이지의 앱 화면: answers(녹화 답) · scenes(장면) · demo(장면 틀기)
+  slides/            발표 페이지 (/slides): content(슬라이드 내용) · slides(넘기기 · 앱 잇기)
 scripts/             measure-latency.js(응답 시간 재기) · capture-readme.js(README 화면 찍기)
-  fixtures/          README 화면에 쓰는 녹화된 Sonnet 답
   results/           실제 측정 결과 (.md · .json)
 docs/images/         README 스크린샷
-tests/               node:test 112개
+tests/               node:test 125개
 ```
 
 <p align="right"><a href="#top">⬆ 맨 위로</a></p>
@@ -433,7 +466,7 @@ tests/               node:test 112개
 | 3. 마인드맵 보기 | 10~11 | SVG 마인드맵, 이동 · 확대, 채팅 ⇄ 마인드맵 전환 (중간 발표) | [`5b44a41`](https://github.com/konga22/idea-wheels/commit/5b44a41) | ✅ |
 | 4. 넓히기 | 12 | 더 뻗기, 엉뚱하게, 직접 쓰기, 잇기, 접기 · 이름 고치기 · 지우기 | [`2832917`](https://github.com/konga22/idea-wheels/commit/2832917) | ✅ |
 | 5. 보관 · 공유 | 12~13 | 보관함, 공유 링크, PNG, 발표 모드, 새로고침해도 이어 보기 | [`5934d0c`](https://github.com/konga22/idea-wheels/commit/5934d0c) | ✅ |
-| 6. 다듬기 · 배포 | 13~14 | Render 배포, 리허설 (최종 발표) | – | ⏳ |
+| 6. 다듬기 · 배포 | 13~14 | 발표 페이지 ✅, Render 배포, 리허설 (최종 발표) | – | ⏳ |
 
 설계와 결정 기록은 [기술 스펙](.codex/temp/bojobakwi-technical-spec.md)에 있어요.
 
@@ -444,6 +477,8 @@ tests/               node:test 112개
 - API 키는 서버 환경변수에만 둬요. `public/`에 키 모양 글자가 들어가면 테스트가 실패해요.
 - 화면에 글을 넣을 때 `innerHTML`을 쓰지 않아요. `js/core/dom.js`의 `h()`로 만들어요.
 - CSP가 인라인 스크립트 · 스타일을 막아요. 스타일은 CSS 파일에 쓰거나 `setStyle()`로 넣어요.
+- 다른 사이트는 앱을 iframe으로 띄우지 못해요(`frame-ancestors 'self'`). 같은 서버의 발표 페이지만 띄워요.
+- `x-bb-ai: mock` 헤더는 예시 응답으로 바꾸기만 해요. 누가 붙여도 비용이 줄 뿐 늘지 않아요.
 - AI 답은 그대로 믿지 않아요. 서버가 길이 · 아이콘 · 조각 위치를 다시 확인한 뒤에 보내요.
 - 서버에는 아이디어를 저장하지 않아요. 공유 링크의 `#` 뒤는 서버로 보내지지 않아요.
 
