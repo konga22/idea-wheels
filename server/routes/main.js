@@ -5,13 +5,13 @@ import { validateBody, callAI, publicMeta } from '../lib/aiCall.js'
 import { ComboRequest } from '../ai/schemas.js'
 
 /**
- * @param {{ provider: import('../ai/provider.js').AIProvider, rateLimit: import('express').RequestHandler, log?: Console }} deps
+ * @param {{ providerFor: (req: import('express').Request) => import('../ai/provider.js').AIProvider, rateLimit: import('express').RequestHandler, log?: Console }} deps
  */
-export function mainRoutes({ provider, rateLimit, log = console }) {
+export function mainRoutes({ providerFor, rateLimit, log = console }) {
   const router = Router()
 
   router.post('/ideas/combo', validateBody(ComboRequest), rateLimit, async (req, res) => {
-    const result = await callAI(req, res, provider, 'combo', res.locals.input, log)
+    const result = await callAI(req, res, providerFor(req), 'combo', res.locals.input, log)
     if (result) sendOk(res, { ...result.data, meta: publicMeta(result.meta) })
   })
 

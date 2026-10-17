@@ -15,9 +15,12 @@ const REVEAL_MS = 1400 // 찾은 조각 3개가 차례로 나타나는 시간
 
 /**
  * @param {ReturnType<typeof import('../core/store.js').createStore>} store
- * @param {{ gate: ReturnType<typeof import('../core/aiGate.js').createAiGate> }} deps
+ * @param {{
+ *   gate: ReturnType<typeof import('../core/aiGate.js').createAiGate>,
+ *   topicMash?: (topic: string) => string | null,  발표 페이지가 녹화 때와 같은 난타를 내놓는다 (js/demo/)
+ * }} deps
  */
-export function createRandomFlow(store, { gate }) {
+export function createRandomFlow(store, { gate, topicMash = () => null }) {
   function apply(patch) {
     if (patch) store.set(patch)
   }
@@ -29,7 +32,7 @@ export function createRandomFlow(store, { gate }) {
 
   /** @param {string} topic */
   async function submitTopic(topic) {
-    const next = startDecode(store.get(), topic, makeMash())
+    const next = startDecode(store.get(), topic, topicMash(topic) ?? makeMash())
     if (!next) return
     const decodeId = next.msgs.at(-1).id
 

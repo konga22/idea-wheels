@@ -28,9 +28,10 @@ const MIN_WILD_MS = 1200 // 리트리버 자판은 이만큼은 보여 준다
  *   notify: (message: string) => void,
  *   focusOn: (ids: string[]) => void,
  *   onClose: () => void,
+ *   wildMash?: (path: string[]) => string | null,  발표 페이지가 녹화 때와 같은 난타를 내놓는다 (js/demo/)
  * }} deps
  */
-export function createMapActions(store, { gate, notify, focusOn, onClose }) {
+export function createMapActions(store, { gate, notify, focusOn, onClose, wildMash = () => null }) {
   const get = () => store.get()
 
   /** 서버에 보낼 가지 정보: 가운데 → 대상 경로(최대 6단계), 이미 있는 하위 가지(최대 12개) */
@@ -79,10 +80,11 @@ export function createMapActions(store, { gate, notify, focusOn, onClose }) {
   async function wild(id) {
     if (!canAct(id)) return
     const map = get().map
-    const mash = makeMash()
+    const info = branchInfo(map, id)
+    const mash = wildMash(info.path) ?? makeMash()
     const startedAt = Date.now()
     const res = await gate.run({ mapBusy: id, mapSel: null, mapMoreOpen: false, mapWild: { mash, startedAt } }, async (signal) => {
-      const data = await apiPost('/map/wild', { ...branchInfo(map, id), mash }, { signal })
+      const data = await apiPost('/map/wild', { ...info, mash }, { signal })
       await wait(MIN_WILD_MS - (Date.now() - startedAt), signal)
       signal.throwIfAborted()
       return data

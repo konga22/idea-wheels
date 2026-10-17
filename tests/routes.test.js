@@ -3,6 +3,7 @@ import { test, before, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { createApp } from '../server/app.js'
 import { createMockProvider } from '../server/ai/mock.js'
+import { AppError } from '../server/lib/errors.js'
 import { makeMash } from '../shared/mash.js'
 
 const quiet = { info() {}, warn() {}, error() {} }
@@ -40,6 +41,23 @@ test('POST /api/ideas/combo: 아이디어 + 가지 5개 + meta', async () => {
   assert.equal(data.seed.branches.length, 5)
   assert.deepEqual(Object.keys(data.meta).sort(), ['latencyMs', 'model', 'promptVersion', 'provider'])
   assert.equal(data.meta.provider, 'mock')
+})
+
+test("'x-bb-ai: mock'을 붙인 요청은 키가 있어도 예시 응답으로 답한다 (발표 페이지)", async () => {
+  let called = 0
+  const paid = { name: 'anthropic', model: 'paid', async generate() { called += 1; throw new AppError('AI_UNAVAILABLE') } }
+  const url = await start({ provider: paid, mock: createMockProvider({ delayMs: [0, 0] }) })
+  const res = await fetch(url + '/api/ideas/combo', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-bb-ai': 'mock' },
+    body: JSON.stringify({ category: '음식 개발', words: ['레몬', '치즈', '꿀'] }),
+  })
+  assert.equal(res.status, 200)
+  assert.equal((await res.json()).data.meta.provider, 'mock')
+  assert.equal(called, 0)
+  const plain = await post(url, '/api/ideas/combo', { category: '음식 개발', words: ['레몬', '치즈', '꿀'] })
+  assert.equal(plain.status, 503, '헤더가 없으면 원래 AI를 부른다')
+  assert.equal(called, 1)
 })
 
 test('POST /api/ideas/combo: 단어가 3개가 아니거나 너무 길면 BAD_REQUEST', async () => {

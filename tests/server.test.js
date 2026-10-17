@@ -78,9 +78,19 @@ test('GET /: 시작화면과 보안 헤더', async () => {
   assert.match(csp, /default-src 'self'/)
   assert.match(csp, /object-src 'none'/)
   assert.doesNotMatch(csp, /unsafe-inline|unsafe-eval/)
+  assert.match(csp, /frame-ancestors 'self'/, '같은 서버(발표 페이지)만 앱을 띄울 수 있다')
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff')
   assert.equal(res.headers.get('x-powered-by'), null)
   assert.match(await res.text(), /<div id="app"/)
+})
+
+test('GET /slides/: 발표 페이지와 녹화 답', async () => {
+  const page = await fetch(`${base}/slides/`)
+  assert.equal(page.status, 200)
+  assert.match(await page.text(), /<main id="slides"/)
+  const answers = await fetch(`${base}/data/demo-answers.json`)
+  assert.equal(answers.status, 200)
+  assert.ok((await answers.json()).combo.data.idea.title)
 })
 
 test('정적 파일: 공용 아이콘과 단어 풀', async () => {

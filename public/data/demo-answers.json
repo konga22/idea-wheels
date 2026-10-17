@@ -1,5 +1,5 @@
 {
-  "note": "README 화면 캡처용. 2026-10-17 측정 때 Sonnet 5.5가 실제로 낸 답을 그대로 옮겼다 (scripts/results/).",
+  "note": "발표 페이지(/slides)의 앱 화면과 README 화면 캡처가 쓰는 녹화된 답. 2026-10-17 측정 때 Sonnet 5.5가 실제로 낸 답을 그대로 옮겼다 (scripts/results/).",
   "combo": {
     "input": {
       "category": "음식 개발",

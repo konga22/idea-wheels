@@ -20,7 +20,7 @@ const CONTENT_SECURITY_POLICY = [
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
-  "frame-ancestors 'none'",
+  "frame-ancestors 'self'", // 발표 페이지(/slides)가 같은 서버의 앱을 옆에 띄운다. 다른 사이트는 못 띄운다.
 ].join('; ')
 
 export function securityHeaders(req, res, next) {

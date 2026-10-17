@@ -23,9 +23,10 @@ const INSETS = { top: 124, bottom: 92, side: 12 }
  *   notify: (message: string) => void,
  *   onMenu: () => void, onSave: () => void, onClose: () => void,
  *   onAdopt: () => void, onLeaveShared: () => void,  보기 전용일 때: 내 보관함에 담기 · 새로 시작
+ *   wildMash?: (path: string[]) => string | null,  발표 페이지용 (actions.js)
  * }} deps
  */
-export function createMapView(store, { gate, notify, onMenu, onSave, onClose, onAdopt, onLeaveShared }) {
+export function createMapView(store, { gate, notify, onMenu, onSave, onClose, onAdopt, onLeaveShared, wildMash }) {
   const world = s('g', { class: 'bb-map__world' })
   const svg = s('svg', { class: 'bb-map__svg', role: 'group', 'aria-label': '마인드맵 가지' }, world)
   const viewport = h('div', {
@@ -75,7 +76,7 @@ export function createMapView(store, { gate, notify, onMenu, onSave, onClose, on
     if (!inside) setView(fitView(bounds, size(), INSETS, view.z), true)
   }
 
-  const actions = createMapActions(store, { gate, notify, focusOn, onClose })
+  const actions = createMapActions(store, { gate, notify, focusOn, onClose, wildMash })
   const controls = createMapControls(store, actions, { onReopen: onClose, onAdopt, onLeaveShared })
 
   // ── 내보내기: PNG · 보기 전용 링크 ──

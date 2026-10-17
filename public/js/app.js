@@ -24,6 +24,11 @@ import { createArchiveDrawer } from './team/archiveDrawer.js'
 import { initialPresenter, savePresenter } from './team/presenter.js'
 import { decodeShare, SHARE_PREFIX } from './team/share.js'
 
+// 발표 페이지(/slides)의 앱 화면이면 녹화 답 · 장면 틀기를 켠다. 평소에는 불러오지도 않는다. (js/demo/)
+const demo = new URLSearchParams(window.location.search).get('demo') === '1'
+  ? await import('./demo/demo.js').then((m) => m.startDemo())
+  : null
+
 applyTheme()
 watchSystemTheme()
 
@@ -71,8 +76,8 @@ const store = createStore({
 const gate = createAiGate(store)
 const keeper = createKeeper(store, { storage: { load, save, remove }, notify: toast, resetView: { ...NO_MAP_EDIT, readOnly: false, shared: null } })
 const openDrawer = () => store.set({ drawerOpen: true })
-const combo = createComboFlow(store, { gate, notify: toast })
-const random = createRandomFlow(store, { gate })
+const combo = createComboFlow(store, { gate, notify: toast, pickWords: demo?.hooks.pickWords })
+const random = createRandomFlow(store, { gate, topicMash: demo?.hooks.topicMash })
 const flows = { combo, random }
 
 function startMode(mode) {
@@ -144,6 +149,7 @@ const mapView = createMapView(store, {
     if (id && keeper.open(id)) toast('내 보관함에 담았어요')
   },
   onLeaveShared: () => window.location.replace(window.location.pathname),
+  wildMash: demo?.hooks.wildMash,
 })
 const drawer = createArchiveDrawer(store, {
   keeper,
@@ -236,6 +242,8 @@ async function openSharedFromHash() {
 }
 openSharedFromHash()
 window.addEventListener('hashchange', openSharedFromHash)
+
+demo?.attach(store)
 
 apiGet('/health', { timeoutMs: 5000 })
   .then((health) => store.set({ provider: health.provider }))

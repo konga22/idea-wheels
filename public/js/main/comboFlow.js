@@ -11,11 +11,19 @@ import { createComboViews } from './comboView.js'
 
 /**
  * @param {ReturnType<typeof import('../core/store.js').createStore>} store
- * @param {{ gate: ReturnType<typeof import('../core/aiGate.js').createAiGate>, notify: (message: string) => void }} deps
+ * @param {{
+ *   gate: ReturnType<typeof import('../core/aiGate.js').createAiGate>,
+ *   notify: (message: string) => void,
+ *   pickWords?: (label: string, avoid: string[]) => string[] | null,  발표 페이지가 녹화해 둔 단어를 먼저 내놓는다 (js/demo/)
+ * }} deps
  */
-export function createComboFlow(store, { gate, notify }) {
+export function createComboFlow(store, { gate, notify, pickWords = () => null }) {
   /** @type {ReturnType<typeof import('./categories.js').createWordBook> | null} */
   let book = null
+
+  /** 분야 풀에서 단어 3개. avoid는 방금 나온 단어 (다시 뽑기) */
+  const draw = (b, categoryId, label, avoid = []) =>
+    pickWords(label, avoid) ?? drawWords(b.pool(categoryId), 3, { avoid })
 
   async function wordBook() {
     try {
@@ -42,7 +50,7 @@ export function createComboFlow(store, { gate, notify }) {
     const b = await wordBook()
     if (!b) return
     const category = b.match(text)
-    apply(typedCategory(store.get(), text, category, drawWords(b.pool(category?.id ?? null))))
+    apply(typedCategory(store.get(), text, category, draw(b, category?.id ?? null, category?.name ?? text)))
   }
 
   /** 창조: 단어 3개를 서버로 보내 아이디어를 받는다. */
@@ -66,7 +74,7 @@ export function createComboFlow(store, { gate, notify }) {
   async function again(resultMsg) {
     const b = await wordBook()
     const source = resultMsg.source
-    if (b) apply(drawAgain(store.get(), source, drawWords(b.pool(source.categoryId), 3, { avoid: source.words })))
+    if (b) apply(drawAgain(store.get(), source, draw(b, source.categoryId, source.label, source.words)))
   }
 
   /** 실패 안내의 '다시 시도' */
@@ -78,7 +86,7 @@ export function createComboFlow(store, { gate, notify }) {
 
   const actions = {
     pickCategory(msgId, category) {
-      if (book) apply(pickCategory(store.get(), msgId, category, drawWords(book.pool(category.id))))
+      if (book) apply(pickCategory(store.get(), msgId, category, draw(book, category.id, category.name)))
     },
 
     /**
@@ -89,7 +97,7 @@ export function createComboFlow(store, { gate, notify }) {
     reroll(msgId, startedAt = performance.now()) {
       const msg = findMessage(store.get(), msgId)
       if (!book || !msg) return
-      apply(rerollWords(store.get(), msgId, drawWords(book.pool(msg.categoryId), 3, { avoid: msg.words })))
+      apply(rerollWords(store.get(), msgId, draw(book, msg.categoryId, msg.label, msg.words)))
       requestAnimationFrame(() => {
         performance.measure('bb:reroll', { start: startedAt, end: performance.now() })
       })

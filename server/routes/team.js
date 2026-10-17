@@ -11,14 +11,14 @@ import { RandomRequest, GrowRequest, WildRequest, BridgeRequest } from '../ai/sc
 import { isValidMash, mashContains } from '../../shared/mash.js'
 
 /**
- * @param {{ provider: import('../ai/provider.js').AIProvider, rateLimit: import('express').RequestHandler, log?: Console }} deps
+ * @param {{ providerFor: (req: import('express').Request) => import('../ai/provider.js').AIProvider, rateLimit: import('express').RequestHandler, log?: Console }} deps
  */
-export function teamRoutes({ provider, rateLimit, log = console }) {
+export function teamRoutes({ providerFor, rateLimit, log = console }) {
   const router = Router()
 
   router.post('/ideas/random', validateBody(RandomRequest), checkMash, rateLimit, async (req, res) => {
     const input = res.locals.input
-    const result = await callAI(req, res, provider, 'decode', input, log)
+    const result = await callAI(req, res, providerFor(req), 'decode', input, log)
     if (!result) return
     const { fragments, ...rest } = result.data
     sendOk(res, {
@@ -30,13 +30,13 @@ export function teamRoutes({ provider, rateLimit, log = console }) {
   })
 
   router.post('/map/grow', validateBody(GrowRequest), rateLimit, async (req, res) => {
-    const result = await callAI(req, res, provider, 'grow', res.locals.input, log)
+    const result = await callAI(req, res, providerFor(req), 'grow', res.locals.input, log)
     if (result) sendOk(res, { ...result.data, meta: publicMeta(result.meta) })
   })
 
   router.post('/map/wild', validateBody(WildRequest), checkMash, rateLimit, async (req, res) => {
     const input = res.locals.input
-    const result = await callAI(req, res, provider, 'wild', input, log)
+    const result = await callAI(req, res, providerFor(req), 'wild', input, log)
     if (!result) return
     sendOk(res, {
       children: result.data.children.map((c) => ({ ...c, verified: mashContains(input.mash, c.jamo) })),
@@ -45,7 +45,7 @@ export function teamRoutes({ provider, rateLimit, log = console }) {
   })
 
   router.post('/map/bridge', validateBody(BridgeRequest), rateLimit, async (req, res) => {
-    const result = await callAI(req, res, provider, 'bridge', res.locals.input, log)
+    const result = await callAI(req, res, providerFor(req), 'bridge', res.locals.input, log)
     if (result) sendOk(res, { ...result.data, meta: publicMeta(result.meta) })
   })
 

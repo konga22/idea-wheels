@@ -1,19 +1,18 @@
 // README 화면 캡처: npm run capture → docs/images/*.png
 // 이 컴퓨터에 설치된 Chrome으로 앱을 직접 눌러 가며 찍는다. (playwright-core, 브라우저를 따로 내려받지 않음)
-// AI 답은 2026-10-17 측정 때 Sonnet 5.5가 실제로 낸 답(scripts/fixtures/readme-answers.json)을 돌려준다.
+// AI 답은 2026-10-17 측정 때 Sonnet 5.5가 실제로 낸 답(public/data/demo-answers.json, 발표 페이지와 같은 것)을 돌려준다.
 // 그래서 크레딧을 쓰지 않고, 몇 번을 찍어도 같은 화면이 나온다.
 import { chromium } from 'playwright-core'
 import { readFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { createApp } from '../server/app.js'
 import { createMockProvider } from '../server/ai/mock.js'
-import { createMap } from '../public/js/team/mindmap/model.js'
-import { toRecord } from '../public/js/team/archive.js'
+import { archiveRecords } from '../public/js/demo/answers.js'
 import { mashContains } from '../shared/mash.js'
 
 const ROOT = new URL('..', import.meta.url)
 const OUT = new URL('docs/images/', ROOT)
-const fx = JSON.parse(await readFile(new URL('scripts/fixtures/readme-answers.json', ROOT), 'utf8'))
+const fx = JSON.parse(await readFile(new URL('public/data/demo-answers.json', ROOT), 'utf8'))
 const quiet = { info() {}, warn() {}, error() {} }
 
 // ── 녹화된 AI 답 ──
@@ -27,17 +26,8 @@ const ANSWERS = {
   '/api/map/bridge': { delay: 900, data: { ...fx.bridge.data, meta: meta(fx.bridge.latencyMs) } },
 }
 
-// ── 보관함에 미리 넣어 둘 아이디어 ──
-function archiveSeed() {
-  const records = fx.archive.map((sample, i) => {
-    const kind = sample.data.fragments ? 'random' : 'combo'
-    const result = { ...sample.data, kind, source: sample.input, meta: { provider: 'anthropic' } }
-    const map = createMap({ id: 'm1', ...result })
-    return toRecord({ id: `i_readme${i}`, result, map, pinned: i === 0, now: Date.UTC(2026, 9, 17 - i, 9) })
-  })
-  const index = records.map((r) => ({ id: r.id, title: r.title, kind: r.kind, updatedAt: r.updatedAt, pinned: r.pinned }))
-  return { index, records }
-}
+// ── 보관함에 미리 넣어 둘 아이디어 (발표 페이지의 보관함 장면과 같다) ──
+const archiveSeed = () => archiveRecords(fx, Date.UTC(2026, 9, 17, 9))
 
 // ── 앱 서버 (AI는 위 녹화 답으로 바꿔 치기) ──
 const app = createApp({ provider: createMockProvider({ delayMs: [0, 0] }), version: 'readme', log: quiet })
@@ -204,6 +194,21 @@ console.log('README 화면 캡처')
   await wait(1000)
   await shot(page, '10-desktop')
   await page.context().close()
+}
+
+// ⑪ 발표 페이지: 왼쪽 슬라이드 + 오른쪽 폰 속 앱. 앱은 발표 페이지 스스로 녹화 답으로 장면을 튼다.
+{
+  const context = await browser.newContext({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 1.5, colorScheme: 'light', locale: 'ko-KR' })
+  const page = await context.newPage()
+  await page.goto(`${base}/slides/#6`, { waitUntil: 'networkidle' })
+  await page.evaluate(() => document.fonts.ready)
+  await page.waitForFunction(() => {
+    const state = document.querySelector('.sl-frame')?.contentWindow?.__bbDemo?.state
+    return state?.scene === 'presenter' && !state.running
+  }, null, { timeout: 30_000 })
+  await wait(800)
+  await shot(page, '11-slides')
+  await context.close()
 }
 
 await browser.close()
