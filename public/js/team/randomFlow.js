@@ -12,6 +12,8 @@ import { createRandomViews } from './randomView.js'
 
 const MIN_TYPING_MS = 1200 // AI가 빨리 답해도 리트리버는 이만큼은 보여 준다. (기술 스펙 8.3)
 const REVEAL_MS = 1400 // 찾은 조각 3개가 차례로 나타나는 시간
+// 서버는 해독을 25초씩 최대 두 번 기다린다 (server/ai/anthropic.js). 브라우저는 그보다 조금 더 기다린다.
+const DECODE_TIMEOUT_MS = 55_000
 
 /**
  * @param {ReturnType<typeof import('../core/store.js').createStore>} store
@@ -57,12 +59,12 @@ export function createRandomFlow(store, { gate, topicMash = () => null }) {
   async function requestDecode(topic, decodeId, signal) {
     const { mash } = findMessage(store.get(), decodeId)
     try {
-      return await apiPost('/ideas/random', { topic, mash }, { signal })
+      return await apiPost('/ideas/random', { topic, mash }, { signal, timeoutMs: DECODE_TIMEOUT_MS })
     } catch (err) {
       if (err?.code !== 'MASH_INVALID') throw err
       const fresh = makeMash()
       apply(remash(store.get(), decodeId, fresh))
-      return apiPost('/ideas/random', { topic, mash: fresh }, { signal })
+      return apiPost('/ideas/random', { topic, mash: fresh }, { signal, timeoutMs: DECODE_TIMEOUT_MS })
     }
   }
 

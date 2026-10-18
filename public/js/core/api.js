@@ -2,7 +2,7 @@
 // 서버 에러 봉투: { ok: false, error: { code, message, retryable, requestId } }
 // 브라우저에서만 생기는 코드: ABORTED(사용자가 멈춤), NETWORK(서버에 못 닿음), AI_TIMEOUT(기다리다 끊음)
 
-// 서버는 Claude를 15초씩 최대 두 번 기다린다. 브라우저는 그보다 조금 더 기다린다.
+// 서버는 Claude를 15초씩 최대 두 번 기다린다. 브라우저는 그보다 조금 더 기다린다. (해독은 randomFlow.js가 더 길게 준다)
 const DEFAULT_TIMEOUT_MS = 35_000
 
 /**

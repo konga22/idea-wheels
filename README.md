@@ -12,7 +12,7 @@
 [![Express](https://img.shields.io/badge/Express-5.3-000000?logo=express&logoColor=white)](https://expressjs.com)
 [![Claude](https://img.shields.io/badge/Claude-Sonnet_5.5-D97757?logo=anthropic&logoColor=white)](https://docs.claude.com)
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-no_build-F7DF1E?logo=javascript&logoColor=black)](#-사용-환경)
-[![Tests](https://img.shields.io/badge/tests-126_passing-2ea44f)](#-테스트)
+[![Tests](https://img.shields.io/badge/tests-127_passing-2ea44f)](#-테스트)
 [![Team](https://img.shields.io/badge/team-%EB%82%8C%EA%BD%8C%ED%98%82-8A2BE2)](#-작업-기록)
 
 [빠른 시작](#-빠른-시작) · [화면 안내](#-화면-안내) · [발표 페이지](#-발표-페이지) · [동작 원리](#-동작-원리) · [실제 테스트](#-실제-테스트) · [작업 기록](#-작업-기록)
@@ -88,7 +88,7 @@ npm run dev
 | `npm run dev` | 서버를 띄우고, 파일을 고치면 알아서 다시 띄워요 (포트 3000) |
 | `npm run dev:mock` | 키가 있어도 예시 응답으로 띄워요 (포트 3001, 리허설 · 화면 작업용) |
 | `npm start` | 배포용으로 띄워요 |
-| `npm test` | 테스트 126개를 돌려요 |
+| `npm test` | 테스트 127개를 돌려요 |
 | `npm run measure` | 모델별 응답 시간을 재요 (`--yes` 없으면 예상 비용만 보여 줘요) |
 | `npm run check-injection` | 프롬프트 인젝션 공격 문장을 실제 서버 경로로 넣어 점검해요 (`--yes` 필요, 약 $0.1) |
 | `npm run capture` | README 화면을 다시 찍어요 (설치된 Chrome 사용, 크레딧 안 씀) |
@@ -261,7 +261,7 @@ sequenceDiagram
 
 | 부분 | 파일 | 맡은 일 |
 |---|---|---|
-| AI 연결 | `server/ai/anthropic.js` | `messages.create` + zod 구조화 출력, 시스템 프롬프트 캐시, 15초 제한, 거절 · 이상한 답 처리 |
+| AI 연결 | `server/ai/anthropic.js` | `messages.create` + zod 구조화 출력, 시스템 프롬프트 캐시, 15초 제한(해독은 25초), 거절 · 이상한 답 처리 |
 | 프롬프트 | `server/ai/prompts/` | 창조 · 해독 · 더 뻗기 · 엉뚱하게 · 잇기. 버전을 `meta.promptVersion`으로 남겨요 |
 | 서버 재검증 | `server/ai/normalize.js` | 길이 자르기, 없는 아이콘 바꾸기, 겹친 가지 빼기, 단어와 가지 짝 맞추기 |
 | 요청 제한 | `server/lib/rateLimit.js` | IP마다 1분에 20번, 서버 전체 하루 상한. 사용자가 떠나면 AI 호출도 멈춰요 |
@@ -281,11 +281,11 @@ sequenceDiagram
 npm test
 ```
 
-`node:test`로 **126개**가 돌아요. 실제 API는 부르지 않아요.
+`node:test`로 **127개**가 돌아요. 실제 API는 부르지 않아요.
 
 | 파일 | 개수 | 확인하는 것 |
 |---|---:|---|
-| `ai.test.js` | 25 | Claude 요청 모양(effort · 캐시 위치), 거절 · 다시 묻기 · 에러 코드, 서버 재검증 · 단어와 가지 짝, 난타 검사 |
+| `ai.test.js` | 26 | Claude 요청 모양(effort · 캐시 위치), 거절 · 다시 묻기 · 에러 코드, 서버 재검증 · 단어와 가지 짝, 난타 검사 |
 | `routes.test.js` | 13 | `/api` 주소별 응답 · 입력 검증, 요청 제한, 연결이 끊기면 AI 호출 취소, `x-bb-ai: mock` |
 | `demo.test.js` | 11 | 발표 페이지: 녹화 답 찾기 · 녹화 단어와 난타 · 보관함 장면 · 장면 이어 틀기 |
 | `flows.test.js` | 11 | 창조 · 랜덤 아이디어 흐름(성공 · 실패 · 멈춤), AI 요청 하나씩 |
@@ -406,7 +406,7 @@ npm run measure -- --models claude-sonnet-5-5 --tasks combo,decode --runs 10 --y
 
 <br>
 
-Claude 호출이 실패했거나 15초를 넘겼어요(`AI_UNAVAILABLE`, `AI_TIMEOUT`). 한 번은 자동으로 다시 해 봐요. 발표 당일처럼 꼭 화면이 나와야 하는 날에는 `AI_FALLBACK_TO_MOCK=true`로 두면 실패할 때 예시 응답으로 대신 답해요.
+Claude 호출이 실패했거나 15초(해독은 25초)를 넘겼어요(`AI_UNAVAILABLE`, `AI_TIMEOUT`). 한 번은 자동으로 다시 해 봐요. 발표 당일처럼 꼭 화면이 나와야 하는 날에는 `AI_FALLBACK_TO_MOCK=true`로 두면 실패할 때 예시 응답으로 대신 답해요.
 
 </details>
 
@@ -451,7 +451,7 @@ public/              브라우저로 가는 파일
 scripts/             measure-latency.js(응답 시간 재기) · capture-readme.js(README 화면 찍기)
   results/           실제 측정 결과 (.md · .json)
 docs/images/         README 스크린샷
-tests/               node:test 126개
+tests/               node:test 127개
 ```
 
 <p align="right"><a href="#top">⬆ 맨 위로</a></p>

@@ -415,6 +415,7 @@ import Anthropic from '@anthropic-ai/sdk'
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod'
 
 const client = new Anthropic({ timeout: 15_000, maxRetries: 1 }) // 키는 ANTHROPIC_API_KEY에서 자동으로 읽음
+// 해독(decode)만 요청마다 timeout: 25_000을 준다. 10~14초 걸려서 15초로는 가끔 끊긴다. (2026-10-18)
 const format = zodOutputFormat(prompt.schema)
 
 const res = await client.messages.create({
@@ -513,7 +514,7 @@ type ApiError = { code: ErrorCode; message: string /* 화면에 보여 줄 한�
 | `PAYLOAD_TOO_LARGE` | 413 | ✕ | 본문 16KB 초과 | "내용이 너무 길어요" |
 | `RATE_LIMITED` | 429 | ○ | 같은 IP에서 1분에 20회 초과 | "잠깐 쉬었다 해요" + 남은 초 |
 | `DAILY_LIMIT` | 429 | ✕ | 서버 하루 호출 수(`AI_DAILY_LIMIT`) 초과 | "오늘은 여기까지" |
-| `AI_TIMEOUT` | 504 | ○ | AI 응답이 15초 안에 안 옴 (재시도 1회) | 카드에 다시 시도 버튼 |
+| `AI_TIMEOUT` | 504 | ○ | AI 응답이 15초(해독은 25초) 안에 안 옴 (재시도 1회) | 카드에 다시 시도 버튼 |
 | `AI_REFUSED` | 422 | ✕ | `stop_reason: refusal` | "다른 주제로 해 볼까요?" |
 | `AI_BAD_OUTPUT` | 502 | ○ | 파싱 실패, 재검증 실패 (1회 재시도 후) | 다시 시도 버튼 |
 | `AI_UNAVAILABLE` | 503 | ○ | 인증 실패, AI 서버 과부하·5xx, 네트워크 | 다시 시도 버튼 (서버 로그에 원인) |

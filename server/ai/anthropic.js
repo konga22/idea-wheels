@@ -11,11 +11,14 @@ const MAX_ATTEMPTS = 2 // AI_BAD_OUTPUT이면 한 번만 다시 묻는다. (기�
 // 출력 상한. 실제 출력은 창조 ~400, 해독 ~1,000토큰이다 (scripts/results/).
 // "아주 길게 써" 같은 프롬프트 인젝션이 비용을 부풀리지 못하게 넉넉한 만큼만 연다. 여기서 끊기면 다시 묻지 않는다.
 export const MAX_OUTPUT_TOKENS = 2500
+// 작업마다 더 기다려야 하는 시간. 해독(decode)은 조각 3개를 찾고 엮느라 10~14초 걸려서
+// 기본 15초로는 가끔 끊긴다 (scripts/results/). 측정처럼 더 길게 주면 그쪽을 쓴다.
+export const SLOW_TASK_TIMEOUT_MS = { decode: 25_000 }
 
 /**
  * @param {{
  *   model: string,
- *   timeoutMs?: number,   한 번 부를 때 기다리는 시간
+ *   timeoutMs?: number,   한 번 부를 때 기다리는 시간 (해독은 SLOW_TASK_TIMEOUT_MS만큼은 기다린다)
  *   maxRetries?: number,  시간 초과 · 429 · 5xx일 때 SDK가 다시 부르는 횟수
  *   client?: Pick<Anthropic, 'messages'>,  테스트에서 가짜 클라이언트를 넣는다.
  *   log?: Pick<Console, 'warn'>,
@@ -48,7 +51,7 @@ export function createAnthropicProvider({
         messages: [{ role: 'user', content: prompt.user(input) }],
         // effort low: 짧은 JSON이라 깊게 생각할 필요가 없다. thinking은 보내지 않는다(Opus 5.5는 끌 수 없다).
         output_config: { effort: 'low', format },
-      }, { signal })
+      }, { signal, timeout: Math.max(timeoutMs, SLOW_TASK_TIMEOUT_MS[task] ?? 0) })
     } catch (err) {
       throw fromSdkError(err, task, log)
     }

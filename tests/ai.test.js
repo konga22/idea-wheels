@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Anthropic from '@anthropic-ai/sdk'
-import { createAnthropicProvider, MAX_OUTPUT_TOKENS } from '../server/ai/anthropic.js'
+import { createAnthropicProvider, MAX_OUTPUT_TOKENS, SLOW_TASK_TIMEOUT_MS } from '../server/ai/anthropic.js'
 import { withMockFallback } from '../server/ai/provider.js'
 import { createMockProvider } from '../server/ai/mock.js'
 import { clip, cleanChildren, alignWordBranches, toComboResponse, toDecodeResponse, LIMITS } from '../server/ai/normalize.js'
@@ -192,6 +192,21 @@ test('Claude: 요청 형식 — effort low, 구조화 출력, 시스템 프롬�
   assert.equal(meta.provider, 'anthropic')
   assert.equal(meta.promptVersion, 'combo@2')
   assert.equal(meta.inputTokens, 1200)
+})
+
+test('Claude: 기다리는 시간 — 해독은 25초, 나머지는 15초. 측정처럼 더 길게 주면 그쪽을 쓴다', async () => {
+  const timeoutOf = async (task, input, options = {}) => {
+    const out = task === 'decode' ? DECODE_OUT : COMBO_OUT
+    const client = fakeClient(reply(out))
+    await createAnthropicProvider({ model: 'm', client, log: quiet, ...options }).generate(task, input)
+    return client.calls[0].options.timeout
+  }
+  const decode = { topic: 't', mash: 'ㅂㅣㅂㅣㅂㅣㅂㅣ' }
+  const combo = { category: 'c', words: ['a', 'b', 'c'] }
+  assert.equal(SLOW_TASK_TIMEOUT_MS.decode, 25_000)
+  assert.equal(await timeoutOf('decode', decode), 25_000, '해독은 10~14초 걸려서 15초로는 가끔 끊긴다')
+  assert.equal(await timeoutOf('combo', combo), 15_000)
+  assert.equal(await timeoutOf('decode', decode, { timeoutMs: 60_000 }), 60_000, '측정 스크립트는 더 길게 준다')
 })
 
 test('Claude: 거절(refusal)이면 AI_REFUSED, 다시 묻지 않는다', async () => {
