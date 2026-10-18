@@ -8,6 +8,9 @@ import { AppError } from '../lib/errors.js'
 import { PROMPTS } from './prompts/index.js'
 
 const MAX_ATTEMPTS = 2 // AI_BAD_OUTPUT이면 한 번만 다시 묻는다. (기술 스펙 6.5)
+// 출력 상한. 실제 출력은 창조 ~400, 해독 ~1,000토큰이다 (scripts/results/).
+// "아주 길게 써" 같은 프롬프트 인젝션이 비용을 부풀리지 못하게 넉넉한 만큼만 연다. 여기서 끊기면 다시 묻지 않는다.
+export const MAX_OUTPUT_TOKENS = 2500
 
 /**
  * @param {{
@@ -38,7 +41,7 @@ export function createAnthropicProvider({
     try {
       res = await client.messages.create({
         model,
-        max_tokens: 16000, // 상한일 뿐, 실제 출력은 수백 토큰
+        max_tokens: MAX_OUTPUT_TOKENS,
         // 캐시는 고정된 시스템 프롬프트에만 건다. 요청마다 바뀌는 사용자 입력까지 캐시에 쓰면
         // 매번 쓰기 비용(1.25배)만 내고 다시 읽지 못한다.
         system: [{ type: 'text', text: prompt.system, cache_control: { type: 'ephemeral' } }],
@@ -59,8 +62,13 @@ export function createAnthropicProvider({
     }
     if (res.stop_reason === 'refusal') throw Object.assign(new AppError('AI_REFUSED'), { tokens })
 
+    // 상한에서 끊긴 답은 다시 물어도 또 끊길 가능성이 크고, 비용만 두 배가 된다.
+    if (res.stop_reason === 'max_tokens') {
+      log.warn(`[ai] ${task}: 출력이 ${MAX_OUTPUT_TOKENS}토큰에서 끊겨서 다시 묻지 않아요`)
+      throw Object.assign(new AppError('AI_BAD_OUTPUT'), { tokens, retry: false })
+    }
     const text = res.content.find((block) => block.type === 'text')?.text
-    if (res.stop_reason === 'max_tokens' || !text) throw Object.assign(new AppError('AI_BAD_OUTPUT'), { tokens })
+    if (!text) throw Object.assign(new AppError('AI_BAD_OUTPUT'), { tokens })
     try {
       return { output: format.parse(text), tokens }
     } catch (err) {
@@ -103,7 +111,7 @@ export function createAnthropicProvider({
           }
         } catch (err) {
           add(err.tokens)
-          if (err.code === 'AI_BAD_OUTPUT' && attempt < MAX_ATTEMPTS && !signal?.aborted) {
+          if (err.code === 'AI_BAD_OUTPUT' && err.retry !== false && attempt < MAX_ATTEMPTS && !signal?.aborted) {
             log.warn(`[ai] ${task}: 출력 형식이 맞지 않아 한 번 더 물어요`)
             continue
           }

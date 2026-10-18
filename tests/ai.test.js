@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Anthropic from '@anthropic-ai/sdk'
-import { createAnthropicProvider } from '../server/ai/anthropic.js'
+import { createAnthropicProvider, MAX_OUTPUT_TOKENS } from '../server/ai/anthropic.js'
 import { withMockFallback } from '../server/ai/provider.js'
 import { createMockProvider } from '../server/ai/mock.js'
 import { clip, cleanChildren, alignWordBranches, toComboResponse, toDecodeResponse, LIMITS } from '../server/ai/normalize.js'
@@ -183,6 +183,8 @@ test('Claude: 요청 형식 — effort low, 구조화 출력, 시스템 프롬�
   assert.equal(params.cache_control, undefined, '요청 전체가 아니라 시스템 프롬프트에만 캐시를 건다')
   assert.deepEqual(params.system, [{ type: 'text', text: PROMPTS.combo.system, cache_control: { type: 'ephemeral' } }])
   assert.equal(params.thinking, undefined)
+  assert.equal(params.max_tokens, MAX_OUTPUT_TOKENS)
+  assert.ok(MAX_OUTPUT_TOKENS <= 2500, '길게 쓰게 하는 인젝션이 비용을 부풀리지 못할 만큼만 연다')
   assert.match(params.messages[0].content, /<words>레몬, 치즈, 꿀<\/words>/)
   assert.equal(options.signal, signal)
 
@@ -210,6 +212,14 @@ test('Claude: 형식이 틀리면 한 번만 다시 묻는다', async () => {
   await assert.rejects(createAnthropicProvider({ model: 'm', client, log: quiet }).generate('decode', { topic: 't', mash: 'ㅂㅣ' }),
     (err) => err.code === 'AI_BAD_OUTPUT')
   assert.equal(client.calls.length, 2)
+})
+
+test('Claude: 출력이 상한(max_tokens)에서 끊기면 다시 묻지 않는다', async () => {
+  const cut = { stop_reason: 'max_tokens', content: [{ type: 'text', text: '{"idea":{"title":"아주 길게' }], usage: { input_tokens: 10, output_tokens: MAX_OUTPUT_TOKENS } }
+  const client = fakeClient(cut, reply(COMBO_OUT))
+  await assert.rejects(createAnthropicProvider({ model: 'm', client, log: quiet }).generate('combo', { category: 'c', words: ['a', 'b', 'c'] }),
+    (err) => err.code === 'AI_BAD_OUTPUT')
+  assert.equal(client.calls.length, 1, '비용이 두 배가 되지 않게 한 번만 부른다')
 })
 
 test('Claude: 하위 가지가 모자라도 AI_BAD_OUTPUT → 다시 묻는다', async () => {
