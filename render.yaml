@@ -18,4 +18,4 @@ services:
       - key: AI_MODEL
         value: claude-sonnet-5-5
       - key: AI_DAILY_LIMIT
-        value: "500"
+        value: "150" # 서버 전체 하루 AI 호출 상한. 주소를 아는 누구나 쓸 수 있어서 낮춰 둔다
