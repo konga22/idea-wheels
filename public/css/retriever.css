@@ -40,11 +40,16 @@
 }
 @keyframes bb-shimmer { 0% { background-position: -180px 0; } 100% { background-position: 180px 0; } }
 
-.bb-ticker { display: flex; align-items: center; gap: 10px; }
-.bb-ticker__window { flex: 1; height: 20px; overflow: hidden; }
-.bb-ticker__lines { display: flex; flex-direction: column; transition: transform 420ms var(--ease-sheet); }
-.bb-ticker__lines span { height: 20px; line-height: 20px; font-size: 13px; color: var(--ink3); white-space: nowrap; }
-.bb-ticker__step { font-family: var(--font-mono); font-size: 12px; color: var(--ink4); }
+.bb-ticker { height: 20px; overflow: hidden; }
+.bb-ticker__line { display: block; height: 20px; line-height: 20px; font-size: 13px; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-ticker__line.is-new { animation: bb-tick-in 420ms var(--ease-sheet); }
+@keyframes bb-tick-in {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bb-ticker__line.is-new { animation: none; }
+}
 
 /* 끝난 뒤 요약 */
 .bb-decoded { display: flex; flex-direction: column; gap: 8px; }

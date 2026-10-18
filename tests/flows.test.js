@@ -6,6 +6,7 @@ import { createAiGate } from '../public/js/core/aiGate.js'
 import { addResult, addMessages } from '../public/js/core/chatState.js'
 import { typedCategory, startCreate, finishCreate, failCreate, stopCreate, drawAgain, STOPPED } from '../public/js/main/comboState.js'
 import { openTopics, startDecode, revealFragments, finishDecode, failDecode, stopDecode } from '../public/js/team/randomState.js'
+import { tickFor, FIRST_TICK, LAST_TICK, WAITING_TICKS, TYPING_MS, WAITING_ROTATE_MS } from '../public/js/team/loadingTicks.js'
 
 const empty = () => ({ mode: null, msgs: [], seq: 0, busy: false })
 const next = (state, patch) => ({ ...state, ...patch })
@@ -126,4 +127,16 @@ test('AI 관문: 에러는 그대로 넘겨준다', async () => {
   const gate = createAiGate(createStore({ ...empty() }))
   const error = Object.assign(new Error('x'), { code: 'AI_TIMEOUT' })
   assert.deepEqual(await gate.run({}, async () => { throw error }), { status: 'error', error })
+})
+
+test('로딩 문구: 두드리는 중 → 기다리는 동안 재치 있는 문구가 돌아감 → 답이 오면 엮는 중', () => {
+  assert.equal(tickFor(0, false), FIRST_TICK)
+  assert.equal(tickFor(TYPING_MS, false), WAITING_TICKS[0])
+  assert.equal(tickFor(TYPING_MS + WAITING_ROTATE_MS, false), WAITING_TICKS[1])
+  assert.equal(tickFor(TYPING_MS + WAITING_ROTATE_MS * WAITING_TICKS.length, false), WAITING_TICKS[0], '다 돌면 처음부터')
+  assert.equal(tickFor(20_000, true), LAST_TICK, '엮는 중은 답이 왔을 때만')
+  assert.ok(!WAITING_TICKS.includes(LAST_TICK))
+  assert.ok(WAITING_TICKS.length * WAITING_ROTATE_MS >= 20_000, '보통 기다리는 15~20초 동안 같은 문구가 다시 나오지 않는다')
+  for (const tick of [FIRST_TICK, LAST_TICK, ...WAITING_TICKS]) assert.ok([...tick].length <= 20, `폰 한 줄에 들어간다: ${tick}`)
+  assert.equal(new Set(WAITING_TICKS).size, WAITING_TICKS.length, '겹치는 문구가 없다')
 })

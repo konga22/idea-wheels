@@ -1,12 +1,12 @@
 // [팀 기능] 랜덤 아이디어 메시지 그리기: 주제 칩(topics), 리트리버 로딩 → 찾은 조각(decode)
-import { h, icon, setStyle, whileShown } from '../core/dom.js'
+import { h, icon, whileShown } from '../core/dom.js'
 import { seconds } from '../core/format.js'
 import { keyboard, foundChip } from './retriever.js'
 import { locateJamo } from '/shared/mash.js'
+import { tickFor, TYPING_MS, FIRST_TICK, LAST_TICK } from './loadingTicks.js'
 
-// 로딩 문구 3단계. 위로 한 줄씩 넘어간다.
-const TICKS = ['리트리버가 키보드 두드리는 중', 'AI가 발자국을 읽는 중', '찾은 조각으로 아이디어 엮는 중']
-export const TYPING_MS = 1100 // 처음 이만큼은 '두드리는 중'
+// 화면 읽기 프로그램에는 문구가 바뀔 때마다가 아니라 단계가 바뀔 때만 알린다.
+const STAGE_NOTICE = [FIRST_TICK, 'AI가 답을 찾는 중이에요', LAST_TICK]
 
 /** @param {{ submitTopic: (topic: string) => void }} actions */
 export function createRandomViews(actions) {
@@ -33,13 +33,12 @@ export function createRandomViews(actions) {
   }
 }
 
-/** 기다리는 동안: 발도장 자판 + 찾은 조각 + 3단계 문구 */
+/** 기다리는 동안: 발도장 자판 + 찾은 조각 + 돌아가는 문구 (loadingTicks.js) */
 function decoding(msg) {
   const found = msg.found ?? []
   const secs = h('span', { class: 'bb-loading__secs' })
   const shimmer = h('span', { class: 'bb-shimmer', 'aria-hidden': 'true', hidden: true })
-  const ticker = h('div', { class: 'bb-ticker__lines' }, TICKS.map((text) => h('span', {}, text)))
-  const stepText = h('span', { class: 'bb-ticker__step' })
+  const ticker = h('div', { class: 'bb-ticker', 'aria-hidden': 'true' })
   const live = h('span', { class: 'visually-hidden' })
 
   const el = h('div', { class: 'bb-loading', role: 'status' },
@@ -47,21 +46,26 @@ function decoding(msg) {
     // 답이 오면 찾은 조각 글자를, 그 전에는 난타 글자를 밟는다.
     keyboard(msg.found ? found.map((f) => f.jamo).join('') : msg.mash),
     h('div', { class: 'bb-found-list' }, found.map((f, i) => foundChip(f, i, true)), shimmer),
-    h('div', { class: 'bb-ticker' }, h('div', { class: 'bb-ticker__window', 'aria-hidden': 'true' }, ticker), stepText),
+    ticker,
     live,
   )
 
-  let lastStep = -1
+  let shownTick = null
+  let lastStage = -1
   whileShown(el, () => {
     const elapsed = Date.now() - msg.startedAt
-    const step = msg.found ? 2 : elapsed < TYPING_MS ? 0 : 1
+    const stage = msg.found ? 2 : elapsed < TYPING_MS ? 0 : 1
     secs.textContent = seconds(msg.startedAt)
-    shimmer.hidden = Boolean(msg.found) || step === 0
-    if (step !== lastStep) {
-      lastStep = step
-      setStyle(ticker, { transform: `translateY(${-step * 20}px)` })
-      stepText.textContent = `${step + 1}/3`
-      live.textContent = TICKS[step]
+    shimmer.hidden = Boolean(msg.found) || stage === 0
+    const tick = tickFor(elapsed, Boolean(msg.found))
+    if (tick !== shownTick) {
+      // 새 문구는 아래에서 올라온다. 처음 그릴 때는 그냥 보여 준다.
+      ticker.replaceChildren(h('span', { class: ['bb-ticker__line', shownTick !== null && 'is-new'] }, tick))
+      shownTick = tick
+    }
+    if (stage !== lastStage) {
+      lastStage = stage
+      live.textContent = STAGE_NOTICE[stage]
     }
   })
   return el
