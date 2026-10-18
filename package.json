@@ -13,6 +13,7 @@
     "start": "node --env-file-if-exists=.env server/index.js",
     "test": "node --test tests/*.test.js",
     "measure": "node --env-file-if-exists=.env scripts/measure-latency.js",
+    "check-injection": "node --env-file-if-exists=.env scripts/check-injection.js",
     "capture": "node scripts/capture-readme.js"
   },
   "dependencies": {
