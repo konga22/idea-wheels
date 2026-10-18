@@ -93,6 +93,14 @@ test('GET /slides/: 발표 페이지와 녹화 답', async () => {
   assert.ok((await answers.json()).combo.data.idea.title)
 })
 
+test('GET /ppt: 발표 페이지 짧은 주소로 옮겨 준다', async () => {
+  for (const [from, to] of [['/ppt', '/slides/'], ['/ppt/', '/slides/'], ['/ppt?x=1', '/slides/?x=1']]) {
+    const res = await fetch(base + from, { redirect: 'manual' })
+    assert.equal(res.status, 302, from)
+    assert.equal(res.headers.get('location'), to, from)
+  }
+})
+
 test('정적 파일: 공용 아이콘과 단어 풀', async () => {
   const icons = await fetch(`${base}/shared/icons.js`)
   assert.equal(icons.status, 200)

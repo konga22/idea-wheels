@@ -40,6 +40,11 @@ export function createApp({ provider, mock = createMockProvider(), version = '0.
   api.use(notFound)
   app.use('/api', api)
 
+  // 발표 페이지 짧은 주소: /ppt → /slides/ (주소 뒤 ?·#도 그대로 간다)
+  app.get(['/ppt', '/ppt/'], (req, res) => {
+    const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : ''
+    res.redirect(302, `/slides/${query}`)
+  })
   app.use('/shared', express.static(ROOT + 'shared'))
   app.use(express.static(ROOT + 'public'))
   app.use(errorHandler)

@@ -12,7 +12,7 @@
 [![Express](https://img.shields.io/badge/Express-5.3-000000?logo=express&logoColor=white)](https://expressjs.com)
 [![Claude](https://img.shields.io/badge/Claude-Sonnet_5.5-D97757?logo=anthropic&logoColor=white)](https://docs.claude.com)
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-no_build-F7DF1E?logo=javascript&logoColor=black)](#-사용-환경)
-[![Tests](https://img.shields.io/badge/tests-128_passing-2ea44f)](#-테스트)
+[![Tests](https://img.shields.io/badge/tests-129_passing-2ea44f)](#-테스트)
 [![Team](https://img.shields.io/badge/team-%EB%82%8C%EA%BD%8C%ED%98%82-8A2BE2)](#-작업-기록)
 
 [빠른 시작](#-빠른-시작) · [화면 안내](#-화면-안내) · [발표 페이지](#-발표-페이지) · [동작 원리](#-동작-원리) · [실제 테스트](#-실제-테스트) · [작업 기록](#-작업-기록)
@@ -88,7 +88,7 @@ npm run dev
 | `npm run dev` | 서버를 띄우고, 파일을 고치면 알아서 다시 띄워요 (포트 3000) |
 | `npm run dev:mock` | 키가 있어도 예시 응답으로 띄워요 (포트 3001, 리허설 · 화면 작업용) |
 | `npm start` | 배포용으로 띄워요 |
-| `npm test` | 테스트 128개를 돌려요 |
+| `npm test` | 테스트 129개를 돌려요 |
 | `npm run measure` | 모델별 응답 시간을 재요 (`--yes` 없으면 예상 비용만 보여 줘요) |
 | `npm run check-injection` | 프롬프트 인젝션 공격 문장을 실제 서버 경로로 넣어 점검해요 (`--yes` 필요, 약 $0.1) |
 | `npm run capture` | README 화면을 다시 찍어요 (설치된 Chrome 사용, 크레딧 안 씀) |
@@ -117,7 +117,7 @@ npm run dev
 설정은 [`render.yaml`](render.yaml)에 있어요. Node 버전은 [`.node-version`](.node-version)(22)을 따라요.
 
 1. Render에서 **New → Blueprint**를 누르고 이 레포를 고른 뒤 **Apply**를 눌러요.
-2. 배포가 끝나면 `https://<서비스 이름>.onrender.com/slides`로 발표 페이지가 열려요.
+2. 배포가 끝나면 `https://<서비스 이름>.onrender.com/ppt`로 발표 페이지가 열려요.
 3. `main`에 push하면 다시 배포돼요.
 
 키 없이 배포하면 예시 응답 모드로 떠요. 발표 페이지는 녹화된 답으로 그대로 돌아가요. Claude를 쓰려면 서비스의 **Environment**에 `ANTHROPIC_API_KEY`를 넣어요. 키는 둔 채 크레딧을 막고 싶으면 `AI_PROVIDER=mock`으로 바꿔요. 무료 플랜은 한동안 안 쓰면 잠들어요. 그래서 발표 전에 한 번 미리 열어 두세요.
@@ -185,7 +185,7 @@ npm run dev
 
 ## 🎤 발표 페이지
 
-서버를 띄우고 http://localhost:3000/slides 를 열어요. 왼쪽은 슬라이드 13장, 오른쪽은 폰 안에서 도는 **진짜 앱**이에요.
+서버를 띄우고 http://localhost:3000/ppt (또는 `/slides`)를 열어요. 왼쪽은 슬라이드 13장, 오른쪽은 폰 안에서 도는 **진짜 앱**이에요.
 
 <p align="center">
   <img src="docs/images/11-slides.png" width="820" alt="발표 페이지: 왼쪽 해독 설명 슬라이드, 오른쪽 폰 속 앱이 같은 해독 결과를 보여 주는 화면">
@@ -281,7 +281,7 @@ sequenceDiagram
 npm test
 ```
 
-`node:test`로 **128개**가 돌아요. 실제 API는 부르지 않아요.
+`node:test`로 **129개**가 돌아요. 실제 API는 부르지 않아요.
 
 | 파일 | 개수 | 확인하는 것 |
 |---|---:|---|
@@ -292,7 +292,7 @@ npm test
 | `archive.test.js` | 10 | 보관함 100개 정리, 공유 링크 왕복 · 잘린 링크 거부, 대화 되살리기, 발표 모드 글자 위치 |
 | `mindmap.test.js` | 10 | 트리 모델, 글자 줄바꿈 · 카드 크기, 화면 맞추기 · 확대 · 두 손가락 |
 | `mapedit.test.js` | 9 | 가지 붙이기 · 잇기 · 지우기 · 접기, 새 가지 빈자리 배치 |
-| `server.test.js` | 10 | 보안 헤더 · 에러 봉투 · 본문 크기 제한, 브라우저 파일에 키가 없는지, 메인 → 팀 import 금지, 발표 페이지 |
+| `server.test.js` | 11 | 보안 헤더 · 에러 봉투 · 본문 크기 제한, 브라우저 파일에 키가 없는지, 메인 → 팀 import 금지, 발표 페이지 |
 | `combo.test.js` | 8 | 분야 고르기 · 단어 카드 · 다시 뽑기 (1000번 뽑아도 0.5초 안) |
 | `words.test.js` | 7 | 단어 풀 형식, 겹치지 않게 뽑기 |
 | `config.test.js` | 6 | 키 유무에 따른 AI 고르기, 이상한 설정값 |
@@ -451,7 +451,7 @@ public/              브라우저로 가는 파일
 scripts/             measure-latency.js(응답 시간 재기) · capture-readme.js(README 화면 찍기)
   results/           실제 측정 결과 (.md · .json)
 docs/images/         README 스크린샷
-tests/               node:test 128개
+tests/               node:test 129개
 ```
 
 <p align="right"><a href="#top">⬆ 맨 위로</a></p>
