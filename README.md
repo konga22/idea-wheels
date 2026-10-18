@@ -12,7 +12,7 @@
 [![Express](https://img.shields.io/badge/Express-5.3-000000?logo=express&logoColor=white)](https://expressjs.com)
 [![Claude](https://img.shields.io/badge/Claude-Sonnet_5.5-D97757?logo=anthropic&logoColor=white)](https://docs.claude.com)
 [![Vanilla JS](https://img.shields.io/badge/Vanilla_JS-no_build-F7DF1E?logo=javascript&logoColor=black)](#-사용-환경)
-[![Tests](https://img.shields.io/badge/tests-127_passing-2ea44f)](#-테스트)
+[![Tests](https://img.shields.io/badge/tests-128_passing-2ea44f)](#-테스트)
 [![Team](https://img.shields.io/badge/team-%EB%82%8C%EA%BD%8C%ED%98%82-8A2BE2)](#-작업-기록)
 
 [빠른 시작](#-빠른-시작) · [화면 안내](#-화면-안내) · [발표 페이지](#-발표-페이지) · [동작 원리](#-동작-원리) · [실제 테스트](#-실제-테스트) · [작업 기록](#-작업-기록)
@@ -88,7 +88,7 @@ npm run dev
 | `npm run dev` | 서버를 띄우고, 파일을 고치면 알아서 다시 띄워요 (포트 3000) |
 | `npm run dev:mock` | 키가 있어도 예시 응답으로 띄워요 (포트 3001, 리허설 · 화면 작업용) |
 | `npm start` | 배포용으로 띄워요 |
-| `npm test` | 테스트 127개를 돌려요 |
+| `npm test` | 테스트 128개를 돌려요 |
 | `npm run measure` | 모델별 응답 시간을 재요 (`--yes` 없으면 예상 비용만 보여 줘요) |
 | `npm run check-injection` | 프롬프트 인젝션 공격 문장을 실제 서버 경로로 넣어 점검해요 (`--yes` 필요, 약 $0.1) |
 | `npm run capture` | README 화면을 다시 찍어요 (설치된 Chrome 사용, 크레딧 안 씀) |
@@ -281,11 +281,11 @@ sequenceDiagram
 npm test
 ```
 
-`node:test`로 **127개**가 돌아요. 실제 API는 부르지 않아요.
+`node:test`로 **128개**가 돌아요. 실제 API는 부르지 않아요.
 
 | 파일 | 개수 | 확인하는 것 |
 |---|---:|---|
-| `ai.test.js` | 26 | Claude 요청 모양(effort · 캐시 위치), 거절 · 다시 묻기 · 에러 코드, 서버 재검증 · 단어와 가지 짝, 난타 검사 |
+| `ai.test.js` | 27 | Claude 요청 모양(effort · 캐시 위치), 거절 · 다시 묻기 · 에러 코드, 서버 재검증 · 단어와 가지 짝, 난타 검사 |
 | `routes.test.js` | 13 | `/api` 주소별 응답 · 입력 검증, 요청 제한, 연결이 끊기면 AI 호출 취소, `x-bb-ai: mock` |
 | `demo.test.js` | 11 | 발표 페이지: 녹화 답 찾기 · 녹화 단어와 난타 · 보관함 장면 · 장면 이어 틀기 |
 | `flows.test.js` | 11 | 창조 · 랜덤 아이디어 흐름(성공 · 실패 · 멈춤), AI 요청 하나씩 |
@@ -451,7 +451,7 @@ public/              브라우저로 가는 파일
 scripts/             measure-latency.js(응답 시간 재기) · capture-readme.js(README 화면 찍기)
   results/           실제 측정 결과 (.md · .json)
 docs/images/         README 스크린샷
-tests/               node:test 127개
+tests/               node:test 128개
 ```
 
 <p align="right"><a href="#top">⬆ 맨 위로</a></p>
@@ -500,7 +500,7 @@ tests/               node:test 127개
   - 입력은 짧게(주제 30자 · 단어 12자) 받고, 난타는 자모만 받아요.
   - 사용자 글은 태그 안에 넣고 `<` `>`를 지워요. 출력은 정해진 JSON만 받고, 서버가 다시 잘라요.
   - 화면에서는 글자로만 보여요. 시스템 프롬프트에는 비밀이 없어요.
-  - 출력은 2,500토큰까지만 열고, 끊기면 다시 묻지 않아서 "길게 써" 공격으로 비용을 부풀리지 못해요.
+  - 출력은 2,500토큰(해독은 생각이 길어서 4,000)까지만 열고, 끊기면 다시 묻지 않아서 "길게 써" 공격으로 비용을 부풀리지 못해요.
   - 실제 Sonnet으로 공격 문장 12개를 점검했어요. 지시를 따른 답은 없었어요. ([`scripts/results/injection-*.md`](scripts/results/))
 - 서버에는 아이디어를 저장하지 않아요. 공유 링크의 `#` 뒤는 서버로 보내지지 않아요.
 

@@ -2,7 +2,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import Anthropic from '@anthropic-ai/sdk'
-import { createAnthropicProvider, MAX_OUTPUT_TOKENS, SLOW_TASK_TIMEOUT_MS } from '../server/ai/anthropic.js'
+import { createAnthropicProvider, MAX_OUTPUT_TOKENS, SLOW_TASK_TIMEOUT_MS, maxOutputTokens } from '../server/ai/anthropic.js'
 import { withMockFallback } from '../server/ai/provider.js'
 import { createMockProvider } from '../server/ai/mock.js'
 import { clip, cleanChildren, alignWordBranches, toComboResponse, toDecodeResponse, LIMITS } from '../server/ai/normalize.js'
@@ -207,6 +207,14 @@ test('Claude: 기다리는 시간 — 해독은 25초, 나머지는 15초. 측�
   assert.equal(await timeoutOf('decode', decode), 25_000, '해독은 10~14초 걸려서 15초로는 가끔 끊긴다')
   assert.equal(await timeoutOf('combo', combo), 15_000)
   assert.equal(await timeoutOf('decode', decode, { timeoutMs: 60_000 }), 60_000, '측정 스크립트는 더 길게 준다')
+})
+
+test('Claude: 출력 상한 — 해독은 생각이 길어서 4,000, 나머지는 2,500', async () => {
+  const client = fakeClient(reply(DECODE_OUT))
+  await createAnthropicProvider({ model: 'm', client, log: quiet }).generate('decode', { topic: 't', mash: 'ㅂㅣㅂㅣㅂㅣㅂㅣ' })
+  assert.equal(client.calls[0].params.max_tokens, 4000, '해독은 1,300~1,800토큰을 쓴다')
+  for (const task of ['combo', 'grow', 'wild', 'bridge']) assert.equal(maxOutputTokens(task), MAX_OUTPUT_TOKENS, task)
+  assert.ok(maxOutputTokens('decode') <= 4000, '인젝션으로 비용을 부풀리지 못할 만큼만 연다')
 })
 
 test('Claude: 거절(refusal)이면 AI_REFUSED, 다시 묻지 않는다', async () => {

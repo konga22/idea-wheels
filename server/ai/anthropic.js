@@ -8,9 +8,12 @@ import { AppError } from '../lib/errors.js'
 import { PROMPTS } from './prompts/index.js'
 
 const MAX_ATTEMPTS = 2 // AI_BAD_OUTPUT이면 한 번만 다시 묻는다. (기술 스펙 6.5)
-// 출력 상한. 실제 출력은 창조 ~400, 해독 ~1,000토큰이다 (scripts/results/).
-// "아주 길게 써" 같은 프롬프트 인젝션이 비용을 부풀리지 못하게 넉넉한 만큼만 연다. 여기서 끊기면 다시 묻지 않는다.
+// 출력 상한. 실제 출력은 창조 ~400, 가지 넓히기 ~100~400토큰이고, 해독은 난타에서 실제 낱말을 찾느라
+// 생각을 길게 해서 ~1,300~1,800토큰이다 (scripts/results/, 2026-10-18 Render 로그).
+// "아주 길게 써" 같은 프롬프트 인젝션이 비용을 부풀리지 못하게 작업마다 넉넉한 만큼만 연다. 여기서 끊기면 다시 묻지 않는다.
 export const MAX_OUTPUT_TOKENS = 2500
+export const TASK_MAX_OUTPUT_TOKENS = { decode: 4000 }
+export const maxOutputTokens = (task) => TASK_MAX_OUTPUT_TOKENS[task] ?? MAX_OUTPUT_TOKENS
 // 작업마다 더 기다려야 하는 시간. 해독(decode)은 조각 3개를 찾고 엮느라 10~14초 걸려서
 // 기본 15초로는 가끔 끊긴다 (scripts/results/). 측정처럼 더 길게 주면 그쪽을 쓴다.
 export const SLOW_TASK_TIMEOUT_MS = { decode: 25_000 }
@@ -44,7 +47,7 @@ export function createAnthropicProvider({
     try {
       res = await client.messages.create({
         model,
-        max_tokens: MAX_OUTPUT_TOKENS,
+        max_tokens: maxOutputTokens(task),
         // 캐시는 고정된 시스템 프롬프트에만 건다. 요청마다 바뀌는 사용자 입력까지 캐시에 쓰면
         // 매번 쓰기 비용(1.25배)만 내고 다시 읽지 못한다.
         system: [{ type: 'text', text: prompt.system, cache_control: { type: 'ephemeral' } }],
@@ -67,7 +70,7 @@ export function createAnthropicProvider({
 
     // 상한에서 끊긴 답은 다시 물어도 또 끊길 가능성이 크고, 비용만 두 배가 된다.
     if (res.stop_reason === 'max_tokens') {
-      log.warn(`[ai] ${task}: 출력이 ${MAX_OUTPUT_TOKENS}토큰에서 끊겨서 다시 묻지 않아요`)
+      log.warn(`[ai] ${task}: 출력이 ${maxOutputTokens(task)}토큰에서 끊겨서 다시 묻지 않아요`)
       throw Object.assign(new AppError('AI_BAD_OUTPUT'), { tokens, retry: false })
     }
     const text = res.content.find((block) => block.type === 'text')?.text
