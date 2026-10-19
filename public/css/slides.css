@@ -358,11 +358,6 @@ button:disabled { cursor: default; opacity: 0.35; }
   to { opacity: 1; transform: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .sl-slide { animation: none; }
-  .sl-progress__bar { transition: none; }
-}
-
 /* 좁은 화면 · 세로 화면: 슬라이드 아래에 폰 */
 @media (max-width: 900px), (max-aspect-ratio: 1/1) {
   .sl-body { overflow: auto; }

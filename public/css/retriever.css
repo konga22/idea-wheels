@@ -48,7 +48,7 @@
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .bb-ticker__line.is-new { animation: none; }
+  :root:not(.bb-demo) .bb-ticker__line.is-new { animation: none; }
 }
 
 /* 끝난 뒤 요약 */

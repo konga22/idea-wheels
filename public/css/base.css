@@ -41,8 +41,9 @@ button:disabled { cursor: default; }
   to { opacity: 1; transform: none; }
 }
 
+/* 발표 화면(.bb-demo, theme-boot.js)은 빼고 */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  :root:not(.bb-demo) *, :root:not(.bb-demo) *::before, :root:not(.bb-demo) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
