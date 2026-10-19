@@ -66,8 +66,8 @@
   --ghost-o-line: #E8762E;
   --ghost-b: #DCE6FF;
   --ghost-b-line: #2E62F0;
-  --glow-base: #B8520F;
-  --glow-hi: #FF9A55;
+  --glow-base: #E26A1C;
+  --glow-hi: #FFB47E;
   --stage: rgba(21,23,28,0.035);
   --key: #FFFFFF;
   --key-line: rgba(21,23,28,0.08);
@@ -159,8 +159,8 @@
   --ghost-o-line: #FF9A55;
   --ghost-b: rgba(76,118,245,0.24);
   --ghost-b-line: #6E8EFF;
-  --glow-base: #FFB27A;
-  --glow-hi: #FFF4EA;
+  --glow-base: #FF9E52;
+  --glow-hi: #FFE3C8;
   --stage: rgba(0,0,0,0.22);
   --key: #262A33;
   --key-line: rgba(255,255,255,0.08);
