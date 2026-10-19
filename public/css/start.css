@@ -70,7 +70,6 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  filter: drop-shadow(0 0 6px var(--glow-shadow));
   animation: bb-shine 3.2s ease-in-out infinite;
 }
 @keyframes bb-shine {

@@ -68,7 +68,6 @@
   --ghost-b-line: #2E62F0;
   --glow-base: #B8520F;
   --glow-hi: #FF9A55;
-  --glow-shadow: rgba(232,118,46,0.45);
   --stage: rgba(21,23,28,0.035);
   --key: #FFFFFF;
   --key-line: rgba(21,23,28,0.08);
@@ -162,7 +161,6 @@
   --ghost-b-line: #6E8EFF;
   --glow-base: #FFB27A;
   --glow-hi: #FFF4EA;
-  --glow-shadow: rgba(255,154,85,0.65);
   --stage: rgba(0,0,0,0.22);
   --key: #262A33;
   --key-line: rgba(255,255,255,0.08);
