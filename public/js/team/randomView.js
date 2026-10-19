@@ -3,7 +3,7 @@ import { h, icon, whileShown } from '../core/dom.js'
 import { seconds } from '../core/format.js'
 import { keyboard, foundChip } from './retriever.js'
 import { locateJamo } from '/shared/mash.js'
-import { tickFor, TYPING_MS, FIRST_TICK, LAST_TICK } from './loadingTicks.js'
+import { tickFor, glowParts, TYPING_MS, FIRST_TICK, LAST_TICK } from './loadingTicks.js'
 
 // 화면 읽기 프로그램에는 문구가 바뀔 때마다가 아니라 단계가 바뀔 때만 알린다.
 const STAGE_NOTICE = [FIRST_TICK, 'AI가 답을 찾는 중이에요', LAST_TICK]
@@ -60,7 +60,8 @@ function decoding(msg) {
     const tick = tickFor(elapsed, Boolean(msg.found))
     if (tick !== shownTick) {
       // 새 문구는 아래에서 올라온다. 처음 그릴 때는 그냥 보여 준다.
-      ticker.replaceChildren(h('span', { class: ['bb-ticker__line', shownTick !== null && 'is-new'] }, tick))
+      ticker.replaceChildren(h('span', { class: ['bb-ticker__line', shownTick !== null && 'is-new'] },
+        glowParts(tick).map(([text, glow]) => (glow ? h('span', { class: 'bb-glow' }, text) : text))))
       shownTick = tick
     }
     if (stage !== lastStage) {

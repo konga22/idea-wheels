@@ -6,7 +6,7 @@ import { createAiGate } from '../public/js/core/aiGate.js'
 import { addResult, addMessages } from '../public/js/core/chatState.js'
 import { typedCategory, startCreate, finishCreate, failCreate, stopCreate, drawAgain, STOPPED } from '../public/js/main/comboState.js'
 import { openTopics, startDecode, revealFragments, finishDecode, failDecode, stopDecode } from '../public/js/team/randomState.js'
-import { tickFor, FIRST_TICK, LAST_TICK, WAITING_TICKS, TYPING_MS, WAITING_ROTATE_MS } from '../public/js/team/loadingTicks.js'
+import { tickFor, glowParts, FIRST_TICK, LAST_TICK, WAITING_TICKS, TYPING_MS, WAITING_ROTATE_MS } from '../public/js/team/loadingTicks.js'
 
 const empty = () => ({ mode: null, msgs: [], seq: 0, busy: false })
 const next = (state, patch) => ({ ...state, ...patch })
@@ -139,4 +139,10 @@ test('로딩 문구: 두드리는 중 → 기다리는 동안 재치 있는 문�
   assert.ok(WAITING_TICKS.length * WAITING_ROTATE_MS >= 20_000, '보통 기다리는 15~20초 동안 같은 문구가 다시 나오지 않는다')
   for (const tick of [FIRST_TICK, LAST_TICK, ...WAITING_TICKS]) assert.ok([...tick].length <= 20, `폰 한 줄에 들어간다: ${tick}`)
   assert.equal(new Set(WAITING_TICKS).size, WAITING_TICKS.length, '겹치는 문구가 없다')
+})
+
+test('로딩 문구: 귀여운 낱말만 빛나는 조각으로 나뉜다', () => {
+  assert.deepEqual(glowParts('리트리버가 간식 달라고 조르는 중'), [['리트리버', true], ['가 ', false], ['간식', true], [' 달라고 조르는 중', false]])
+  assert.deepEqual(glowParts(LAST_TICK), [[LAST_TICK, false]], '귀여운 낱말이 없으면 그대로')
+  for (const tick of [FIRST_TICK, LAST_TICK, ...WAITING_TICKS]) assert.equal(glowParts(tick).map(([text]) => text).join(''), tick)
 })

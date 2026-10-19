@@ -59,7 +59,7 @@
 }
 .bb-quote__by { font-size: 12px; line-height: 1.4; color: var(--ink4); }
 
-/* 명언 속 빛나는 키워드 */
+/* 명언 · 랜덤 아이디어 로딩 문구(team/loadingTicks.js) 속 빛나는 키워드 */
 .bb-glow {
   display: inline-block;
   font-weight: 600;
