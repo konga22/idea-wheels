@@ -36,7 +36,7 @@ export const SLIDES = [
         type: 'cards',
         items: [
           { title: '메인 기능 · 공통', text: '단어 조합 — 분야에서 단어 3개를 뽑아 아이디어 하나로', tone: 'blue' },
-          { title: '팀 기능 · 낌꽌혂', text: '난반사 랜덤 · 마인드맵 · 가지 넓히기 · 보관 · 공유 · 발표 모드', tone: 'orange' },
+          { title: '팀 기능 · 낌꽌혂', text: '난반사 랜덤 · 마인드맵 · 가지 넓히기 · 보관 · 공유', tone: 'orange' },
         ],
       },
     ],
@@ -142,14 +142,14 @@ export const SLIDES = [
   {
     id: 'archive',
     section: '팀 기능 · 보관 · 공유',
-    title: '모아 두고, 보내고, 발표해요',
+    title: '모아 두고, 보내고, 내려받아요',
     blocks: [
       {
         type: 'cards',
         items: [
           { title: '보관함', text: '브라우저에 100개까지. 고정 · 찾기 · 이름 바꾸기, 새로고침해도 이어져요' },
           { title: '공유 링크', text: '서버에 저장하지 않고 주소 뒤 #s=에 압축해서 보내요. 받는 쪽은 보기 전용' },
-          { title: 'PNG · 발표 모드', text: '지금 테마 색 그대로 내려받기. 해독 과정을 칠해서 보여 주기' },
+          { title: 'PNG', text: '지금 테마 색 그대로 내려받기' },
         ],
       },
     ],
