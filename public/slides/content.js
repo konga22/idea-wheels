@@ -21,8 +21,8 @@ export const SLIDES = [
     id: 'cover',
     cover: true,
     section: '팀 낌꽌혂 · 공통 주제 「보조바퀴」',
-    title: '보조바퀴',
-    lead: '단어 세 개, 아니면 키보드 난타 한 줄.\n엉뚱한 아이디어를 마인드맵으로 넓혀 줘요.',
+    title: '난반사 아이디어',
+    lead: '주제만 적으면 리트리버가 키보드를 마구 두드려요.\n그 난타에서 낱말 조각을 찾아 엉뚱한 아이디어로 엮어요.',
     scene: 'start',
   },
   {
