@@ -24,7 +24,6 @@ export const SLIDES = [
     title: '보조바퀴',
     lead: '단어 세 개, 아니면 키보드 난타 한 줄.\n엉뚱한 아이디어를 마인드맵으로 넓혀 줘요.',
     blocks: [{ type: 'stats', items: [{ value: '5', label: 'AI 작업' }, { value: '112', label: '테스트' }, { value: '0원', label: '이 발표의 AI 비용' }] }],
-    hint: '오른쪽은 진짜 앱이에요. 발표하면서 직접 눌러 볼 수 있어요.',
     scene: 'start',
   },
   {
@@ -214,7 +213,6 @@ export const SLIDES = [
     cover: true,
     section: '마무리',
     title: '직접 눌러 보세요',
-    lead: '남은 일: Render 배포 · 해독 응답 5초 이하 · PNG 안에 웹폰트',
     blocks: [{ type: 'quote', text: '보조바퀴를 달면 엉뚱한 생각도 넘어지지 않아요' }],
     hint: '감사합니다 — 팀 낌꽌혂',
     scene: 'start',
