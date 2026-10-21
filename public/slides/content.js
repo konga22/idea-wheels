@@ -23,7 +23,6 @@ export const SLIDES = [
     section: '팀 낌꽌혂 · 공통 주제 「보조바퀴」',
     title: '보조바퀴',
     lead: '단어 세 개, 아니면 키보드 난타 한 줄.\n엉뚱한 아이디어를 마인드맵으로 넓혀 줘요.',
-    blocks: [{ type: 'stats', items: [{ value: '5', label: 'AI 작업' }, { value: '112', label: '테스트' }, { value: '0원', label: '이 발표의 AI 비용' }] }],
     scene: 'start',
   },
   {
