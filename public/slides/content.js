@@ -196,13 +196,13 @@ export const SLIDES = [
     section: '만든 방법',
     title: '믿고 쓸 수 있게',
     blocks: [
-      { type: 'stats', items: [{ value: '112', label: '테스트 (node:test)' }, { value: '20/분', label: 'IP마다 AI 요청' }, { value: '15초', label: 'AI 응답 제한' }] },
+      { type: 'stats', items: [{ value: '112', label: '테스트 (node:test)' }, { value: '20/분', label: 'IP마다 AI 요청' }, { value: '15초', label: 'AI 응답 제한' }, { value: '12/12', label: '프롬프트 인젝션 점검' }] },
       {
         type: 'list',
         items: [
-          'AI 답은 그대로 믿지 않아요 — 서버가 **길이 · 아이콘 · 조각 위치**를 다시 확인',
-          '화면 코드에 키가 들어가면 테스트가 실패해요',
-          'CSP · innerHTML 금지 · 키가 없으면 예시 응답으로 실행',
+          '**프롬프트 인젝션** 공격 문장 12개를 실제 Sonnet에 넣어 봤어요 — 지시를 따른 답 0개',
+          '입력은 짧게 · 사용자 글은 태그 안에 · 답은 정해진 JSON만 — 속아도 할 수 있는 일이 없게',
+          'AI 답은 서버가 한 번 더 검사해요 — **글자 수 · 아이콘 이름 · 찾은 조각이 난타에 정말 있는지**',
         ],
       },
     ],
