@@ -61,7 +61,7 @@ export const SLIDES = [
   {
     id: 'combo',
     section: '메인 기능 · 단어 조합',
-    title: '창조: 세 단어를 모두 쓴 아이디어 하나',
+    title: '세 단어를 모두 쓴 아이디어 하나',
     blocks: [
       { type: 'words', words: ['고구마', '바닐라', '김치'], result: '김치 국물 소스를 곁들인 바닐라 군고구마 아이스크림' },
       { type: 'list', items: ['단어마다 가지가 하나씩 생겨서 그대로 **마인드맵 씨앗**이 돼요', 'Claude Sonnet 5.5 · 중간값 **4.6초**'] },
