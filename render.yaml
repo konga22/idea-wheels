@@ -11,7 +11,7 @@ services:
     buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /api/health
-    autoDeployTrigger: commit # main에 push하면 다시 배포
+    autoDeployTrigger: checksPass # main의 GitHub CI가 통과하면 배포
     envVars:
       - key: NODE_ENV
         value: production # 프록시 뒤의 실제 IP로 요청 제한을 센다 (server/config.js)
