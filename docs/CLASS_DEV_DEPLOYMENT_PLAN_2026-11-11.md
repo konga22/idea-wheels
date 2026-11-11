@@ -2,7 +2,7 @@
 
 ## 문서의 범위와 출처
 
-이 문서는 2026-11-11에 전달받은 수업 자료의 9절(실습 환경)과 10절(`deploy.yaml`과 `dev-registry.yaml` 비교)을 토대로 작성했다. 수업 자료의 명령은 **현재 저장소에 이미 적용된 설정이 아니라 구현 지침**이다. 팀 번호, 배포 권한, 실제 비밀값은 이 문서에 없으며 임의로 정하지 않는다.
+이 문서는 2026-11-11에 전달받은 수업 자료의 9절(실습 환경)과 10절(`deploy.yaml`과 `dev-registry.yaml` 비교)을 토대로 작성했다. 수업 자료의 명령은 **이 `idea-wheels` 저장소에 이미 적용된 설정이 아니라 별도 백엔드의 구현 지침**이다. 사용자가 이후 팀 번호를 `team1`로 확인했다. 실제 비밀값은 이 문서에 기록하지 않는다.
 
 현재 저장소는 [`konga22/idea-wheels`](https://github.com/konga22/idea-wheels)이다. 참고 백엔드는 [`MinQDU014/idea-support-server`](https://github.com/MinQDU014/idea-support-server)이다. 2026-11-11 확인 시 참고 저장소의 기본 브랜치 `main`에는 `.github/workflows/deploy.yaml`만 있고, 수업 자료가 설명하는 `dev-registry.yaml`은 아직 없다. 아래의 Jib·Gradle·MySQL 배포 절차는 **참고 백엔드에 맞는 설계**다. `idea-wheels`의 기존 `.github/workflows/deploy.yaml`은 Node.js 테스트를 실행하고, `render.yaml`은 Render의 CI 통과 후 배포를 설정한다.
 
@@ -87,7 +87,7 @@ dev 대상 PR
 
 ## 6. 실행 전 확인과 완료 기준
 
-먼저 다음 사실을 확정한다: **대상 저장소**, 배정된 **팀 번호**, `dev` 브랜치 사용 여부, GitHub Environment `dev`의 값 등록 여부, 강사 배포 API가 허용하는 **이미지 이름·헬스 경로**. 이 중 팀 번호와 대상 저장소는 현재 자료만으로 확정할 수 없다.
+실행 전 확인 항목은 **대상 저장소**, 배정된 **팀 번호**, `dev` 브랜치 사용 여부, GitHub Environment `dev`의 값 등록 여부, 강사 배포 API가 허용하는 **이미지 이름·헬스 경로**다. 이후 대화에서 대상은 학생 포크 `konga22/idea-support-server`, 팀 번호는 `team1`로 확정했고 아래 결과까지 검증했다.
 
 `idea-support-server` 배포를 구현한다면 완료 기준은 다음과 같다.
 
@@ -97,3 +97,9 @@ dev 대상 PR
 - 배포 결과의 SHA와 digest를 기록해 롤백 후보를 찾을 수 있다. 롤백 과정에서 DB 볼륨은 유지한다.
 
 상태 확인 주소가 503 또는 `database != "up"`이면 앱 이미지가 올라간 것과 별개로 팀 DB 설정을 점검해야 한다. 배포 API가 401을 반환하면 `DEV_DEPLOY_TOKEN`, 레지스트리 로그인이 실패하면 `DEV_REGISTRY_USER`/`DEV_REGISTRY_PASSWORD`, 대상 검사가 실패하면 팀 번호와 URL을 각각 확인한다. 공유 VM·DB·레지스트리 자체를 조작해야 하는 문제는 수업 운영자에게 전달한다.
+
+## 7. team1 실습 완료 기록
+
+교수님 저장소에 직접 쓸 권한이 없어 [`konga22/idea-support-server`](https://github.com/konga22/idea-support-server) 포크에서 진행했다. `dev` Environment에 팀1 Variable과 Secret을 등록하고, 워크플로가 `team1` 이외의 대상에 게시·배포하지 않도록 검사했다. [PR #1](https://github.com/konga22/idea-support-server/pull/1)에서 테스트가 통과했고 게시 job은 건너뛰었다. PR을 `dev`에 반영한 뒤 [배포 실행 42954365300](https://github.com/konga22/idea-support-server/actions/runs/42954365300)에서 테스트, team1 이미지 게시, 앱 교체, 헬스체크가 모두 성공했다.
+
+2026-11-11 12:46 KST에 `GET https://daelim.minq.live/team1/common/health`를 별도로 호출해 HTTP 200, `status: ok`, `database: up`, `seedReady: true`, `aiMode: mock`을 확인했다. 실제 Gemini 생성은 별도 검증 대상이다. Secret 값은 코드와 문서에 포함하지 않았다. 구체적인 설정과 결과는 포크의 [`docs/TEAM1_DEV_DEPLOYMENT.md`](https://github.com/konga22/idea-support-server/blob/dev/docs/TEAM1_DEV_DEPLOYMENT.md)에 기록했다. `idea-wheels` 자체의 Render 배포는 이 실습에서 변경하지 않았다.
