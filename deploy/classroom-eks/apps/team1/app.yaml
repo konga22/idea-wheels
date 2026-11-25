@@ -1,0 +1,76 @@
+# 수업 EKS(classroom-main)의 team1 namespace 에 올릴 보조바퀴 앱 (수업 12주차).
+# 교수님 예제(idea-support-server 의 deploy/classroom-eks/apps/team/spring.yaml)와 같은 교체 방식을 쓴다.
+# - 새 Pod 가 /common/health 로 준비(Ready)된 뒤 10초를 버티면 기존 Pod 를 끈다 (maxSurge 1, maxUnavailable 0)
+# - 이 앱은 DB 를 쓰지 않는다. DB_HOST 를 주지 않으므로 /common/health 는 database: not-configured 로 200 을 준다
+# - 이미지는 main 의 GitHub Actions 가 ECR idea-support-server1 에 올린 것. 실제 digest 는 kustomization.yaml 이 정한다
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: idea-wheels
+spec:
+  replicas: 1
+  revisionHistoryLimit: 5
+  progressDeadlineSeconds: 300
+  minReadySeconds: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: idea-wheels
+  template:
+    metadata:
+      labels:
+        app: idea-wheels
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000 # 이미지의 node 사용자. 이름(node)만으로는 쿠버네티스가 root 가 아닌지 확인하지 못한다
+      containers:
+        - name: idea-wheels
+          image: 950177940921.dkr.ecr.ap-southeast-2.amazonaws.com/idea-support-server1:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: AI_PROVIDER
+              value: mock # 수업 클러스터에는 Claude 키를 넣지 않는다
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          startupProbe:
+            httpGet:
+              path: /common/health
+              port: http
+            periodSeconds: 3
+            failureThreshold: 20
+          readinessProbe:
+            httpGet:
+              path: /common/health
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: idea-wheels
+spec:
+  type: ClusterIP
+  selector:
+    app: idea-wheels
+  ports:
+    - name: http
+      port: 8080
+      targetPort: http

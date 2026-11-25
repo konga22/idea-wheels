@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: team1
+resources:
+  - app.yaml
+# Argo CD Image Updater 가 ECR 의 latest 를 보고 아래 digest 를 새 값으로 커밋한다 (writeBackTarget: kustomization).
+# 처음에는 digest 없이 latest 를 쓴다.
+images:
+  - name: 950177940921.dkr.ecr.ap-southeast-2.amazonaws.com/idea-support-server1
+    newTag: latest
