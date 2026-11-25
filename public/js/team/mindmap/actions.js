@@ -11,7 +11,7 @@
 //   mapWild      { mash, startedAt } '엉뚱하게' 리트리버 자판
 import { apiPost } from '../../core/api.js'
 import { wait } from '../../core/aiGate.js'
-import { makeMash } from '/shared/mash.js'
+import { makeMash } from '../../../shared/mash.js'
 import {
   addChildren, addBridge, renameNode, toggleOpen, removeNode, countSubtree, childrenOf, pathTo, shortLabel,
 } from './model.js'

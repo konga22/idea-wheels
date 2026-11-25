@@ -94,11 +94,56 @@ test('GET /slides/: 발표 페이지와 녹화 답', async () => {
 })
 
 test('GET /ppt: 발표 페이지 짧은 주소로 옮겨 준다', async () => {
-  for (const [from, to] of [['/ppt', '/slides/'], ['/ppt/', '/slides/'], ['/ppt?x=1', '/slides/?x=1']]) {
+  for (const [from, to] of [['/ppt', 'slides/'], ['/ppt/', '../slides/'], ['/ppt?x=1', 'slides/?x=1']]) {
     const res = await fetch(base + from, { redirect: 'manual' })
     assert.equal(res.status, 302, from)
     assert.equal(res.headers.get('location'), to, from)
+    // 상대 주소라서 /team1/ 아래에 놓여도 /team1/slides/ 로 간다
+    assert.equal(new URL(to, 'https://x.test/team1' + from).pathname, '/team1/slides/', from)
   }
+})
+
+test('GET /common/health: DB_HOST 가 없으면 200, database not-configured', async () => {
+  const res = await fetch(`${base}/common/health`)
+  assert.equal(res.status, 200)
+  assert.deepEqual(await res.json(), { status: 'ok', database: 'not-configured', version: 'test', provider: 'mock' })
+})
+
+test('GET /common/health: 수업 서버처럼 DB_HOST 가 있으면 실제로 닿는지에 따라 up / down', async () => {
+  const seen = []
+  for (const [reachable, status, body] of [
+    [true, 200, { status: 'ok', database: 'up' }],
+    [false, 503, { status: 'degraded', database: 'down' }],
+  ]) {
+    const app = createApp({
+      provider: createMockProvider({ delayMs: [0, 0] }),
+      version: 'test',
+      commonHealth: {
+        env: { DB_HOST: 'jdbc:mysql://mysql:3306/idea_team1_dev?connectionTimeZone=UTC' },
+        check: async (target) => (seen.push(target), reachable),
+      },
+    })
+    const s = await new Promise((resolve) => { const x = app.listen(0, '127.0.0.1', () => resolve(x)) })
+    const res = await fetch(`http://127.0.0.1:${s.address().port}/common/health`)
+    assert.equal(res.status, status)
+    assert.deepEqual(await res.json(), { ...body, version: 'test', provider: 'mock' })
+    s.closeAllConnections()
+    s.close()
+  }
+  assert.deepEqual(seen[0], { host: 'mysql', port: 3306 }, 'jdbc 주소에서 host·port 를 꺼내 확인한다')
+})
+
+test('GET /common/health: 진짜 TCP 확인 — 열린 포트는 up, 닫힌 포트는 down', async () => {
+  const { canConnect, parseDbHost } = await import('../server/routes/commonHealth.js')
+  const listener = (await import('node:net')).createServer().listen(0, '127.0.0.1')
+  await new Promise((resolve) => listener.once('listening', resolve))
+  const open = listener.address().port
+  assert.equal(await canConnect({ host: '127.0.0.1', port: open }), true)
+  listener.close()
+  await new Promise((resolve) => listener.once('close', resolve))
+  assert.equal(await canConnect({ host: '127.0.0.1', port: open }, 500), false)
+  assert.deepEqual(parseDbHost('mysql:3307'), { host: 'mysql', port: 3307 })
+  assert.equal(parseDbHost(''), null)
 })
 
 test('정적 파일: 공용 아이콘과 단어 풀', async () => {

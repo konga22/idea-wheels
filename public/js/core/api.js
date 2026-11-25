@@ -64,7 +64,7 @@ async function request(method, path, { body, signal, timeoutMs = DEFAULT_TIMEOUT
   let res
   let payload = null
   try {
-    res = await fetch('/api' + path, {
+    res = await fetch(new URL('../../api' + path, import.meta.url), {
       method,
       headers: { ...replay?.headers, ...(body === undefined ? {} : { 'content-type': 'application/json' }) },
       body: body === undefined ? undefined : JSON.stringify(body),

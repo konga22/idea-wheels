@@ -1,7 +1,7 @@
 // 화면 요소를 만드는 도구. innerHTML은 쓰지 않는다. 글자는 늘 textContent로 들어가서
 // AI나 사용자가 쓴 글에 태그가 섞여 있어도 그대로 글자로만 보인다.
 // 인라인 style 속성은 CSP가 막으므로 style은 el.style.setProperty로 넣는다.
-import { ICON_PATHS } from '/shared/icons.js'
+import { ICON_PATHS } from '../../shared/icons.js'
 
 const SVG_NS = 'http://www.w3.org/2000/svg'
 

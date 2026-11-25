@@ -2,7 +2,7 @@
 import { h, icon, whileShown } from '../core/dom.js'
 import { seconds } from '../core/format.js'
 import { keyboard, foundChip } from './retriever.js'
-import { locateJamo } from '/shared/mash.js'
+import { locateJamo } from '../../shared/mash.js'
 import { tickFor, glowParts, TYPING_MS, FIRST_TICK, LAST_TICK } from './loadingTicks.js'
 
 // 화면 읽기 프로그램에는 문구가 바뀔 때마다가 아니라 단계가 바뀔 때만 알린다.

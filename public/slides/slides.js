@@ -4,7 +4,7 @@
 import { h, icon, setStyle } from '../js/core/dom.js'
 import { setStoragePrefix } from '../js/core/storage.js'
 import { applyTheme, toggleTheme, isDark, watchSystemTheme } from '../js/core/theme.js'
-import { locateJamo } from '/shared/mash.js'
+import { locateJamo } from '../shared/mash.js'
 import { SLIDES } from './content.js'
 
 // 앱 화면(?demo=1)과 같은 저장소를 써서 테마를 같이 바꾼다.
@@ -30,7 +30,7 @@ function sceneAt(i) {
   return 'start'
 }
 
-const appUrl = (scene) => `/?demo=1&scene=${encodeURIComponent(scene)}${live ? '&ai=live' : ''}`
+const appUrl = (scene) => `../?demo=1&scene=${encodeURIComponent(scene)}${live ? '&ai=live' : ''}`
 
 // ── 오른쪽: 폰 안의 앱 ──
 const frame = h('iframe', { class: 'sl-frame', title: '보조바퀴 앱. 직접 눌러 볼 수 있어요', src: appUrl(wanted) })
