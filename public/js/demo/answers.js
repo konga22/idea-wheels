@@ -1,8 +1,12 @@
 // [발표 페이지] 녹화된 AI 답 (public/data/demo-answers.json)
 // 2026-10-17 측정 때 Sonnet 5.5가 실제로 낸 답이다. 발표 페이지(/slides)의 앱 화면과 README 화면 캡처가 쓴다.
-// 순수 함수라서 node(테스트 · 캡처 스크립트)에서도 쓴다. 그래서 shared/는 상대 경로로 부른다.
-// (브라우저에서는 /js/demo/ 기준 ../../../shared/ 가 /shared/ 로 풀린다)
-import { mashContains } from '../../../shared/mash.js'
+// 순수 함수라서 node(테스트 · 캡처 스크립트)에서도 쓴다. 그런데 shared/ 의 자리가 둘이 다르다.
+// - node: 저장소의 public/js/demo/ 기준 ../../../shared/
+// - 브라우저: 서버가 /js/ 옆에 /shared/ 로 내준다 → ../../shared/
+//   (예전처럼 ../../../shared/ 를 쓰면 주소 맨 앞까지 올라가서, 수업 서버의 /team1/ 아래에서는 엉뚱한 곳을 부른다)
+const { mashContains } = await import(
+  typeof window === 'undefined' ? '../../../shared/mash.js' : new URL('../../shared/mash.js', import.meta.url).href
+)
 import { createMap } from '../team/mindmap/model.js'
 import { toRecord } from '../team/archive.js'
 

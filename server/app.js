@@ -5,6 +5,7 @@ import { errorHandler, notFound } from './lib/errors.js'
 import { createRateLimit } from './lib/rateLimit.js'
 import { createMockProvider } from './ai/mock.js'
 import { healthRoutes } from './routes/health.js'
+import { commonHealthRoutes } from './routes/commonHealth.js'
 import { mainRoutes } from './routes/main.js'
 import { teamRoutes } from './routes/team.js'
 
@@ -17,11 +18,12 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
  *   mock?: import('./ai/provider.js').AIProvider,  'x-bb-ai: mock'을 붙인 요청에 쓰는 예시 응답
  *   version?: string,
  *   limits?: { perMinute?: number, perDay?: number },
+ *   commonHealth?: { env?: Record<string, string | undefined>, check?: Function },  /common/health 의 DB 확인을 시험에서 바꿔 끼울 때
  *   trustProxy?: boolean,  배포(Render)처럼 프록시 뒤에서 돌 때 true. 그래야 요청 제한이 실제 IP로 센다.
  *   log?: Console,
  * }} deps
  */
-export function createApp({ provider, mock = createMockProvider(), version = '0.0.0', limits = {}, trustProxy = false, log = console }) {
+export function createApp({ provider, mock = createMockProvider(), version = '0.0.0', limits = {}, commonHealth = {}, trustProxy = false, log = console }) {
   const app = express()
   app.disable('x-powered-by')
   if (trustProxy) app.set('trust proxy', 1)
@@ -39,11 +41,14 @@ export function createApp({ provider, mock = createMockProvider(), version = '0.
   api.use(teamRoutes({ providerFor, rateLimit, log }))
   api.use(notFound)
   app.use('/api', api)
+  // 수업 배포 서버가 새 이미지를 받아들일지 정할 때 부르는 주소 (routes/commonHealth.js)
+  app.use(commonHealthRoutes({ provider, version, ...commonHealth }))
 
   // 발표 페이지 짧은 주소: /ppt → /slides/ (주소 뒤 ?·#도 그대로 간다)
+  // 수업 서버처럼 /team1/ 아래에 놓여도 맞게 상대 주소로 보낸다. /ppt/ 는 한 칸 위로 올라가야 한다.
   app.get(['/ppt', '/ppt/'], (req, res) => {
     const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : ''
-    res.redirect(302, `/slides/${query}`)
+    res.redirect(302, `${req.path.endsWith('/') ? '../' : ''}slides/${query}`)
   })
   app.use('/shared', express.static(ROOT + 'shared'))
   app.use(express.static(ROOT + 'public'))

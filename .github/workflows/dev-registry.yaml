@@ -1,0 +1,96 @@
+name: Dev Registry
+
+# dev: 테스트 → 이미지를 수업 Registry(docker.minq.live/team1)에 올리고 → 수업 서버의 team1 앱을 교체 → health 확인 (수업 11주차).
+# 교수님 저장소 idea-support-server 의 dev-registry.yaml 과 같은 흐름이다. 다른 점은 이 앱이 Node.js 라서
+# Gradle/Jib 대신 Dockerfile 로 이미지를 만들고, 테스트에 MySQL 이 필요 없다는 것뿐이다.
+# 수업 서버의 규칙: 이미지 이름은 <host>/<team>/idea-support-server:dev-<커밋 40자>,
+#                  새 앱의 /common/health 가 status ok + database up 이 아니면 이전 앱으로 되돌린다.
+on:
+  push:
+    branches: [dev]
+  pull_request:
+    branches: [dev]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev-registry-${{ github.repository }}-${{ github.ref }}
+  cancel-in-progress: false # 배포 도중 끊기면 서버가 어중간하게 남으니 앞의 것이 끝난 뒤 다음 것을 한다
+
+jobs:
+  test:
+    name: Dev Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      AI_PROVIDER: mock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  publish:
+    name: Push dev image and deploy team app
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: dev
+    env:
+      REGISTRY_HOST: ${{ vars.DEV_REGISTRY_HOST }}
+      REGISTRY_NAMESPACE: ${{ vars.DEV_REGISTRY_NAMESPACE }} # 반드시 team1~team8. 강의 예시용 team 은 받지 않는다
+      REGISTRY_USER: ${{ secrets.DEV_REGISTRY_USER }}
+      REGISTRY_PASSWORD: ${{ secrets.DEV_REGISTRY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate destination
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$REGISTRY_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*(:[0-9]+)?$ ]]
+          [[ "$REGISTRY_NAMESPACE" =~ ^team[1-8]$ ]]
+          test -n "$REGISTRY_USER"
+          test -n "$REGISTRY_PASSWORD"
+          IMAGE="${REGISTRY_HOST}/${REGISTRY_NAMESPACE}/idea-support-server"
+          echo "IMAGE=${IMAGE}" >> "$GITHUB_ENV"
+          echo "CONTAINER_IMAGE=${IMAGE}:dev-${GITHUB_SHA}" >> "$GITHUB_ENV"
+
+      - name: Build and push dev image
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY_HOST" --username "$REGISTRY_USER" --password-stdin
+          docker build --tag "$CONTAINER_IMAGE" --tag "$IMAGE:latest" .
+          docker push "$CONTAINER_IMAGE"
+          docker push "$IMAGE:latest"
+
+      - name: Show image location
+        shell: bash
+        run: |
+          printf '### Dev image\n\nLatest: `%s:latest`\n\nCommit: `%s`\n' "$IMAGE" "$CONTAINER_IMAGE" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy team app and check health
+        env:
+          DEPLOY_URL: ${{ vars.DEV_DEPLOY_URL }}
+          DEPLOY_TOKEN: ${{ secrets.DEV_DEPLOY_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$DEPLOY_URL" == "https://daelim.minq.live/_cd/$REGISTRY_NAMESPACE" ]]
+          test -n "$DEPLOY_TOKEN"
+          jq -n --arg image "$CONTAINER_IMAGE" --arg revision "$GITHUB_SHA" '{image:$image,revision:$revision}' > request.json
+          curl --silent --show-error --fail-with-body --max-time 1800 \
+            --header "Authorization: Bearer $DEPLOY_TOKEN" \
+            --header 'Content-Type: application/json' \
+            --data-binary @request.json "$DEPLOY_URL" > deployment-result.json
+          jq -e '.status == "deployed" or .status == "unchanged"' deployment-result.json
+          curl --silent --show-error --fail "https://daelim.minq.live/$REGISTRY_NAMESPACE/common/health" | jq -e '.status == "ok" and .database == "up"'
+          printf '\n### Lightsail deployment\n\nApp: https://daelim.minq.live/%s/\n\nHealth: https://daelim.minq.live/%s/common/health\n\n' "$REGISTRY_NAMESPACE" "$REGISTRY_NAMESPACE" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '"Result: " + .status + "\n\nDigest: `" + .image + "`"' deployment-result.json >> "$GITHUB_STEP_SUMMARY"
