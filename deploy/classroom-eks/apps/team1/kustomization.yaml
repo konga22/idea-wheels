@@ -8,4 +8,4 @@ resources:
 # (교수님 team 예제에서는 Image Updater 가 하는 일을 team1 에서는 deploy.yaml 이 한다)
 images:
   - name: 950177940921.dkr.ecr.ap-southeast-2.amazonaws.com/idea-support-server1
-    digest: sha256:226ac0f97af3ed1a932e8f1f3ea0a1b05ea97ffcce27e7a304735c6f61e6bfc1
+    digest: sha256:5998ea88eafebc939ee57094ee73f8ea14aad9b5f3ebbe6085919971647d4a69
