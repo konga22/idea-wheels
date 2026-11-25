@@ -6,6 +6,11 @@ on:
   push:
     branches:
       - main
+    # EKS 의 Image Updater 가 deploy/classroom-eks/ 의 digest 만 바꿔 커밋한다.
+    # 그 커밋에서 다시 이미지를 만들면 새 digest → 또 커밋으로 끝없이 돈다. 그래서 배포 설정·문서만 바뀐 커밋은 건너뛴다.
+    paths-ignore:
+      - deploy/classroom-eks/**
+      - docs/**
   pull_request:
     branches:
       - main
