@@ -372,6 +372,31 @@ npm run measure -- --models claude-sonnet-5-5 --tasks combo,decode --runs 10 --y
 
 <p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
+## ☁️ 수업 배포 실습 (프로젝트관리지원기술 10~12주차)
+
+같은 앱을 수업 서버 두 곳에 올려요. **dev에서 먼저 확인하고, main에서 진짜로 배포**하는 순서예요.
+
+| 주차 | 브랜치 | 흐름 | 확인 |
+|---|---|---|---|
+| 10 | `main` | 테스트 → 이미지 → ECR `idea-support-server1` | Actions **Build and Push Image to ECR** |
+| 11 | `dev` | 테스트 → 수업 Registry → 배포 창구가 team1 앱 교체 → health | https://daelim.minq.live/team1/ |
+| 12 | `main` | ECR 업로드 → digest 자동 커밋 → Argo CD `classroom-team1` → EKS team1 무중단 교체 | Lens · Argo CD |
+
+처음 하는 사람은 이 순서대로 따라 하면 돼요.
+
+1. 교수님께 팀별 값(ECR 업로드 키, Registry 계정, 배포 토큰, EKS 조회 키)을 받아 GitHub Secrets·Environment `dev`·내 PC에 넣기
+2. 작업 브랜치 → **dev로 PR** → Merge → team1 dev 주소에서 확인
+3. **dev → main PR** → Merge → ECR 업로드와 `deploy: team1 image …` 자동 커밋 확인
+4. (처음 한 번) Lens로 EKS 연결, Argo CD에 `classroom-team1` 프로젝트·저장소·Application 만들기
+5. `DEPLOY_DEMO_VERSION`을 올려 다시 배포하고 [`scripts/classroom/watch-rollout.ps1`](scripts/classroom/watch-rollout.ps1)로 Pod 1 → 2 → 1 교체 기록
+
+준비물·화면별 클릭 순서·막히는 곳은 **[docs/CLASSROOM_DEPLOYMENT.md](docs/CLASSROOM_DEPLOYMENT.md)** 에 모두 있어요.
+
+> [!NOTE]
+> 2026-11-25 `team1-v1` → `team1-v2` 교체에서 새 Pod가 Ready가 된 뒤 10초 후 기존 Pod가 내려갔고, Service의 Ready 연결 대상은 1 → 2 → 1로 한 번도 0이 되지 않았어요.
+
+<p align="right"><a href="#top">⬆ 맨 위로</a></p>
+
 ## 🚧 아직 못 한 것
 
 - [ ] Render 배포 (6단계)

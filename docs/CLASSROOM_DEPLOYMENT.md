@@ -1,0 +1,247 @@
+# 수업 배포 실습 가이드 (프로젝트관리지원기술 10~12주차, team1)
+
+보조바퀴를 수업 서버에 올리는 전 과정을 **처음 보는 사람이 그대로 따라 할 수 있게** 적은 문서예요.
+2026-11-25에 team1이 실제로 끝까지 해 본 순서와 결과, 막혔던 곳을 그대로 담았어요.
+
+> 비밀값(키·토큰·비밀번호)은 이 문서에 하나도 적지 않아요. 값은 교수님께 받아 GitHub·Argo CD·내 PC에만 넣어요.
+
+---
+
+## 0. 한눈에 보기
+
+```text
+               ┌─ dev 브랜치 (11주차) ───────────────────────────────────────────┐
+코드 수정 ──PR──▶ GitHub Actions(dev-registry.yaml): 테스트 → 이미지 → 수업 Registry  │
+               │   → 배포 창구에 "team1 앱 바꿔 줘" → health 확인                   │
+               │   결과: https://daelim.minq.live/team1/  (Lightsail, Docker Compose)│
+               └──────────────────────────────────────────────────────────────────┘
+                     │ dev에서 확인되면 PR(base: main / compare: dev)
+                     ▼
+               ┌─ main 브랜치 (10·12주차) ───────────────────────────────────────┐
+               │ GitHub Actions(deploy.yaml): 테스트 → 이미지 → ECR idea-support-server1
+               │   → 새 digest 를 deploy/classroom-eks/apps/team1/kustomization.yaml 에 자동 커밋
+               │ Argo CD(classroom-team1): 그 커밋을 보고 EKS team1 에 적용
+               │ EKS: 새 Pod → Ready → 10초 뒤 기존 Pod 종료 (끊김 없는 교체)        │
+               │ Render: main 검사가 통과하면 https://idea-wheels.onrender.com 도 갱신 │
+               └──────────────────────────────────────────────────────────────────┘
+```
+
+| 어디 | 무엇이 뜨나 | 누가 바꾸나 | 확인 주소 |
+|---|---|---|---|
+| Render | 실제 서비스 (Claude) | main 검사 통과 시 Render | https://idea-wheels.onrender.com |
+| Lightsail (dev) | team1 dev 앱 (예시 응답) | dev push → `dev-registry.yaml` | https://daelim.minq.live/team1/ |
+| EKS (main) | team1 namespace 앱 (예시 응답) | main push → `deploy.yaml` → Argo CD | Lens, Argo CD 화면 |
+
+---
+
+## 1. 준비물
+
+### 내 PC에 설치
+| 도구 | 쓰는 곳 | 확인 명령 |
+|---|---|---|
+| Git, GitHub CLI(`gh`) | 코드·PR | `git --version`, `gh auth status` |
+| Node.js 22 | 테스트 | `node --version` |
+| Docker Desktop | 내 PC에서 이미지 확인(선택) | `docker info` |
+| AWS CLI v2 | EKS 연결 | `aws --version` |
+| kubectl | EKS 조회 | `kubectl version --client` (Docker Desktop에 들어 있는 것도 됨) |
+| Lens | EKS 화면, Argo CD 포트 연결 | — |
+
+### 교수님께 받는 것 (팀별)
+| 값 | 넣는 곳 | 용도 |
+|---|---|---|
+| ECR 업로드용 AWS 키 2개 | GitHub → Settings → Secrets and variables → **Actions** | main 이미지 업로드 (10주차) |
+| Registry 계정·비밀번호 | GitHub → Settings → **Environments → dev** → Secrets | dev 이미지 업로드 (11주차) |
+| 배포 토큰 | 같은 곳 | dev 배포 창구 (11주차) |
+| EKS 조회용 키 | 내 PC `aws configure --profile classroom-team1` | Lens·kubectl (12주차) |
+| Argo CD 관리자 계정 | Lens → Config → Secrets → `argocd-login` | Argo CD 로그인 (12주차) |
+
+Registry 계정·비밀번호와 배포 토큰은 교수님 11주차 노션 맨 아래의 JSON 두 블록에 팀별로 있어요(`team1` 값을 쓰세요).
+
+---
+
+## 2. 앱을 수업 서버에 맞추기 (한 번만)
+
+교수님 배포 서버는 Spring 예제를 기준으로 만들어져 있어서, Node.js 앱인 보조바퀴를 **그 규칙에 맞췄어요.** 이미 저장소에 들어 있어요.
+
+| 수업 서버의 규칙 | 맞춘 방법 | 파일 |
+|---|---|---|
+| 이미지 이름이 `docker.minq.live/team1/idea-support-server:dev-<커밋 40자>` | Actions에서 그 이름으로 빌드 | `.github/workflows/dev-registry.yaml` |
+| 컨테이너가 **8080** 포트 | 이미지 안에서 `PORT=8080` | `Dockerfile` |
+| `/common/health`가 `status: ok` + `database: up` 이어야 함 (아니면 이전 앱으로 자동 되돌림) | 서버가 주는 `DB_HOST`에 실제로 닿는지 확인해 알려 주는 주소 추가 | `server/routes/commonHealth.js` |
+| `/team1/` 아래로 들어오고 앞부분이 잘린 채 전달됨 | 화면·모듈·API 경로를 전부 **상대 경로**로 | `public/**` |
+| (12주차) 버전과 Pod 이름을 보는 주소 | `/common/deploy-demo` → `{"version":"team1-v2","pod":"…"}` | `server/routes/commonHealth.js` |
+
+- 이미지는 `docker build --provenance=false --sbom=false`로 **단일 이미지**로 만들어요. 기본값(출처 정보 포함)으로 만들면 수업 Registry가 `latest` 태그를 `400 Bad Request`로 거절해요.
+- 내 PC에서 확인: `npm test`, `docker build -t idea-wheels:local .`
+
+---
+
+## 3. 10주차 — main → ECR
+
+1. GitHub 저장소 **Settings → Secrets and variables → Actions**에 `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`(업로드용) 등록
+2. `.github/workflows/deploy.yaml`이 하는 일
+   - `main` 대상 PR: 테스트만
+   - `main` push: 테스트 → 이미지 → ECR **`idea-support-server1`**(team1 전용)에 `latest`와 커밋 번호 태그로 업로드
+   - `deploy/classroom-eks/**`, `docs/**`만 바뀐 커밋은 건너뜀(`paths-ignore`)
+3. 확인: Actions의 **Build and Push Image to ECR** 성공, 또는
+   ```bash
+   aws ecr describe-images --repository-name idea-support-server1 --region ap-southeast-2 --profile classroom-team1
+   ```
+
+> 공용 예제 ECR `idea-support-server`는 학생 키로 **올릴 수 없어요**(`explicit deny`). 팀 전용 ECR을 써야 해요.
+
+---
+
+## 4. 11주차 — dev → Lightsail team1
+
+1. GitHub **Settings → Environments → New environment → `dev`**
+2. Environment variables 3개
+   | 이름 | 값 |
+   |---|---|
+   | `DEV_REGISTRY_HOST` | `docker.minq.live` |
+   | `DEV_REGISTRY_NAMESPACE` | `team1` |
+   | `DEV_DEPLOY_URL` | `https://daelim.minq.live/_cd/team1` |
+3. Environment secrets 3개: `DEV_REGISTRY_USER`(`team1`), `DEV_REGISTRY_PASSWORD`, `DEV_DEPLOY_TOKEN`
+4. `dev` 브랜치가 없으면 main에서 만들기: `git push origin origin/main:refs/heads/dev`
+5. 작업 브랜치 → **dev로 PR** → 테스트만 돌고(배포는 건너뜀) → Merge
+6. dev push에서 `.github/workflows/dev-registry.yaml`이 실행: 테스트 → 값 확인 → 이미지 업로드(`dev-<커밋>`, `latest`) → 배포 창구 요청 → health 확인
+7. 확인
+   - https://daelim.minq.live/team1/common/health → `{"status":"ok","database":"up",…}`
+   - https://daelim.minq.live/team1/ 에서 단어 조합 → 창조까지 눌러 보기
+
+---
+
+## 5. 12주차 — main → Argo CD → EKS team1
+
+### 5-1. EKS 연결 (PowerShell)
+```powershell
+aws configure --profile classroom-team1      # 조회용 키, 리전 ap-southeast-2, 출력 json
+aws sts get-caller-identity --profile classroom-team1
+aws eks update-kubeconfig --region ap-southeast-2 --name classroom-main --alias classroom-team1 --profile classroom-team1
+kubectl --context classroom-team1 get pods -n team
+```
+Lens: **Local Kubeconfigs → Add kubeconfig → Sync file(s)** → `%USERPROFILE%\.kube\config` → `classroom-team1` 연결.
+
+- `.kube` 폴더 안에 `config.bak` 같은 다른 파일을 두면 Lens가 클러스터를 두 개로 보여 줘요. 백업은 폴더 밖에 두세요.
+- Lens에 ⚠가 뜨면 AWS CLI 설치 전에 Lens가 켜져 있었던 것이에요. 재접속하거나 Lens를 다시 켜세요.
+
+### 5-2. Argo CD 로그인 (Lens 포트 연결)
+1. Lens → Workloads → Pods → namespace **`argocd`** → **`argocd-server-…`** Pod
+2. Containers → server → Ports → **`server:8080/TCP`** 옆 **Forward…** → Local port **`18080`**, **https** 체크 → Start
+3. 브라우저 **https://localhost:18080/** (인증서 안내가 나오면 주소 확인 후 진행)
+4. 계정: Lens → **Config → Secrets** → namespace **`argocd-login`** → `argocd-admin-credentials` → Username `admin`, Password는 거기 값
+
+> `kubectl proxy` 주소로 연 Argo CD는 로그인이 안 돼요. 꼭 Lens 포트 연결로 여세요.
+
+### 5-3. 배포 설정 파일 (이미 저장소에 있음)
+`deploy/classroom-eks/apps/team1/`
+- `app.yaml`: Deployment + Service. 교수님 예제와 같은 교체 방식
+  - `maxSurge: 1` (교체 중 잠깐 2개), `maxUnavailable: 0` (항상 1개 이상), `minReadySeconds: 10`
+  - startup·readiness 검사 `/common/health`, 포트 8080, `runAsUser: 1000`
+- `kustomization.yaml`: namespace `team1`, 이미지 `idea-support-server1`의 **digest**
+
+조합 결과 미리 보기: `kubectl kustomize deploy/classroom-eks/apps/team1`
+
+### 5-4. Argo CD에 연결 (한 번만, 브라우저에서 클릭)
+저장소가 비공개라 Argo CD가 읽을 수 있게 토큰부터 만들어요.
+
+1. **GitHub 토큰**: 계정 Settings(저장소 Settings 아님) → Developer settings → Personal access tokens → **Fine-grained tokens → Generate new token**
+   (바로가기: https://github.com/settings/personal-access-tokens/new)
+   - Repository access: **Only select repositories → idea-wheels**
+   - Permissions → **Add permissions**에서 `contents` 검색 → **Contents: Read-only**
+   - 만든 `github_pat_…` 값을 복사 (화면을 벗어나면 다시 못 봄)
+2. **프로젝트**: Argo CD Settings → Projects → **NEW PROJECT** `classroom-team1`
+   - Source repositories: `https://github.com/konga22/idea-wheels.git`
+   - Destinations: Server `https://kubernetes.default.svc` (in-cluster), Namespace `team1`
+3. **저장소 연결**: Settings → Repositories → **CONNECT REPO** → VIA HTTPS, Type `git`, Project `classroom-team1`, URL `https://github.com/konga22/idea-wheels.git`, Username `konga22`, Password = **토큰** → **Successful** 확인
+   - `Password authentication is not supported`가 나오면 GitHub 비밀번호를 넣은 것이에요. 토큰을 넣으세요.
+4. **Application**: Applications → **NEW APP → EDIT AS YAML** → 아래를 붙여넣기 → SAVE → CREATE
+   ```yaml
+   apiVersion: argoproj.io/v1alpha1
+   kind: Application
+   metadata:
+     name: classroom-team1
+   spec:
+     project: classroom-team1
+     source:
+       repoURL: https://github.com/konga22/idea-wheels.git
+       targetRevision: main
+       path: deploy/classroom-eks/apps/team1
+     destination:
+       server: https://kubernetes.default.svc
+       namespace: team1
+     syncPolicy:
+       automated:
+         prune: true
+         selfHeal: true
+   ```
+5. 확인: `classroom-team1` 카드가 **Healthy + Synced**
+   ```bash
+   kubectl --context classroom-team1 get deploy,pods -n team1
+   ```
+
+### 5-5. 왜 digest를 Actions가 커밋하나
+교수님 `team` 예제는 **Image Updater**가 ECR을 보고 digest를 커밋하지만, team1에는 그 설정이 없어요.
+그래서 `deploy.yaml`의 마지막 단계가 같은 일을 해요: ECR에서 방금 올린 이미지의 digest를 읽어 `kustomization.yaml`에 적고 main에 커밋 → Argo CD가 그 커밋을 보고 교체.
+이 커밋은 `deploy/classroom-eks/**`만 바꾸므로 다시 빌드되지 않아요(무한 반복 없음).
+
+### 5-6. 교체 배포 해 보기
+1. `server/routes/commonHealth.js`의 `DEPLOY_DEMO_VERSION`을 다음 번호로 (`team1-v2` → `team1-v3` …)
+2. `npm test` → 작업 브랜치 → **dev PR·Merge** → https://daelim.minq.live/team1/common/deploy-demo 에서 새 버전 확인
+3. **기록기 켜기** (새 PowerShell, 저장소의 `scripts/classroom` 폴더에서)
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File .\watch-rollout.ps1 -Namespace team1 -App idea-wheels -Service idea-wheels -HealthMode endpoints
+   ```
+4. **main으로 PR(base: main / compare: dev)·Merge** → Actions가 ECR 업로드 후 `deploy: team1 image …` 커밋을 남김
+5. Argo CD가 최대 약 3분 안에 감지 → Lens·Argo CD·기록기에서 교체를 봐요
+6. 끝나면 기록기 `Ctrl+C` → 같은 폴더에 `rollout-team1-<시각>.md` 기록이 남아요
+
+> 학생 권한으로는 team1 Service의 health 주소를 열 수 없어요(교수님 `team/spring`만 허용). 그래서 기록기는 **Service의 Ready 연결 대상 수**를 봐요. 이 수가 한 번도 0이 되지 않으면 요청이 끊기지 않은 거예요.
+
+### 5-7. 실제 결과 (2026-11-25, `team1-v1` → `team1-v2`)
+| 시각 (쿠버네티스 이벤트) | 무슨 일 | Pod 수 |
+|---|---|---|
+| 12:22:07 | 새 ReplicaSet·새 Pod 생성 | 2 |
+| 12:22:12 | 이미지 받기 약 4초 → 시작 | 2 |
+| 12:22:14 무렵 | 새 Pod Ready 1/1 | 2 |
+| 12:22:24 | Ready 10초 유지 후 기존 Pod 종료 시작 | 2 → |
+| 12:23:11 무렵 | 기존 Pod 정리 끝 | 1 |
+
+Service Ready 연결 대상: **1 → 2 → 1, 0이 된 적 없음.**
+
+---
+
+## 6. 자주 막히는 곳
+
+| 증상 | 원인 | 해결 |
+|---|---|---|
+| dev 배포가 `latest` 업로드에서 `400 Bad Request` | Actions 기본 빌드가 출처 정보를 붙인 이미지 목록을 만듦 | `--provenance=false --sbom=false` (이미 반영) |
+| 공용 ECR에 업로드 `AccessDenied ... explicit deny` | 교수님 예제 ECR은 학생 업로드 금지 | 팀 전용 ECR `idea-support-server1` 사용 |
+| `kubectl proxy --port=8001`이 바로 꺼짐 | 8001을 Docker Desktop이 사용 | `--port=8011` 등 다른 포트 |
+| proxy 주소의 Argo CD에서 로그인 안 됨 | Argo CD가 주소 맨 앞 `/` 기준 | Lens 포트 연결 `https://localhost:18080/` |
+| Lens에 클러스터가 두 개 | `.kube` 폴더 안 백업 파일까지 동기화 | 백업을 폴더 밖으로, 동기화 항목은 하나만 |
+| Argo CD 저장소 연결 실패 `Invalid username or token` | 비밀번호를 넣었거나 토큰 권한 없음 | Fine-grained 토큰, Contents Read-only, idea-wheels 선택 |
+| `team1`에 직접 `kubectl apply` 하면 `Forbidden` | 학생은 조회만 가능 | Argo CD Application으로 배포 |
+| `/team1/` 화면이 깨짐(흰 화면·스타일 없음) | 절대 경로(`/css/…`)가 도메인 맨 앞으로 감 | 상대 경로 사용 (이미 반영) |
+| dev health가 503 / 이전 앱으로 되돌아감 | `/common/health`가 ok·up이 아님 | DB_HOST 연결 확인, Actions 로그의 배포 결과 확인 |
+
+---
+
+## 7. 할 수 있는 것과 없는 것 (학생 권한)
+
+| 할 수 있음 | 할 수 없음 |
+|---|---|
+| team1 Pod·로그·이벤트·ReplicaSet·EndpointSlice 조회 | team1에 직접 만들기·지우기 |
+| 팀 ECR(`idea-support-server1`)에 업로드 | 공용 ECR(`idea-support-server`)에 업로드 |
+| Argo CD에서 팀 프로젝트·Application 만들기(공유 관리자 계정) | 다른 팀 namespace 조회 |
+| 교수님 `team/spring` health 열기 | team1 Service health를 proxy로 열기 |
+
+다른 팀의 Application·프로젝트와 교수님 `classroom` 프로젝트는 건드리지 않아요.
+
+---
+
+## 8. 끝난 뒤 정리 (공용 PC일 때)
+- `kubectl proxy`, 기록기, Lens 포트 연결 종료
+- `%USERPROFILE%\.aws\credentials`의 조회용 키 지우기
+- 필요하면 `%USERPROFILE%\.kube\config`에서 `classroom-team1` 지우기
+- GitHub 토큰은 학기가 끝나면 Settings → Fine-grained tokens에서 삭제
