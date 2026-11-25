@@ -60,4 +60,4 @@ export function commonHealthRoutes({ provider, version, env = process.env, check
   return router
 }
 
-export const DEPLOY_DEMO_VERSION = 'team1-v1'
+export const DEPLOY_DEMO_VERSION = 'team1-v2'
