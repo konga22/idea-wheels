@@ -1,7 +1,7 @@
 // [팀 기능] 리트리버 로딩: 두벌식 자판 위에 발도장이 찍힌다. (기술 스펙 8.3)
 // AI를 기다리는 동안에는 난타 글자를, 답이 오면 AI가 찾은 조각 글자를 밟는다.
 import { h, s, setStyle } from '../core/dom.js'
-import { KEY_ROWS, stripNoise } from '/shared/mash.js'
+import { KEY_ROWS, stripNoise } from '../../shared/mash.js'
 
 // 자판 크기 316×98 기준 좌표. 화면에는 퍼센트로 놓아서 카드가 좁으면 자판도 같이 줄어든다.
 const BOARD_W = 316

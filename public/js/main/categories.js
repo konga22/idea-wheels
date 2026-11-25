@@ -41,7 +41,7 @@ let loading = null
 
 /** 브라우저에서 words.json을 한 번만 불러온다. */
 export function loadWordBook() {
-  loading ??= fetch('/data/words.json')
+  loading ??= fetch(new URL('../../data/words.json', import.meta.url))
     .then((res) => {
       if (!res.ok) throw new Error(`words.json ${res.status}`)
       return res.json()

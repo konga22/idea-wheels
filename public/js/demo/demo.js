@@ -32,7 +32,7 @@ export async function startDemo() {
   setStoragePrefix(PREFIX)
   resetStorage()
 
-  const fx = await fetch('/data/demo-answers.json').then((res) => res.json()).catch(() => null)
+  const fx = await fetch(new URL('../../data/demo-answers.json', import.meta.url)).then((res) => res.json()).catch(() => null)
   const recorded = fx ? createRecorded(fx) : null
   let speed = 'live'
 

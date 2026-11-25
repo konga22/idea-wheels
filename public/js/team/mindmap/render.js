@@ -1,7 +1,7 @@
 // [팀 기능] 마인드맵을 SVG로 그린다. 노드까지 전부 SVG라서 나중에 PNG로 그대로 내보낼 수 있다. (기술 스펙 8.2)
 // 색은 CSS(mindmap.css)가 클래스로 입힌다. 여기서는 모양과 자리만 정한다.
 import { s } from '../../core/dom.js'
-import { ICON_PATHS } from '/shared/icons.js'
+import { ICON_PATHS } from '../../../shared/icons.js'
 import { childrenOf, depthOf, visibleIds } from './model.js'
 import { nodeBox, curve } from './layout.js'
 

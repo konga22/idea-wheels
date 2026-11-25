@@ -4,7 +4,7 @@
 import { findMessage, removeMessage } from '../core/chatState.js'
 import { apiPost } from '../core/api.js'
 import { wait } from '../core/aiGate.js'
-import { makeMash } from '/shared/mash.js'
+import { makeMash } from '../../shared/mash.js'
 import {
   openTopics, startDecode, remash, revealFragments, finishDecode, failDecode, stopDecode,
 } from './randomState.js'

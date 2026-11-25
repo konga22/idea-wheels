@@ -1,5 +1,7 @@
 name: CI and Deploy
 
+# main: 테스트 → (push일 때만) 이미지를 만들어 team1 ECR에 올린다 (수업 10주차).
+# Render 는 render.yaml 의 autoDeployTrigger: checksPass 로, 이 파일의 검사가 모두 통과해야 배포한다.
 on:
   push:
     branches:
@@ -10,6 +12,11 @@ on:
 
 permissions:
   contents: read
+
+env:
+  AWS_REGION: ap-southeast-2
+  ECR_REGISTRY: 950177940921.dkr.ecr.ap-southeast-2.amazonaws.com
+  ECR_REPOSITORY: idea-support-server1 # team1 에 배정된 ECR 저장소
 
 jobs:
   test:
@@ -33,3 +40,31 @@ jobs:
 
       - name: Run tests
         run: npm test
+
+  build_and_push:
+    name: Build and Push Image to ECR
+    needs: test
+    if: github.event_name == 'push' # PR 에서는 검사만 하고 이미지는 올리지 않는다
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to ECR
+        run: aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+
+      - name: Build and push image
+        # latest 는 늘 최신을 가리키고, 커밋 번호 태그는 바뀌지 않아 되돌릴 때 쓴다
+        run: |
+          IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY"
+          docker build --tag "$IMAGE:latest" --tag "$IMAGE:$GITHUB_SHA" .
+          docker push --all-tags "$IMAGE"
+          printf '### ECR image\n\nLatest: `%s:latest`\n\nCommit: `%s:%s`\n' "$IMAGE" "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
