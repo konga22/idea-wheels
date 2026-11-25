@@ -67,14 +67,22 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY_HOST" --username "$REGISTRY_USER" --password-stdin
-          docker build --tag "$CONTAINER_IMAGE" --tag "$IMAGE:latest" .
+          # Actions 의 docker 는 기본으로 출처 정보(attestation)를 붙여 '이미지 목록'으로 만든다.
+          # 교수님 Jib 이미지처럼 단일 이미지로 만들어야 수업 Registry 에서 latest 태그가 400 없이 올라간다.
+          docker build --provenance=false --sbom=false --tag "$CONTAINER_IMAGE" --tag "$IMAGE:latest" .
           docker push "$CONTAINER_IMAGE"
-          docker push "$IMAGE:latest"
+          # 수업 배포 서버는 dev-<커밋> 태그만 쓴다. latest 가 실패해도 배포는 이어 가고, 요약에 경고로 남긴다.
+          if docker push "$IMAGE:latest"; then
+            echo "LATEST_PUSHED=yes" >> "$GITHUB_ENV"
+          else
+            echo "::warning::latest 태그 업로드 실패. 배포는 dev-${GITHUB_SHA} 태그로 계속한다."
+            echo "LATEST_PUSHED=no" >> "$GITHUB_ENV"
+          fi
 
       - name: Show image location
         shell: bash
         run: |
-          printf '### Dev image\n\nLatest: `%s:latest`\n\nCommit: `%s`\n' "$IMAGE" "$CONTAINER_IMAGE" >> "$GITHUB_STEP_SUMMARY"
+          printf '### Dev image\n\nLatest: `%s:latest` (올라감: %s)\n\nCommit: `%s`\n' "$IMAGE" "$LATEST_PUSHED" "$CONTAINER_IMAGE" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Deploy team app and check health
         env:

@@ -65,6 +65,7 @@ jobs:
         # latest 는 늘 최신을 가리키고, 커밋 번호 태그는 바뀌지 않아 되돌릴 때 쓴다
         run: |
           IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY"
-          docker build --tag "$IMAGE:latest" --tag "$IMAGE:$GITHUB_SHA" .
+          # 출처 정보(attestation)를 빼서 단일 이미지로 만든다. EKS 의 Image Updater 가 digest 로 이미지를 고르기 때문
+          docker build --provenance=false --sbom=false --tag "$IMAGE:latest" --tag "$IMAGE:$GITHUB_SHA" .
           docker push --all-tags "$IMAGE"
           printf '### ECR image\n\nLatest: `%s:latest`\n\nCommit: `%s:%s`\n' "$IMAGE" "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
