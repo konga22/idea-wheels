@@ -51,6 +51,8 @@ jobs:
     needs: test
     if: github.event_name == 'push' # PR 에서는 검사만 하고 이미지는 올리지 않는다
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # 새 digest 를 deploy/classroom-eks/apps/team1/kustomization.yaml 에 커밋한다
 
     steps:
       - name: Check out the code
@@ -74,3 +76,27 @@ jobs:
           docker build --provenance=false --sbom=false --tag "$IMAGE:latest" --tag "$IMAGE:$GITHUB_SHA" .
           docker push --all-tags "$IMAGE"
           printf '### ECR image\n\nLatest: `%s:latest`\n\nCommit: `%s:%s`\n' "$IMAGE" "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Record new digest for Argo CD (team1 EKS)
+        # 교수님 team 예제의 Image Updater 가 하는 일을 여기서 한다: 새 digest 를 kustomization.yaml 에 적어 main 에 커밋.
+        # 이 커밋은 deploy/classroom-eks/ 만 바꾸므로 위 paths-ignore 때문에 이미지를 다시 만들지 않는다.
+        # Argo CD(classroom-team1)가 이 커밋을 보고 team1 의 Pod 를 새 이미지로 교체한다.
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIGEST=$(aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids imageTag="$GITHUB_SHA" \
+            --query 'imageDetails[0].imageDigest' --output text)
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          FILE=deploy/classroom-eks/apps/team1/kustomization.yaml
+          git fetch --quiet origin main
+          git checkout --quiet -B main origin/main
+          sed -i -E "s|^(\s*digest:\s*).*$|\1${DIGEST}|" "$FILE"
+          if git diff --quiet -- "$FILE"; then
+            echo "digest 그대로 (${DIGEST})"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "deploy: team1 image ${GITHUB_SHA::7} (${DIGEST:7:12})" -- "$FILE"
+          git push --quiet origin main
+          printf '\n### team1 EKS\n\nkustomization digest: `%s`\n' "$DIGEST" >> "$GITHUB_STEP_SUMMARY"
