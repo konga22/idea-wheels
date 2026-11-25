@@ -3,8 +3,9 @@ kind: Kustomization
 namespace: team1
 resources:
   - app.yaml
-# Argo CD Image Updater 가 ECR 의 latest 를 보고 아래 digest 를 새 값으로 커밋한다 (writeBackTarget: kustomization).
-# 처음에는 digest 없이 latest 를 쓴다.
+# 실제로 띄울 이미지의 고유 번호(digest). main 의 GitHub Actions 가 ECR 에 새 이미지를 올린 뒤
+# 이 값을 바꿔 커밋하고, Argo CD 가 그 커밋을 보고 새 Pod 로 교체한다.
+# (교수님 team 예제에서는 Image Updater 가 하는 일을 team1 에서는 deploy.yaml 이 한다)
 images:
   - name: 950177940921.dkr.ecr.ap-southeast-2.amazonaws.com/idea-support-server1
-    newTag: latest
+    digest: sha256:53200af03c2194f64fe76c36a04ea3abc37e540d839ac333f00118bfcae7aec9

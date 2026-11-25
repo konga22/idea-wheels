@@ -51,5 +51,13 @@ export function commonHealthRoutes({ provider, version, env = process.env, check
       provider: provider.name,
     })
   })
+
+  // 12주차 배포 실습: 지금 어느 버전이 어느 Pod 에서 답하는지 보여 준다 (교수님 예제의 DeployDemoController 와 같은 모양).
+  // 배포를 한 번 더 해 볼 때 DEPLOY_DEMO_VERSION 값을 바꾼다.
+  router.get('/common/deploy-demo', (req, res) => {
+    res.json({ version: DEPLOY_DEMO_VERSION, pod: env.HOSTNAME || 'local' })
+  })
   return router
 }
+
+export const DEPLOY_DEMO_VERSION = 'team1-v1'

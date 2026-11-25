@@ -133,6 +133,22 @@ test('GET /common/health: 수업 서버처럼 DB_HOST 가 있으면 실제로 �
   assert.deepEqual(seen[0], { host: 'mysql', port: 3306 }, 'jdbc 주소에서 host·port 를 꺼내 확인한다')
 })
 
+test('GET /common/deploy-demo: 버전과 답한 Pod 이름(HOSTNAME)', async () => {
+  const { DEPLOY_DEMO_VERSION } = await import('../server/routes/commonHealth.js')
+  const app = createApp({
+    provider: createMockProvider({ delayMs: [0, 0] }),
+    version: 'test',
+    commonHealth: { env: { HOSTNAME: 'idea-wheels-abc123-xyz' } },
+  })
+  const s = await new Promise((resolve) => { const x = app.listen(0, '127.0.0.1', () => resolve(x)) })
+  const res = await fetch(`http://127.0.0.1:${s.address().port}/common/deploy-demo`)
+  assert.equal(res.status, 200)
+  assert.deepEqual(await res.json(), { version: DEPLOY_DEMO_VERSION, pod: 'idea-wheels-abc123-xyz' })
+  assert.match(DEPLOY_DEMO_VERSION, /^team1-v\d+$/)
+  s.closeAllConnections()
+  s.close()
+})
+
 test('GET /common/health: 진짜 TCP 확인 — 열린 포트는 up, 닫힌 포트는 down', async () => {
   const { canConnect, parseDbHost } = await import('../server/routes/commonHealth.js')
   const listener = (await import('node:net')).createServer().listen(0, '127.0.0.1')
