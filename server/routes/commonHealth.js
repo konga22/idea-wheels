@@ -43,7 +43,7 @@ export function commonHealthRoutes({ provider, version, env = process.env, check
   router.get('/common/health', async (req, res) => {
     const target = parseDbHost(env.DB_HOST)
     const database = target ? ((await check(target)) ? 'up' : 'down') : 'not-configured'
-    const healthy = database !== 'down'
+    const healthy = database === 'up'
     res.status(healthy ? 200 : 503).json({
       status: healthy ? 'ok' : 'degraded',
       database,
