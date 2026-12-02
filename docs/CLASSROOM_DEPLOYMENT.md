@@ -244,6 +244,58 @@ Service Ready 연결 대상: **1 → 2 → 1, 0이 된 적 없음.**
 
 ---
 
+## 5-8. 14주차 — 초록불 안을 열어 보고, 부하를 줘 보기
+
+### 1부: 테스트 리포트 (GitHub Actions)
+초록불만 보면 "몇 개를 돌렸고 무엇이 깨졌는지"를 모릅니다. 그래서 테스트 결과를 남기게 했어요.
+
+| 무엇 | 어디 |
+|---|---|
+| `npm run test:ci` | 화면 출력 + `test-results/junit.xml` |
+| `scripts/ci-test-summary.mjs` | junit.xml → Actions 실행 화면 아래 **Summary 표** + `test-results/index.html` |
+| 아티팩트 `test-report` | 실행 기록에서 zip으로 받기 (14일 보관). 실패해도 올림(`if: always()`) |
+
+내 PC에서 리포트 보기: `npm run test:ci` 후 `npm run test:report` → `test-results/index.html` 열기.
+
+**일부러 실수 넣기 (2026-12-02)**: `/common/health`의 `database !== 'down'`을 `database === 'up'`으로 바꾼 PR(#13, 합치지 않고 닫음)
+
+| | 결과 |
+|---|---|
+| 정상 (PR #12) | `SUCCESS` 전체 138, 통과 138 |
+| 실수 넣은 PR #13 | `FAILURE` 전체 138, 통과 137, 실패 1 — `503 !== 200` |
+| 배포 단계 | `Push dev image and deploy team app` **건너뜀** → 망가진 앱은 서버에 안 감 |
+
+### 2부: Locust 부하 테스트
+교수님 locustfile은 Spring API(회원가입·로그인·피드)용이라 우리 앱에 맞게 `load-test/locustfile.py`를 새로 썼어요.
+
+```powershell
+python -m pip install locust
+python -m locust -f load-test/locustfile.py --host https://daelim.minq.live/team1 --headless -u 10 -r 2 -t 60s --csv load-test/results/u10
+python -m locust -f load-test/locustfile.py --host https://daelim.minq.live/team1 --headless -u 30 -r 5 -t 60s --csv load-test/results/u30
+```
+화면으로 보려면 `--headless` 이하를 빼고 http://localhost:8089 를 엽니다.
+
+- 규칙: **우리 팀 주소에만, 최대 30명, 한 번에 2분 이내.** 파일이 다른 주소면 시작하지 않게 막아 두었어요.
+- 사용자 흉내: 첫 화면 5 : 단어 목록 3 : `/api/health` 2 : `/common/health`(DB까지) 1, 사이에 1~3초 쉼.
+- 아이디어 만들기(POST)는 뺐어요. IP 하나당 1분 20번 제한이 있어 한 PC에서 30명을 흉내 내면 대부분 429가 되기 때문이에요.
+
+결과 (2026-12-02, team1 dev, 각 60초):
+
+| 사용자 | 요청 수 | RPS | 평균 | 중앙값 | 95%ile | 99%ile | 실패 |
+|---|---|---|---|---|---|---|---|
+| 10명 | 262 | 4.4 | 197ms | 210ms | 220ms | 650ms | 0 |
+| 30명 | 787 | 13.3 | 193ms | 160ms | 220ms | 630ms | 0 |
+
+읽는 법: 사용자를 3배로 늘리자 RPS도 약 3배가 됐고 95%ile은 그대로 220ms예요. 이 정도 부하에서는 **아직 한계에 닿지 않았다**는 뜻이에요. 응답 시간 대부분은 학교→서버 네트워크 왕복이에요. 끝난 뒤 `/common/health`도 ok·up이었어요.
+
+### 3부: HPA (교수님 시연)
+HPA(Horizontal Pod Autoscaler)는 Pod의 CPU 사용률이 목표(예: 50%)를 넘으면 Pod 수를 늘리고, 내려가면 줄여요. 부하가 몰리면 "느려진다 → Pod가 늘어난다 → 다시 빨라진다"를 보는 실습이에요.
+
+- team1 EKS 앱은 외부 주소가 없고 학생 권한은 조회만 가능해서, 부하를 주거나 HPA를 만드는 건 교수님 시연으로 봐요.
+- 우리 쪽에서 볼 수 있는 것: Lens에서 team1 Pod 수와 이벤트. 5-6의 교체 배포처럼 **Pod가 2개 이상일 때 끊기지 않는다**는 원칙이 HPA에도 그대로 적용돼요(최소 Pod 수를 1이 아니라 2로 두는 이유).
+
+---
+
 ## 6. 자주 막히는 곳
 
 | 증상 | 원인 | 해결 |
