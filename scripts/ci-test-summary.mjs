@@ -4,7 +4,7 @@
 // 사용: node scripts/ci-test-summary.mjs [junit.xml 경로] [리포트 주소]
 // 결과가 실패여도 이 스크립트는 0으로 끝난다. 실패를 막는 일은 테스트 단계가 한다.
 import { readFileSync, writeFileSync, appendFileSync, existsSync, mkdirSync } from 'node:fs'
-import { dirname, basename, join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 const xmlPath = process.argv[2] ?? 'test-results/junit.xml'
@@ -26,7 +26,8 @@ export function parseJunit(xml) {
     const failure = body.match(/<(failure|error)\b([^>]*)>([\s\S]*?)<\/\1>|<(failure|error)\b([^>]*)\/>/)
     cases.push({
       name: attr(head, 'name') ?? '',
-      file: basename(attr(head, 'file') ?? attr(head, 'classname') ?? ''),
+      // path.basename 은 리눅스(CI)에서 윈도 경로의 \ 를 나누지 않는다. 어느 OS 에서 만든 결과든 같게 자른다
+      file: fileName(attr(head, 'file') ?? attr(head, 'classname') ?? ''),
       time: Number(attr(head, 'time') ?? 0),
       status: failure ? 'failed' : /<skipped\b/.test(body) ? 'skipped' : 'passed',
       message: failure ? firstLine(attr(`<x${failure[2] ?? failure[5] ?? ''}>`, 'message') || decode(failure[3] ?? '')) : '',
@@ -34,6 +35,8 @@ export function parseJunit(xml) {
   }
   return cases
 }
+
+const fileName = (p) => p.split(/[\\/]/).pop()
 
 const firstLine = (s) => s.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).slice(0, 3).join(' ').slice(0, 300)
 
