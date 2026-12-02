@@ -44,7 +44,24 @@ jobs:
         run: npm ci
 
       - name: Run tests
-        run: npm test
+        run: npm run test:ci # 결과를 test-results/junit.xml 에도 남긴다
+
+      # 러너는 끝나면 지워진다. 리포트를 실행 기록에 보관하고, 실행 화면 아래(Summary)에 표로 띄운다 (수업 14주차)
+      - name: Upload test report
+        id: test-report
+        if: always() # 실패했을 때 리포트가 가장 필요하다
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Show test report
+        if: always()
+        env:
+          REPORT_URL: ${{ steps.test-report.outputs.artifact-url }}
+        run: node scripts/ci-test-summary.mjs test-results/junit.xml "$REPORT_URL"
 
   build_and_push:
     name: Build and Push Image to ECR
