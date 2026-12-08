@@ -3,9 +3,10 @@ kind: Kustomization
 namespace: team1
 resources:
   - app.yaml
-# 실제로 띄울 이미지의 고유 번호(digest). main 의 GitHub Actions 가 ECR 에 새 이미지를 올린 뒤
+# 실제로 띄울 이미지의 고유 번호(digest). main 의 GitHub Actions 가 docker.minq.live 에 새 이미지를 올린 뒤
 # 이 값을 바꿔 커밋하고, Argo CD 가 그 커밋을 보고 새 Pod 로 교체한다.
-# (교수님 team 예제에서는 Image Updater 가 하는 일을 team1 에서는 deploy.yaml 이 한다)
+# (12주차 교수님 team 예제의 Image Updater 가 하던 일을 team1 에서는 deploy.yaml 이 한다)
+# 2026-12-03 학교 서버 이전: ECR(950177940921.dkr.ecr...) 대신 dev 와 같은 창고 docker.minq.live/team1 을 쓴다.
 images:
-  - name: 950177940921.dkr.ecr.ap-southeast-2.amazonaws.com/idea-support-server1
+  - name: docker.minq.live/team1/idea-support-server
     digest: sha256:9ab28448a220330cbdcaceac9741b43ae8faf9155912201cecc0c88dc72ab9dd

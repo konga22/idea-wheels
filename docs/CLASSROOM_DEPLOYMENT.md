@@ -1,7 +1,9 @@
-# 수업 배포 실습 가이드 (프로젝트관리지원기술 10~12주차, team1)
+# 수업 배포 실습 가이드 (프로젝트관리지원기술 10~14주차, team1)
 
 보조바퀴를 수업 서버에 올리는 전 과정을 **처음 보는 사람이 그대로 따라 할 수 있게** 적은 문서예요.
 2026-11-25에 team1이 실제로 끝까지 해 본 순서와 결과, 막혔던 곳을 그대로 담았어요.
+
+> **2026-12-03 긴급 변경**: 수업 main 서버가 AWS에서 학교 서버로 옮겨졌어요. 바뀐 점은 [0-1](#0-1-2026-12-03-긴급-변경--수업-서버가-aws에서-학교-서버로)에 모았어요.
 
 > 비밀값(키·토큰·비밀번호)은 이 문서에 하나도 적지 않아요. 값은 교수님께 받아 GitHub·Argo CD·내 PC에만 넣어요.
 
@@ -22,7 +24,7 @@
 | ① PR 검사 | 테스트 실패 → 합치기 전에 빨간불 | `Dev Test`, `Test Node.js API` (테스트 135개) |
 | ② 통과해야 이미지 | 실패한 코드는 이미지가 안 만들어짐 | `needs: test` |
 | ③ dev 먼저 | 진짜 배포(main) 전에 dev 서버에서 먼저 실행 | `dev-registry.yaml` → team1 dev |
-| ④ health 관문 | 새 앱이 ok·up을 못 주면 이전 앱으로 자동 되돌림 | 수업 배포 서버, EKS readiness |
+| ④ health 관문 | 새 앱이 ok·up을 못 주면 이전 앱으로 자동 되돌림 | 수업 배포 서버, k8s readiness |
 | ⑤ 끊김 없는 교체·되돌리기 | 새 Pod 준비 후 기존 Pod 종료, 되돌리기는 커밋 되돌리기 | `maxUnavailable: 0`, Argo CD |
 
 - 실제로 막힌 기록: 2026-11-25 첫 dev 배포가 이미지 단계에서 실패하자 배포 단계는 실행되지 않았고 team1 서버는 이전 앱 그대로였어요.
@@ -51,10 +53,10 @@
                      │ dev에서 확인되면 PR(base: main / compare: dev)
                      ▼
                ┌─ main 브랜치 (10·12주차) ───────────────────────────────────────┐
-               │ GitHub Actions(deploy.yaml): 테스트 → 이미지 → ECR idea-support-server1
+               │ GitHub Actions(deploy.yaml): 테스트 → 이미지 → docker.minq.live/team1 (main 태그)
                │   → 새 digest 를 deploy/classroom-eks/apps/team1/kustomization.yaml 에 자동 커밋
-               │ Argo CD(classroom-team1): 그 커밋을 보고 EKS team1 에 적용
-               │ EKS: 새 Pod → Ready → 10초 뒤 기존 Pod 종료 (끊김 없는 교체)        │
+               │ Argo CD(classroom-team1): 그 커밋을 보고 classroom-main 의 team1 에 적용
+               │ 학교 서버 k8s: 새 Pod → Ready → 10초 뒤 기존 Pod 종료 (끊김 없는 교체)│
                │ Render: main 검사가 통과하면 https://idea-wheels.onrender.com 도 갱신 │
                └──────────────────────────────────────────────────────────────────┘
 ```
@@ -63,7 +65,31 @@
 |---|---|---|---|
 | Render | 실제 서비스 (Claude) | main 검사 통과 시 Render | https://idea-wheels.onrender.com |
 | Lightsail (dev) | team1 dev 앱 (예시 응답) | dev push → `dev-registry.yaml` | https://daelim.minq.live/team1/ |
-| EKS (main) | team1 namespace 앱 (예시 응답) | main push → `deploy.yaml` → Argo CD | Lens, Argo CD 화면 |
+| classroom-main (학교 서버, 12주차엔 EKS) | team1 namespace 앱 (예시 응답) | main push → `deploy.yaml` → Argo CD | Lens, Argo CD 화면 |
+
+---
+
+## 0-1. 2026-12-03 긴급 변경 — 수업 서버가 AWS에서 학교 서버로
+
+12월 3일부터 main 클러스터 `classroom-main`이 **AWS EKS → 학교 서버(`https://k8s.minq.live`)** 로 옮겨졌고, **ECR이 없어졌어요.**
+dev 서버·Registry·계정·Argo CD 비밀번호·AWS 조회용 키는 그대로예요. team1이 바꾼 것은 아래뿐이에요.
+
+| 무엇 | 12주차 | 지금 |
+|---|---|---|
+| main 이미지 보관 | ECR `idea-support-server1` (`latest`, 커밋 태그) | `docker.minq.live/team1/idea-support-server` (`main`, `main-<커밋>` 태그) |
+| Actions 로그인 | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | 저장소 시크릿 **`REGISTRY_USER`, `REGISTRY_PASSWORD`** (dev 의 `DEV_REGISTRY_*` 와 같은 값) |
+| digest 읽기 | `aws ecr describe-images` | `docker buildx imagetools inspect` |
+| 새 이미지를 Git에 기록 | `deploy.yaml` 마지막 단계 | 그대로 (`deploy: team1 image …` 커밋) |
+| Git → 서버 반영 / 교체 방식 | Argo CD `classroom-team1` / 롤링 업데이트 | 그대로 |
+| 내 PC kubectl 주소 | EKS 주소 | `https://k8s.minq.live` (아래 5-1) |
+
+바꾼 파일: `.github/workflows/deploy.yaml`, `deploy/classroom-eks/apps/team1/kustomization.yaml`, `deploy/classroom-eks/apps/team1/app.yaml`
+(교수님 예제 [MinQDU014/idea-support-server](https://github.com/MinQDU014/idea-support-server) 커밋 `de2b6fc`와 같은 방식).
+
+**GitHub에서 사람이 한 번 해야 하는 일**: 저장소 **Settings → Secrets and variables → Actions → New repository secret**에서
+`REGISTRY_USER`(예: `team1`), `REGISTRY_PASSWORD`를 만든다. 없으면 main Merge 뒤 **Build and Push Image** 단계가
+`저장소 시크릿 REGISTRY_USER 가 없어요`로 멈춰요. 지금 떠 있는 team1 앱은 그대로 동작해요.
+`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` 시크릿은 더 이상 쓰지 않으니 지워도 되고 둬도 돼요.
 
 ---
 
@@ -75,17 +101,18 @@
 | Git, GitHub CLI(`gh`) | 코드·PR | `git --version`, `gh auth status` |
 | Node.js 22 | 테스트 | `node --version` |
 | Docker Desktop | 내 PC에서 이미지 확인(선택) | `docker info` |
-| AWS CLI v2 | EKS 연결 | `aws --version` |
-| kubectl | EKS 조회 | `kubectl version --client` (Docker Desktop에 들어 있는 것도 됨) |
-| Lens | EKS 화면, Argo CD 포트 연결 | — |
+| AWS CLI v2 | main 클러스터 로그인 토큰 받기 | `aws --version` |
+| kubectl | main 클러스터 조회 | `kubectl version --client` (Docker Desktop에 들어 있는 것도 됨) |
+| Lens | main 클러스터 화면, Argo CD 포트 연결 | — |
 
 ### 교수님께 받는 것 (팀별)
 | 값 | 넣는 곳 | 용도 |
 |---|---|---|
-| ECR 업로드용 AWS 키 2개 | GitHub → Settings → Secrets and variables → **Actions** | main 이미지 업로드 (10주차) |
+| ~~ECR 업로드용 AWS 키 2개~~ | (12-03부터 안 씀) | — |
+| Registry 계정·비밀번호 (dev 와 같은 값) | GitHub → Settings → Secrets and variables → **Actions** → `REGISTRY_USER`, `REGISTRY_PASSWORD` | main 이미지 업로드 (12-03부터) |
 | Registry 계정·비밀번호 | GitHub → Settings → **Environments → dev** → Secrets | dev 이미지 업로드 (11주차) |
 | 배포 토큰 | 같은 곳 | dev 배포 창구 (11주차) |
-| EKS 조회용 키 | 내 PC `aws configure --profile classroom-team1` | Lens·kubectl (12주차) |
+| AWS 조회용 키 | 내 PC `aws configure --profile classroom-team1` | Lens·kubectl (12주차, 학교 서버 로그인에도 그대로 씀) |
 | Argo CD 관리자 계정 | Lens → Config → Secrets → `argocd-login` | Argo CD 로그인 (12주차) |
 
 Registry 계정·비밀번호와 배포 토큰은 교수님 11주차 노션 맨 아래의 JSON 두 블록에 팀별로 있어요(`team1` 값을 쓰세요).
@@ -110,6 +137,8 @@ Registry 계정·비밀번호와 배포 토큰은 교수님 11주차 노션 맨 
 ---
 
 ## 3. 10주차 — main → ECR
+
+> 2026-12-03부터 ECR 대신 `docker.minq.live/team1/idea-support-server`에 올려요([0-1](#0-1-2026-12-03-긴급-변경--수업-서버가-aws에서-학교-서버로)). 아래는 10주차에 한 기록이에요.
 
 1. GitHub 저장소 **Settings → Secrets and variables → Actions**에 `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`(업로드용) 등록
 2. `.github/workflows/deploy.yaml`이 하는 일
@@ -144,13 +173,28 @@ Registry 계정·비밀번호와 배포 토큰은 교수님 11주차 노션 맨 
 
 ---
 
-## 5. 12주차 — main → Argo CD → EKS team1
+## 5. 12주차 — main → Argo CD → classroom-main team1 (12주차엔 EKS, 12-03부터 학교 서버)
 
-### 5-1. EKS 연결 (PowerShell)
+### 5-1. main 클러스터 연결 (PowerShell)
+
+> 2026-12-03부터 `classroom-main`은 학교 서버 `https://k8s.minq.live`예요. `aws eks update-kubeconfig`는 EKS가 없어져서 더 이상 안 돼요.
+
+**12주차에 이미 연결해 둔 경우** (두 줄, 팀 번호 안 바꿈):
 ```powershell
-aws configure --profile classroom-team1      # 조회용 키, 리전 ap-southeast-2, 출력 json
-aws sts get-caller-identity --profile classroom-team1
-aws eks update-kubeconfig --region ap-southeast-2 --name classroom-main --alias classroom-team1 --profile classroom-team1
+kubectl config set-cluster arn:aws:eks:ap-southeast-2:950177940921:cluster/classroom-main --server=https://k8s.minq.live
+kubectl config unset clusters.arn:aws:eks:ap-southeast-2:950177940921:cluster/classroom-main.certificate-authority-data
+```
+
+**처음 연결하거나 kubeconfig를 지운 경우**:
+```powershell
+aws configure --profile classroom-team1      # 조회용 키, 리전 ap-southeast-2, 출력 json (이미 했으면 생략)
+kubectl config set-cluster classroom-main --server=https://k8s.minq.live
+kubectl config set-credentials classroom-team1 --exec-api-version=client.authentication.k8s.io/v1beta1 --exec-command=aws --exec-arg=eks --exec-arg=get-token --exec-arg=--region --exec-arg=ap-southeast-2 --exec-arg=--cluster-name --exec-arg=classroom-main --exec-env=AWS_PROFILE=classroom-team1
+kubectl config set-context classroom-team1 --cluster=classroom-main --user=classroom-team1
+```
+
+확인 (둘 다): `mysql-0`, `spring-…`이 보이면 성공
+```powershell
 kubectl --context classroom-team1 get pods -n team
 ```
 Lens: **Local Kubeconfigs → Add kubeconfig → Sync file(s)** → `%USERPROFILE%\.kube\config` → `classroom-team1` 연결.
@@ -171,7 +215,7 @@ Lens: **Local Kubeconfigs → Add kubeconfig → Sync file(s)** → `%USERPROFIL
 - `app.yaml`: Deployment + Service. 교수님 예제와 같은 교체 방식
   - `maxSurge: 1` (교체 중 잠깐 2개), `maxUnavailable: 0` (항상 1개 이상), `minReadySeconds: 10`
   - startup·readiness 검사 `/common/health`, 포트 8080, `runAsUser: 1000`
-- `kustomization.yaml`: namespace `team1`, 이미지 `idea-support-server1`의 **digest**
+- `kustomization.yaml`: namespace `team1`, 이미지 `docker.minq.live/team1/idea-support-server`의 **digest**
 
 조합 결과 미리 보기: `kubectl kustomize deploy/classroom-eks/apps/team1`
 
@@ -214,8 +258,8 @@ Lens: **Local Kubeconfigs → Add kubeconfig → Sync file(s)** → `%USERPROFIL
    ```
 
 ### 5-5. 왜 digest를 Actions가 커밋하나
-교수님 `team` 예제는 **Image Updater**가 ECR을 보고 digest를 커밋하지만, team1에는 그 설정이 없어요.
-그래서 `deploy.yaml`의 마지막 단계가 같은 일을 해요: ECR에서 방금 올린 이미지의 digest를 읽어 `kustomization.yaml`에 적고 main에 커밋 → Argo CD가 그 커밋을 보고 교체.
+12주차 교수님 `team` 예제는 **Image Updater**가 ECR을 보고 digest를 커밋했지만, team1에는 그 설정이 없어요(12-03부터는 교수님 예제도 Actions가 직접 기록해요).
+그래서 `deploy.yaml`의 마지막 단계가 같은 일을 해요: `docker.minq.live`에 방금 올린 이미지의 digest를 읽어 `kustomization.yaml`에 적고 main에 커밋 → Argo CD가 그 커밋을 보고 교체.
 이 커밋은 `deploy/classroom-eks/**`만 바꾸므로 다시 빌드되지 않아요(무한 반복 없음).
 
 ### 5-6. 교체 배포 해 보기
@@ -225,7 +269,7 @@ Lens: **Local Kubeconfigs → Add kubeconfig → Sync file(s)** → `%USERPROFIL
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File .\watch-rollout.ps1 -Namespace team1 -App idea-wheels -Service idea-wheels -HealthMode endpoints
    ```
-4. **main으로 PR(base: main / compare: dev)·Merge** → Actions가 ECR 업로드 후 `deploy: team1 image …` 커밋을 남김
+4. **main으로 PR(base: main / compare: dev)·Merge** → Actions가 `docker.minq.live/team1` 업로드 후 `deploy: team1 image …` 커밋을 남김
 5. Argo CD가 최대 약 3분 안에 감지 → Lens·Argo CD·기록기에서 교체를 봐요
 6. 끝나면 기록기 `Ctrl+C` → 같은 폴더에 `rollout-team1-<시각>.md` 기록이 남아요
 
@@ -291,7 +335,7 @@ python -m locust -f load-test/locustfile.py --host https://daelim.minq.live/team
 ### 3부: HPA (교수님 시연)
 HPA(Horizontal Pod Autoscaler)는 Pod의 CPU 사용률이 목표(예: 50%)를 넘으면 Pod 수를 늘리고, 내려가면 줄여요. 부하가 몰리면 "느려진다 → Pod가 늘어난다 → 다시 빨라진다"를 보는 실습이에요.
 
-- team1 EKS 앱은 외부 주소가 없고 학생 권한은 조회만 가능해서, 부하를 주거나 HPA를 만드는 건 교수님 시연으로 봐요.
+- team1 main 앱은 외부 주소가 없고 학생 권한은 조회만 가능해서, 부하를 주거나 HPA를 만드는 건 교수님 시연으로 봐요.
 - 우리 쪽에서 볼 수 있는 것: Lens에서 team1 Pod 수와 이벤트. 5-6의 교체 배포처럼 **Pod가 2개 이상일 때 끊기지 않는다**는 원칙이 HPA에도 그대로 적용돼요(최소 Pod 수를 1이 아니라 2로 두는 이유).
 
 ---
@@ -301,7 +345,11 @@ HPA(Horizontal Pod Autoscaler)는 Pod의 CPU 사용률이 목표(예: 50%)를 �
 | 증상 | 원인 | 해결 |
 |---|---|---|
 | dev 배포가 `latest` 업로드에서 `400 Bad Request` | Actions 기본 빌드가 출처 정보를 붙인 이미지 목록을 만듦 | `--provenance=false --sbom=false` (이미 반영) |
-| 공용 ECR에 업로드 `AccessDenied ... explicit deny` | 교수님 예제 ECR은 학생 업로드 금지 | 팀 전용 ECR `idea-support-server1` 사용 |
+| 공용 ECR에 업로드 `AccessDenied ... explicit deny` | (12주차) 교수님 예제 ECR은 학생 업로드 금지 | 12-03부터 ECR 없음. `docker.minq.live/team1` 사용 |
+| main Merge 뒤 **Build and Push Image**가 `REGISTRY_USER 가 없어요` / 로그인 실패 | 저장소(Actions) 시크릿이 없음. dev 시크릿은 Environment `dev`에만 묶여 있음 | `REGISTRY_USER`, `REGISTRY_PASSWORD`를 저장소 시크릿으로 추가, 철자 확인 |
+| `Unable to connect to the server` 뒤에 `eks.amazonaws.com` | kubectl이 예전 EKS 주소를 봄 | 5-1의 `set-cluster … --server=https://k8s.minq.live` |
+| `x509` / `certificate` 오류 | 예전 EKS 인증서 정보가 남아 있음 | 5-1의 `unset … certificate-authority-data` |
+| `Unauthorized` / `provide credentials` | 조회용 키가 프로필에 없음 | `aws configure --profile classroom-team1` |
 | `kubectl proxy --port=8001`이 바로 꺼짐 | 8001을 Docker Desktop이 사용 | `--port=8011` 등 다른 포트 |
 | proxy 주소의 Argo CD에서 로그인 안 됨 | Argo CD가 주소 맨 앞 `/` 기준 | Lens 포트 연결 `https://localhost:18080/` |
 | Lens에 클러스터가 두 개 | `.kube` 폴더 안 백업 파일까지 동기화 | 백업을 폴더 밖으로, 동기화 항목은 하나만 |
@@ -317,7 +365,7 @@ HPA(Horizontal Pod Autoscaler)는 Pod의 CPU 사용률이 목표(예: 50%)를 �
 | 할 수 있음 | 할 수 없음 |
 |---|---|
 | team1 Pod·로그·이벤트·ReplicaSet·EndpointSlice 조회 | team1에 직접 만들기·지우기 |
-| 팀 ECR(`idea-support-server1`)에 업로드 | 공용 ECR(`idea-support-server`)에 업로드 |
+| 팀 Registry(`docker.minq.live/team1`)에 업로드 | 다른 팀·교수님 `team` Registry에 업로드 |
 | Argo CD에서 팀 프로젝트·Application 만들기(공유 관리자 계정) | 다른 팀 namespace 조회 |
 | 교수님 `team/spring` health 열기 | team1 Service health를 proxy로 열기 |
 
