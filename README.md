@@ -387,8 +387,8 @@ AI는 코드를 빠르게, 많이 만들어요. 그만큼 **이미 잘 돌던 �
 | ① PR 검사 | 테스트 138개 중 하나라도 실패하면 합치기 전에 빨간불 | `Dev Test`, `Test Node.js API` |
 | ② 테스트 통과 후에만 이미지 | 실패한 코드는 이미지 자체가 안 만들어짐 | `needs: test` |
 | ③ dev 먼저 | main(진짜 배포) 전에 수업 dev 서버에서 먼저 돌려 봄 | `dev-registry.yaml` |
-| ④ 배포 서버의 health 관문 | 새 앱이 `/common/health`에 ok·up을 못 주면 이전 앱으로 자동 되돌림 | 수업 배포 서버, EKS readiness |
-| ⑤ 끊김 없는 교체 | 새 Pod가 준비된 뒤에야 기존 Pod를 끔. 되돌리기는 커밋 되돌리기 | EKS `maxUnavailable: 0`, Argo CD |
+| ④ 배포 서버의 health 관문 | 새 앱이 `/common/health`에 ok·up을 못 주면 이전 앱으로 자동 되돌림 | 수업 배포 서버, k8s readiness |
+| ⑤ 끊김 없는 교체 | 새 Pod가 준비된 뒤에야 기존 Pod를 끔. 되돌리기는 커밋 되돌리기 | k8s `maxUnavailable: 0`, Argo CD |
 
 실제로 막힌 기록: 2026-11-25 첫 dev 배포([실행 45529108890](https://github.com/konga22/idea-wheels/actions/runs/45529108890))가 이미지 단계에서 실패하자 그 뒤 배포 단계는 실행되지 않았고, team1 서버는 이전 앱 그대로 정상이었어요.
 
@@ -418,19 +418,22 @@ AI는 코드를 빠르게, 많이 만들어요. 그만큼 **이미 잘 돌던 �
 
 | 주차 | 브랜치 | 흐름 | 확인 |
 |---|---|---|---|
-| 10 | `main` | 테스트 → 이미지 → ECR `idea-support-server1` | Actions **Build and Push Image to ECR** |
+| 10 | `main` | 테스트 → 이미지 → `docker.minq.live/team1` (`main` 태그, 12주차까지는 ECR) | Actions **Build and Push Image** |
 | 11 | `dev` | 테스트 → 수업 Registry → 배포 창구가 team1 앱 교체 → health | https://daelim.minq.live/team1/ |
-| 12 | `main` | ECR 업로드 → digest 자동 커밋 → Argo CD `classroom-team1` → EKS team1 무중단 교체 | Lens · Argo CD |
+| 12 | `main` | 이미지 업로드 → digest 자동 커밋 → Argo CD `classroom-team1` → classroom-main team1 무중단 교체 | Lens · Argo CD |
 
 처음 하는 사람은 이 순서대로 따라 하면 돼요.
 
-1. 교수님께 팀별 값(ECR 업로드 키, Registry 계정, 배포 토큰, EKS 조회 키)을 받아 GitHub Secrets·Environment `dev`·내 PC에 넣기
+1. 교수님께 팀별 값(Registry 계정, 배포 토큰, AWS 조회 키)을 받아 GitHub Secrets(`REGISTRY_USER`, `REGISTRY_PASSWORD`)·Environment `dev`·내 PC에 넣기
 2. 작업 브랜치 → **dev로 PR** → Merge → team1 dev 주소에서 확인
-3. **dev → main PR** → Merge → ECR 업로드와 `deploy: team1 image …` 자동 커밋 확인
-4. (처음 한 번) Lens로 EKS 연결, Argo CD에 `classroom-team1` 프로젝트·저장소·Application 만들기
+3. **dev → main PR** → Merge → 이미지 업로드와 `deploy: team1 image …` 자동 커밋 확인
+4. (처음 한 번) Lens로 main 클러스터(`https://k8s.minq.live`) 연결, Argo CD에 `classroom-team1` 프로젝트·저장소·Application 만들기
 5. `DEPLOY_DEMO_VERSION`을 올려 다시 배포하고 [`scripts/classroom/watch-rollout.ps1`](scripts/classroom/watch-rollout.ps1)로 Pod 1 → 2 → 1 교체 기록
 
 준비물·화면별 클릭 순서·막히는 곳은 **[docs/CLASSROOM_DEPLOYMENT.md](docs/CLASSROOM_DEPLOYMENT.md)** 에 모두 있어요.
+
+> [!WARNING]
+> **2026-12-03 긴급 변경**: 수업 main 서버가 AWS EKS에서 학교 서버(`https://k8s.minq.live`)로 옮겨지고 ECR이 없어졌어요. main 이미지는 이제 dev와 같은 창고 `docker.minq.live/team1/idea-support-server`에 `main` 태그로 올라가요. 저장소 시크릿 `REGISTRY_USER`, `REGISTRY_PASSWORD`가 있어야 해요. 자세한 내용은 [가이드 0-1](docs/CLASSROOM_DEPLOYMENT.md#0-1-2026-12-03-긴급-변경--수업-서버가-aws에서-학교-서버로).
 
 > [!NOTE]
 > 2026-11-25 `team1-v1` → `team1-v2` 교체에서 새 Pod가 Ready가 된 뒤 10초 후 기존 Pod가 내려갔고, Service의 Ready 연결 대상은 1 → 2 → 1로 한 번도 0이 되지 않았어요.
