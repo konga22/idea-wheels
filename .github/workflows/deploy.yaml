@@ -1,12 +1,14 @@
 name: CI and Deploy
 
-# main: 테스트 → (push일 때만) 이미지를 만들어 team1 ECR에 올린다 (수업 10주차).
+# main: 테스트 → (push일 때만) 이미지를 만들어 수업 Registry(docker.minq.live/team1)에 main 태그로 올리고
+#       새 digest 를 kustomization.yaml 에 커밋한다 → Argo CD 가 학교 서버 classroom-main 의 team1 에 반영.
+# 2026-12-03 수업 서버가 AWS 에서 학교 서버로 옮겨지면서 ECR 이 없어져, dev 와 같은 창고(docker.minq.live)를 쓴다.
 # Render 는 render.yaml 의 autoDeployTrigger: checksPass 로, 이 파일의 검사가 모두 통과해야 배포한다.
 on:
   push:
     branches:
       - main
-    # EKS 의 Image Updater 가 deploy/classroom-eks/ 의 digest 만 바꿔 커밋한다.
+    # 아래 build_and_push 가 deploy/classroom-eks/ 의 digest 만 바꿔 커밋한다.
     # 그 커밋에서 다시 이미지를 만들면 새 digest → 또 커밋으로 끝없이 돈다. 그래서 배포 설정·문서만 바뀐 커밋은 건너뛴다.
     paths-ignore:
       - deploy/classroom-eks/**
@@ -19,9 +21,9 @@ permissions:
   contents: read
 
 env:
-  AWS_REGION: ap-southeast-2
-  ECR_REGISTRY: 950177940921.dkr.ecr.ap-southeast-2.amazonaws.com
-  ECR_REPOSITORY: idea-support-server1 # team1 에 배정된 ECR 저장소
+  REGISTRY_HOST: docker.minq.live
+  IMAGE_NAME: docker.minq.live/team1/idea-support-server # dev 와 같은 창고. main 이미지는 main 태그로 구분한다
+  KUSTOMIZATION: deploy/classroom-eks/apps/team1/kustomization.yaml
 
 jobs:
   test:
@@ -44,10 +46,27 @@ jobs:
         run: npm ci
 
       - name: Run tests
-        run: npm test
+        run: npm run test:ci # 결과를 test-results/junit.xml 에도 남긴다
+
+      # 러너는 끝나면 지워진다. 리포트를 실행 기록에 보관하고, 실행 화면 아래(Summary)에 표로 띄운다 (수업 14주차)
+      - name: Upload test report
+        id: test-report
+        if: always() # 실패했을 때 리포트가 가장 필요하다
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Show test report
+        if: always()
+        env:
+          REPORT_URL: ${{ steps.test-report.outputs.artifact-url }}
+        run: node scripts/ci-test-summary.mjs test-results/junit.xml "$REPORT_URL"
 
   build_and_push:
-    name: Build and Push Image to ECR
+    name: Build and Push Image
     needs: test
     if: github.event_name == 'push' # PR 에서는 검사만 하고 이미지는 올리지 않는다
     runs-on: ubuntu-latest
@@ -58,45 +77,46 @@ jobs:
       - name: Check out the code
         uses: actions/checkout@v4
 
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
-        with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ env.AWS_REGION }}
-
-      - name: Log in to ECR
-        run: aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
-
       - name: Build and push image
-        # latest 는 늘 최신을 가리키고, 커밋 번호 태그는 바뀌지 않아 되돌릴 때 쓴다
+        # dev 용 DEV_REGISTRY_* 는 Environment dev 에만 묶여 있어서, main 용으로 같은 값을 REGISTRY_USER / REGISTRY_PASSWORD 에 한 번 더 넣는다.
+        # main 태그는 늘 최신 main 을 가리키고, main-<커밋> 태그는 바뀌지 않아 되돌릴 때 쓴다. dev-<커밋> 이미지와 섞이지 않는다.
+        env:
+          REGISTRY_USER: ${{ secrets.REGISTRY_USER }}
+          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+        shell: bash
         run: |
-          IMAGE="$ECR_REGISTRY/$ECR_REPOSITORY"
-          # 출처 정보(attestation)를 빼서 단일 이미지로 만든다. EKS 의 Image Updater 가 digest 로 이미지를 고르기 때문
-          docker build --provenance=false --sbom=false --tag "$IMAGE:latest" --tag "$IMAGE:$GITHUB_SHA" .
-          docker push --all-tags "$IMAGE"
-          printf '### ECR image\n\nLatest: `%s:latest`\n\nCommit: `%s:%s`\n' "$IMAGE" "$IMAGE" "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          set -euo pipefail
+          test -n "$REGISTRY_USER" || { echo "::error::저장소 시크릿 REGISTRY_USER 가 없어요 (Settings → Secrets and variables → Actions)"; exit 1; }
+          test -n "$REGISTRY_PASSWORD" || { echo "::error::저장소 시크릿 REGISTRY_PASSWORD 가 없어요 (Settings → Secrets and variables → Actions)"; exit 1; }
+          printf '%s' "$REGISTRY_PASSWORD" | docker login "$REGISTRY_HOST" --username "$REGISTRY_USER" --password-stdin
+          # 출처 정보(attestation)를 빼서 단일 이미지로 만든다. 수업 Registry 가 이미지 목록을 400 으로 거절하고, digest 도 하나로 정해진다
+          docker build --provenance=false --sbom=false \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --tag "$IMAGE_NAME:main-$GITHUB_SHA" --tag "$IMAGE_NAME:main" .
+          docker push "$IMAGE_NAME:main-$GITHUB_SHA"
+          docker push "$IMAGE_NAME:main"
+          DIGEST=$(docker buildx imagetools inspect "$IMAGE_NAME:main-$GITHUB_SHA" --format '{{json .Manifest}}' | jq -r '.digest')
+          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
+          echo "DIGEST=$DIGEST" >> "$GITHUB_ENV"
+          printf '### main image\n\nLatest: `%s:main`\n\nCommit: `%s:main-%s`\n\nDigest: `%s`\n' \
+            "$IMAGE_NAME" "$IMAGE_NAME" "$GITHUB_SHA" "$DIGEST" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Record new digest for Argo CD (team1 EKS)
-        # 교수님 team 예제의 Image Updater 가 하는 일을 여기서 한다: 새 digest 를 kustomization.yaml 에 적어 main 에 커밋.
+      - name: Record new digest for Argo CD (team1)
+        # 교수님 team 예제처럼 새 digest 를 kustomization.yaml 에 적어 main 에 커밋한다 (12주차의 Image Updater 가 하던 일).
         # 이 커밋은 deploy/classroom-eks/ 만 바꾸므로 위 paths-ignore 때문에 이미지를 다시 만들지 않는다.
         # Argo CD(classroom-team1)가 이 커밋을 보고 team1 의 Pod 를 새 이미지로 교체한다.
         shell: bash
         run: |
           set -euo pipefail
-          DIGEST=$(aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids imageTag="$GITHUB_SHA" \
-            --query 'imageDetails[0].imageDigest' --output text)
-          [[ "$DIGEST" =~ ^sha256:[0-9a-f]{64}$ ]]
-          FILE=deploy/classroom-eks/apps/team1/kustomization.yaml
           git fetch --quiet origin main
           git checkout --quiet -B main origin/main
-          sed -i -E "s|^(\s*digest:\s*).*$|\1${DIGEST}|" "$FILE"
-          if git diff --quiet -- "$FILE"; then
+          sed -i -E "s|^(\s*digest:\s*).*$|\1${DIGEST}|" "$KUSTOMIZATION"
+          if git diff --quiet -- "$KUSTOMIZATION"; then
             echo "digest 그대로 (${DIGEST})"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --quiet -m "deploy: team1 image ${GITHUB_SHA::7} (${DIGEST:7:12})" -- "$FILE"
+          git commit --quiet -m "deploy: team1 image ${GITHUB_SHA::7} (${DIGEST:7:12})" -- "$KUSTOMIZATION"
           git push --quiet origin main
-          printf '\n### team1 EKS\n\nkustomization digest: `%s`\n' "$DIGEST" >> "$GITHUB_STEP_SUMMARY"
+          printf '\n### team1 (classroom-main)\n\nkustomization digest: `%s`\n' "$DIGEST" >> "$GITHUB_STEP_SUMMARY"

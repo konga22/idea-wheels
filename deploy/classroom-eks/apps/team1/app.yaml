@@ -1,8 +1,9 @@
-# 수업 EKS(classroom-main)의 team1 namespace 에 올릴 보조바퀴 앱 (수업 12주차).
+# 수업 main 클러스터(classroom-main)의 team1 namespace 에 올릴 보조바퀴 앱 (수업 12주차).
+# 2026-12-03 부터 classroom-main 은 AWS EKS 가 아니라 학교 서버(https://k8s.minq.live)에서 돈다.
 # 교수님 예제(idea-support-server 의 deploy/classroom-eks/apps/team/spring.yaml)와 같은 교체 방식을 쓴다.
 # - 새 Pod 가 /common/health 로 준비(Ready)된 뒤 10초를 버티면 기존 Pod 를 끈다 (maxSurge 1, maxUnavailable 0)
 # - 이 앱은 DB 를 쓰지 않는다. DB_HOST 를 주지 않으므로 /common/health 는 database: not-configured 로 200 을 준다
-# - 이미지는 main 의 GitHub Actions 가 ECR idea-support-server1 에 올린 것. 실제 digest 는 kustomization.yaml 이 정한다
+# - 이미지는 main 의 GitHub Actions 가 docker.minq.live/team1/idea-support-server 에 main 태그로 올린 것. 실제 digest 는 kustomization.yaml 이 정한다
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -31,7 +32,7 @@ spec:
         runAsUser: 1000 # 이미지의 node 사용자. 이름(node)만으로는 쿠버네티스가 root 가 아닌지 확인하지 못한다
       containers:
         - name: idea-wheels
-          image: 950177940921.dkr.ecr.ap-southeast-2.amazonaws.com/idea-support-server1:latest
+          image: docker.minq.live/team1/idea-support-server:main
           imagePullPolicy: IfNotPresent
           ports:
             - name: http

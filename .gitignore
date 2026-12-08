@@ -6,3 +6,5 @@ node_modules/
 *.log
 .claude/
 scripts/classroom/rollout-*.md
+test-results/
+load-test/results/

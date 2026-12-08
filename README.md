@@ -372,7 +372,7 @@ npm run measure -- --models claude-sonnet-5-5 --tasks combo,decode --runs 10 --y
 
 <p align="right"><a href="#top">⬆ 맨 위로</a></p>
 
-## ☁️ 수업 배포 실습 (프로젝트관리지원기술 10~12주차)
+## ☁️ 수업 배포 실습 (프로젝트관리지원기술 10~14주차)
 
 ### 왜 이렇게 하나 — AI를 안전하게 쓰고 있다는 증거
 
@@ -384,13 +384,15 @@ AI는 코드를 빠르게, 많이 만들어요. 그만큼 **이미 잘 돌던 �
 
 | 관문 | 막는 것 | 어디 |
 |---|---|---|
-| ① PR 검사 | 테스트 135개 중 하나라도 실패하면 합치기 전에 빨간불 | `Dev Test`, `Test Node.js API` |
+| ① PR 검사 | 테스트 138개 중 하나라도 실패하면 합치기 전에 빨간불 | `Dev Test`, `Test Node.js API` |
 | ② 테스트 통과 후에만 이미지 | 실패한 코드는 이미지 자체가 안 만들어짐 | `needs: test` |
 | ③ dev 먼저 | main(진짜 배포) 전에 수업 dev 서버에서 먼저 돌려 봄 | `dev-registry.yaml` |
-| ④ 배포 서버의 health 관문 | 새 앱이 `/common/health`에 ok·up을 못 주면 이전 앱으로 자동 되돌림 | 수업 배포 서버, EKS readiness |
-| ⑤ 끊김 없는 교체 | 새 Pod가 준비된 뒤에야 기존 Pod를 끔. 되돌리기는 커밋 되돌리기 | EKS `maxUnavailable: 0`, Argo CD |
+| ④ 배포 서버의 health 관문 | 새 앱이 `/common/health`에 ok·up을 못 주면 이전 앱으로 자동 되돌림 | 수업 배포 서버, k8s readiness |
+| ⑤ 끊김 없는 교체 | 새 Pod가 준비된 뒤에야 기존 Pod를 끔. 되돌리기는 커밋 되돌리기 | k8s `maxUnavailable: 0`, Argo CD |
 
 실제로 막힌 기록: 2026-11-25 첫 dev 배포([실행 45529108890](https://github.com/konga22/idea-wheels/actions/runs/45529108890))가 이미지 단계에서 실패하자 그 뒤 배포 단계는 실행되지 않았고, team1 서버는 이전 앱 그대로 정상이었어요.
+
+14주차에는 초록불 안을 열어 봐요. 모든 실행의 Summary에 `SUCCESS/FAILURE | 전체 | 통과 | 실패` 표가 뜨고, 아티팩트 `test-report`로 HTML 리포트를 받아요. 일부러 health 코드를 틀리게 바꾼 PR은 138개 중 1개가 실패했고 배포 단계는 건너뛰었어요. Locust로 team1 dev에 30명까지 부하를 줘도 실패 0, 95%ile 220ms였어요. 자세한 내용은 [docs/CLASSROOM_DEPLOYMENT.md](docs/CLASSROOM_DEPLOYMENT.md)의 5-8을 보세요.
 
 > [!IMPORTANT]
 > 초록불은 "정해 둔 검사를 통과했다"는 뜻이지 "코드가 맞다"는 뜻이 아니에요. 테스트를 끄거나(`-x test`, `|| true`) 테스트가 아무것도 확인하지 않으면 관문이 사라져요. 그래서 **테스트와 워크플로 파일은 사람이 검토**해요. 교수님 예제에는 스타일 검사(lint)도 있지만 이 저장소는 아직 테스트만 돌려요.
@@ -405,7 +407,7 @@ AI는 코드를 빠르게, 많이 만들어요. 그만큼 **이미 잘 돌던 �
 | 🟢 Green | 그 테스트를 통과할 **최소한의 코드**만 작성 (AI에게 맡겨도 됨) | 새 테스트 통과 + `npm test` 전체 통과 |
 | 🔵 Refactor | 통과를 유지한 채 중복·이름 정리 | `npm test` 다시 전체 통과 |
 
-- **CI/CD와 이어지는 이유**: 파이프라인이 막을 수 있는 건 테스트가 있는 동작뿐이에요. TDD로 기능마다 테스트가 먼저 생기면, 그 기능도 다음부터는 관문이 지켜 줘요. 기존 테스트 135개는 이미 만든 기능을 지키고, 새 테스트는 새 기능을 지켜요.
+- **CI/CD와 이어지는 이유**: 파이프라인이 막을 수 있는 건 테스트가 있는 동작뿐이에요. TDD로 기능마다 테스트가 먼저 생기면, 그 기능도 다음부터는 관문이 지켜 줘요. 기존 테스트 138개는 이미 만든 기능을 지키고, 새 테스트는 새 기능을 지켜요.
 - **AI와 같이 할 때**: 사람이 3주차 수용 기준(어떤 상황에서 / 무엇을 하면 / 무엇이 일어난다)을 테스트로 쓰고 Red를 확인한 뒤, AI에게 "이 테스트를 통과시키되 다른 테스트는 깨지 말 것"이라고 맡겨요. AI가 테스트를 고치거나 지워서 초록불을 만들지 않았는지는 사람이 diff로 봐요.
 - **솔직한 현재 상태**: 이번 수업 배포 작업(`/common/health`, `/common/deploy-demo`, 상대 경로)은 테스트를 함께 추가했지만 **Red를 먼저 확인한 TDD는 아니었어요.** 교수님 기준대로, 이미 통과하는 테스트를 나중에 붙여 놓고 TDD라고 하지 않아요. 다음 기능부터 위 순서로 하고, PR 설명에 Red(실패 결과)와 Green(통과 결과)을 같이 남겨요.
 - 참고: 교수님 실습 저장소의 [TDD 가이드](https://github.com/MinQDU014/idea-support-server/blob/main/docs/TDD_GUIDE.md)와 [실제 Red → Green → Refactor 기록](https://github.com/MinQDU014/idea-support-server/blob/main/docs/TESTING_AND_DEMO.md)
@@ -416,19 +418,22 @@ AI는 코드를 빠르게, 많이 만들어요. 그만큼 **이미 잘 돌던 �
 
 | 주차 | 브랜치 | 흐름 | 확인 |
 |---|---|---|---|
-| 10 | `main` | 테스트 → 이미지 → ECR `idea-support-server1` | Actions **Build and Push Image to ECR** |
+| 10 | `main` | 테스트 → 이미지 → `docker.minq.live/team1` (`main` 태그, 12주차까지는 ECR) | Actions **Build and Push Image** |
 | 11 | `dev` | 테스트 → 수업 Registry → 배포 창구가 team1 앱 교체 → health | https://daelim.minq.live/team1/ |
-| 12 | `main` | ECR 업로드 → digest 자동 커밋 → Argo CD `classroom-team1` → EKS team1 무중단 교체 | Lens · Argo CD |
+| 12 | `main` | 이미지 업로드 → digest 자동 커밋 → Argo CD `classroom-team1` → classroom-main team1 무중단 교체 | Lens · Argo CD |
 
 처음 하는 사람은 이 순서대로 따라 하면 돼요.
 
-1. 교수님께 팀별 값(ECR 업로드 키, Registry 계정, 배포 토큰, EKS 조회 키)을 받아 GitHub Secrets·Environment `dev`·내 PC에 넣기
+1. 교수님께 팀별 값(Registry 계정, 배포 토큰, AWS 조회 키)을 받아 GitHub Secrets(`REGISTRY_USER`, `REGISTRY_PASSWORD`)·Environment `dev`·내 PC에 넣기
 2. 작업 브랜치 → **dev로 PR** → Merge → team1 dev 주소에서 확인
-3. **dev → main PR** → Merge → ECR 업로드와 `deploy: team1 image …` 자동 커밋 확인
-4. (처음 한 번) Lens로 EKS 연결, Argo CD에 `classroom-team1` 프로젝트·저장소·Application 만들기
+3. **dev → main PR** → Merge → 이미지 업로드와 `deploy: team1 image …` 자동 커밋 확인
+4. (처음 한 번) Lens로 main 클러스터(`https://k8s.minq.live`) 연결, Argo CD에 `classroom-team1` 프로젝트·저장소·Application 만들기
 5. `DEPLOY_DEMO_VERSION`을 올려 다시 배포하고 [`scripts/classroom/watch-rollout.ps1`](scripts/classroom/watch-rollout.ps1)로 Pod 1 → 2 → 1 교체 기록
 
 준비물·화면별 클릭 순서·막히는 곳은 **[docs/CLASSROOM_DEPLOYMENT.md](docs/CLASSROOM_DEPLOYMENT.md)** 에 모두 있어요.
+
+> [!WARNING]
+> **2026-12-03 긴급 변경**: 수업 main 서버가 AWS EKS에서 학교 서버(`https://k8s.minq.live`)로 옮겨지고 ECR이 없어졌어요. main 이미지는 이제 dev와 같은 창고 `docker.minq.live/team1/idea-support-server`에 `main` 태그로 올라가요. 저장소 시크릿 `REGISTRY_USER`, `REGISTRY_PASSWORD`가 있어야 해요. 자세한 내용은 [가이드 0-1](docs/CLASSROOM_DEPLOYMENT.md#0-1-2026-12-03-긴급-변경--수업-서버가-aws에서-학교-서버로).
 
 > [!NOTE]
 > 2026-11-25 `team1-v1` → `team1-v2` 교체에서 새 Pod가 Ready가 된 뒤 10초 후 기존 Pod가 내려갔고, Service의 Ready 연결 대상은 1 → 2 → 1로 한 번도 0이 되지 않았어요.
