@@ -188,7 +188,7 @@ function block(b) {
   }
   if (b.type === 'table') {
     const cellOf = (cell, j) => (j === b.status ? h('span', { class: ['sl-status-cell', `is-${statusTone(cell)}`] }, cell) : rich(cell))
-    return h('table', { class: 'sl-table' },
+    return h('table', { class: ['sl-table', b.size === 'small' && 'sl-table--small'] },
       h('thead', {}, h('tr', {}, b.head.map((cell) => h('th', { scope: 'col' }, cell)))),
       h('tbody', {}, b.rows.map((row, i) => h('tr', { class: i === b.mark ? 'is-marked' : null }, row.map((cell, j) => h(j === 0 ? 'th' : 'td', j === 0 ? { scope: 'row' } : {}, cellOf(cell, j)))))),
     )
