@@ -1,6 +1,22 @@
 /* 발표 페이지 (/slides). 색과 글꼴은 앱과 같은 tokens.css를 쓴다.
    왼쪽 슬라이드 + 오른쪽 폰 속 앱. 글자 크기는 화면 크기를 따라 커진다 (노트북 ~ 프로젝터). */
 
+/* 기말 발표 테마 (2026-12-16): 앱의 기능에서 나온 모양만 쓴다.
+   가지 선(마인드맵) · 파랑 칩(사람이 고른 것) · 주황(AI가 찾은 것과 예외) · 가로줄 표 · Mono 숫자.
+   Gemini 4 Neon(High)과 정한 규칙: 무채색 90%, 파랑 · 주황은 점과 칩에만, 색 면 · 색 막대 · 머리 칸 색칠 없음. */
+.bb-light {
+  --deck-hairline: rgba(21, 23, 28, 0.12);
+  --deck-rule: #15171C;
+  --deck-edge: rgba(21, 23, 28, 0.26);
+  --deck-none: #9AA0AA;
+}
+.bb-dark {
+  --deck-hairline: rgba(255, 255, 255, 0.12);
+  --deck-rule: #ECEEF2;
+  --deck-edge: rgba(255, 255, 255, 0.3);
+  --deck-none: #6B717C;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
@@ -66,17 +82,19 @@ button:disabled { cursor: default; opacity: 0.35; }
 
 .sl-title {
   margin: 0;
-  font-size: clamp(30px, 3.5vw, 66px);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: clamp(28px, 2.9vw, 54px);
+  line-height: 1.18;
+  letter-spacing: -0.03em;
   font-weight: 700;
 }
 .sl-slide--cover .sl-title { font-size: clamp(56px, 7.4vw, 136px); letter-spacing: -0.04em; }
 
 .sl-lead {
   margin: 0;
-  font-size: clamp(18px, 1.75vw, 32px);
+  font-size: clamp(17px, 1.5vw, 28px);
   line-height: 1.5;
+  letter-spacing: -0.015em;
+  font-weight: 500;
   color: var(--ink2);
   white-space: pre-line;
 }
@@ -89,11 +107,11 @@ button:disabled { cursor: default; opacity: 0.35; }
   gap: 10px;
   padding: 10px 18px;
   border-radius: 999px;
-  border: 1px solid var(--orange-line);
-  background: var(--orange-tint);
-  color: var(--orange-text);
-  font-size: clamp(14px, 1.15vw, 20px);
-  font-weight: 600;
+  border: 1px solid var(--deck-hairline);
+  background: var(--card);
+  color: var(--ink3);
+  font-size: clamp(14px, 1.1vw, 19px);
+  font-weight: 500;
 }
 
 .sl b { font-weight: 700; color: var(--ink); }
@@ -125,7 +143,7 @@ button:disabled { cursor: default; opacity: 0.35; }
   width: 0.36em;
   height: 0.36em;
   border-radius: 50%;
-  background: var(--spark-orange);
+  background: var(--ink4);
 }
 
 /* 단계 */
@@ -186,48 +204,64 @@ button:disabled { cursor: default; opacity: 0.35; }
 
 /* 표 */
 .sl-table {
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: clamp(15px, 1.35vw, 25px);
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--card);
-  border: 1px solid var(--card-line);
-  box-shadow: var(--card-shadow);
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(14px, 1.12vw, 21px);
+  line-height: 1.4;
 }
-.sl-table th, .sl-table td { padding: clamp(10px, 1.3vh, 18px) clamp(14px, 1.4vw, 26px); text-align: left; }
-.sl-table thead th { font-size: 0.78em; color: var(--ink3); font-weight: 600; border-bottom: 1px solid var(--surface-line); }
-.sl-table tbody th { font-weight: 700; white-space: nowrap; }
+.sl-table th, .sl-table td { padding: clamp(8px, 1.15vh, 15px) clamp(10px, 1vw, 18px) clamp(8px, 1.15vh, 15px) 0; text-align: left; vertical-align: top; }
+.sl-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.74em;
+  letter-spacing: 0.02em;
+  color: var(--ink3);
+  font-weight: 500;
+  border-bottom: 1.5px solid var(--deck-rule);
+}
+.sl-table tbody th { font-weight: 600; white-space: nowrap; color: var(--ink); }
 .sl-table td { color: var(--ink2); }
-.sl-table td:last-child { font-family: var(--font-mono); white-space: nowrap; }
-.sl-table tbody tr + tr > * { border-top: 1px solid var(--surface-line); }
-.sl-table tr.is-marked > * { background: var(--blue-tint); color: var(--blue-text); }
+.sl-table tbody tr > * { border-bottom: 1px solid var(--deck-hairline); }
+.sl-table tr.is-marked > th::before { content: ''; display: inline-block; width: 0.42em; height: 0.42em; margin-right: 0.5em; border-radius: 50%; background: var(--primary); vertical-align: 0.15em; }
+.sl-table tr.is-marked > * { color: var(--ink); font-weight: 700; }
+
+/* 상태 점: 파랑 = 됨, 주황 = 바뀜 · 일부 · 예외, 회색 = 안 함 */
+.sl-dot { flex: none; display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--deck-none); }
+.sl-dot.is-blue { background: var(--primary); }
+.sl-dot.is-orange { background: var(--spark-orange); }
+.sl-status-cell { display: inline-flex; align-items: center; gap: 0.5em; white-space: nowrap; font-weight: 600; color: var(--ink); }
+.sl-status-cell::before { content: ''; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--primary); }
+.sl-status-cell.is-orange::before { background: var(--spark-orange); }
+.sl-status-cell.is-none { color: var(--ink3); font-weight: 500; }
+.sl-status-cell.is-none::before { background: var(--deck-none); }
 
 /* 큰 숫자 */
 .sl-stats { display: flex; flex-wrap: wrap; gap: clamp(20px, 3vw, 64px); }
 .sl-stat { display: flex; flex-direction: column; gap: 4px; }
-.sl-stat__value { font-size: clamp(36px, 3.8vw, 72px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.sl-stat__value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: clamp(34px, 3.4vw, 64px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
 .sl-stat__label { font-size: clamp(13px, 1.1vw, 20px); color: var(--ink3); }
 
 /* 단어 3개 → 아이디어 */
 .sl-words { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
 .sl-words__row { display: flex; gap: 10px; flex-wrap: wrap; }
-.sl-word {
-  padding: 0.4em 0.9em;
-  border-radius: 16px;
-  background: var(--surface);
-  border: 1px solid var(--surface-line);
-  font-size: clamp(18px, 1.6vw, 30px);
-  font-weight: 700;
+.sl-word, .sl-chip {
+  padding: 0.38em 1em;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: clamp(17px, 1.5vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 .sl-words__arrow { color: var(--ink4); padding-left: 1em; }
 .sl-result {
   margin: 0;
-  padding: 0.7em 1em;
-  border-radius: 18px;
-  background: var(--invert);
-  color: var(--on-invert);
-  font-size: clamp(17px, 1.5vw, 28px);
+  padding: 0.8em 1.1em;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
+  color: var(--ink);
+  font-size: clamp(17px, 1.45vw, 27px);
   font-weight: 600;
   line-height: 1.4;
 }
@@ -283,12 +317,96 @@ button:disabled { cursor: default; opacity: 0.35; }
 .sl-flow__title { margin: 0 0 10px; font-size: clamp(16px, 1.4vw, 26px); }
 .sl-flow__col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: clamp(14px, 1.15vw, 21px); color: var(--ink2); line-height: 1.4; }
 
-.sl-quote {
-  margin: 0;
-  font-size: clamp(20px, 2vw, 38px);
-  font-weight: 600;
-  color: var(--orange-text);
+.sl-quote { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.sl-quote blockquote { margin: 0; font-size: clamp(18px, 1.6vw, 30px); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.sl-quote figcaption { font-family: var(--font-mono); font-size: clamp(12px, 0.9vw, 16px); color: var(--ink3); }
+
+/* ── 기말 발표 블록 ── */
+
+/* 단어 칩 → 가지 선 → 아이디어 카드 (1장) */
+.sl-branch { display: grid; grid-template-columns: auto clamp(40px, 6vw, 110px) minmax(0, 1fr); align-items: center; }
+.sl-branch__words { margin: 0; padding: 0; list-style: none; display: grid; gap: clamp(10px, 1.6vh, 18px); justify-items: start; }
+.sl-branch__lines { width: 100%; height: calc(100% - clamp(36px, 4.6vh, 56px)); overflow: visible; }
+.sl-branch__lines path { fill: none; stroke: var(--deck-edge); stroke-width: 1.5; }
+.sl-branch__card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(16px, 1.8vw, 30px);
+  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
 }
+.sl-branch__by { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: clamp(12px, 0.9vw, 16px); color: var(--ink3); }
+.sl-branch__idea { margin: 0; font-size: clamp(18px, 1.6vw, 30px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.4; }
+
+/* 팀원 3명 (1장) */
+.sl-people { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 36px); border-top: 1px solid var(--deck-hairline); padding-top: clamp(12px, 2vh, 22px); }
+.sl-people li { display: flex; flex-direction: column; gap: 4px; }
+.sl-people__name { font-size: clamp(16px, 1.3vw, 24px); font-weight: 700; }
+.sl-people__role { font-size: clamp(13px, 1vw, 18px); color: var(--ink3); line-height: 1.45; }
+
+/* 시연 주소와 순서 (4장) */
+.sl-route { display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 28px); }
+.sl-route__url { margin: 0; display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: clamp(22px, 2.4vw, 44px); font-weight: 600; letter-spacing: -0.02em; }
+.sl-route__steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--deck-hairline); }
+.sl-route__steps li { display: flex; align-items: baseline; gap: 12px; padding: clamp(10px, 1.6vh, 18px) 12px clamp(10px, 1.6vh, 18px) 0; border-bottom: 1px solid var(--deck-hairline); font-size: clamp(16px, 1.35vw, 25px); font-weight: 600; }
+.sl-route__n { font-family: var(--font-mono); font-size: 0.7em; font-weight: 500; color: var(--ink4); }
+.sl-notice {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: clamp(14px, 1.6vw, 24px) clamp(16px, 1.8vw, 28px);
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--card-line);
+  box-shadow: var(--card-shadow);
+  font-size: clamp(15px, 1.2vw, 22px);
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+/* 배포 흐름: 가로 선 위의 노드 (5장) */
+.sl-pipe { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.sl-pipe__node { display: flex; flex-direction: column; gap: 6px; }
+/* 알약 오른쪽 끝에서 다음 알약까지 가지 선을 잇는다 */
+.sl-pipe__track { display: flex; align-items: center; }
+.sl-pipe__track::after { content: ''; flex: 1; height: 1.5px; background: var(--deck-edge); }
+.sl-pipe__node.is-end .sl-pipe__track::after { display: none; }
+.sl-pipe__text { padding-right: clamp(8px, 1vw, 18px); }
+.sl-pipe__n { font-family: var(--font-mono); font-size: clamp(12px, 0.9vw, 16px); color: var(--ink4); }
+.sl-pipe__title {
+  flex: none;
+  padding: 0.3em 0.9em;
+  border-radius: 999px;
+  background: var(--card-strong);
+  border: 1px solid var(--deck-edge);
+  font-size: clamp(16px, 1.35vw, 25px);
+  font-weight: 700;
+}
+.sl-pipe__node.is-end .sl-pipe__title { border: 1.5px solid var(--primary); color: var(--blue-text); }
+.sl-pipe__text { font-size: clamp(13px, 1vw, 18px); color: var(--ink3); line-height: 1.45; }
+
+/* 숫자 2×2: 십자선으로만 나눈다 (6장) */
+.sl-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sl-metric { display: flex; flex-direction: column; gap: 8px; padding: clamp(14px, 2.2vh, 28px) clamp(14px, 1.6vw, 30px); }
+.sl-metric:nth-child(odd) { border-right: 1px solid var(--deck-hairline); padding-left: 0; }
+.sl-metric:nth-child(-n + 2) { border-bottom: 1px solid var(--deck-hairline); }
+.sl-metric__label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: clamp(12px, 0.95vw, 17px); color: var(--ink3); }
+.sl-metric__value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: clamp(38px, 3.9vw, 72px); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
+.sl-metric__unit { margin-left: 0.3em; font-family: var(--font-sans); font-size: 0.32em; font-weight: 500; letter-spacing: 0; color: var(--ink3); }
+.sl-metric__note { font-size: clamp(13px, 1.02vw, 19px); color: var(--ink2); line-height: 1.45; }
+
+/* AI 검증 사례: 세로 가지 선 위의 세 단계 (7장) */
+.sl-case { margin: 0; padding: 0 0 0 clamp(18px, 1.6vw, 28px); list-style: none; display: grid; gap: clamp(10px, 1.8vh, 20px); border-left: 1.5px solid var(--deck-edge); }
+.sl-case__step { position: relative; display: grid; grid-template-columns: clamp(96px, 8vw, 150px) minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.sl-case__step::before { content: ''; position: absolute; left: calc(-1 * clamp(18px, 1.6vw, 28px) - 5px); top: 0.5em; width: 9px; height: 9px; border-radius: 50%; background: var(--ground); border: 1.5px solid var(--deck-edge); }
+.sl-case__step.is-orange::before { background: var(--spark-orange); border-color: var(--spark-orange); }
+.sl-case__step.is-blue::before { background: var(--primary); border-color: var(--primary); }
+.sl-case__label { font-family: var(--font-mono); font-size: clamp(12px, 0.95vw, 17px); color: var(--ink3); }
+.sl-case__text { font-size: clamp(16px, 1.3vw, 24px); line-height: 1.45; color: var(--ink); }
 
 /* 아래 막대 */
 .sl-bar { display: flex; align-items: center; gap: 10px; }
@@ -367,4 +485,10 @@ button:disabled { cursor: default; opacity: 0.35; }
   .sl-steps { grid-auto-flow: row; }
   .sl-flow { flex-direction: column; }
   .sl-flow__arrow { transform: rotate(90deg); }
+  .sl-pipe, .sl-route__steps, .sl-people, .sl-metrics { grid-template-columns: 1fr; }
+  .sl-pipe__track::after { display: none; }
+  .sl-metric:nth-child(odd) { border-right: 0; }
+  .sl-metric { padding-left: 0; border-bottom: 1px solid var(--deck-hairline); }
+  .sl-branch { grid-template-columns: 1fr; gap: 14px; }
+  .sl-branch__lines { display: none; }
 }
