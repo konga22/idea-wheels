@@ -16,7 +16,8 @@
     "test:report": "node scripts/ci-test-summary.mjs test-results/junit.xml",
     "measure": "node --env-file-if-exists=.env scripts/measure-latency.js",
     "check-injection": "node --env-file-if-exists=.env scripts/check-injection.js",
-    "capture": "node scripts/capture-readme.js"
+    "capture": "node scripts/capture-readme.js",
+    "qa": "node scripts/qa-smoke.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "0.135.0",
