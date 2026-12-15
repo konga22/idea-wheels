@@ -192,3 +192,14 @@ async function listFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true, recursive: true })
   return entries.filter((e) => e.isFile()).map((e) => join(e.parentPath ?? e.path, e.name))
 }
+
+test('파비콘: 앱 · 발표 페이지가 같은 SVG 아이콘을 가리키고, 그 파일이 실제로 열린다', async () => {
+  for (const [page, href] of [['/', 'favicon.svg'], ['/slides/', '../favicon.svg']]) {
+    const html = await (await fetch(base + page)).text()
+    assert.match(html, new RegExp(`<link rel="icon" href="${href.replace(/[.]/g, '\\.')}" type="image/svg\\+xml">`), `${page}에 파비콘 링크가 없다`)
+  }
+  const res = await fetch(`${base}/favicon.svg`)
+  assert.equal(res.status, 200)
+  assert.match(res.headers.get('content-type'), /^image\/svg\+xml/)
+  assert.match(await res.text(), /^<svg /)
+})
