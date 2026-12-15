@@ -9,4 +9,4 @@ resources:
 # 2026-12-03 학교 서버 이전: ECR(950177940921.dkr.ecr...) 대신 dev 와 같은 창고 docker.minq.live/team1 을 쓴다.
 images:
   - name: docker.minq.live/team1/idea-support-server
-    digest: sha256:80c194f6417057607bdbf643550e7f50f6f7af408363b552d96ff24fd1b56bb7
+    digest: sha256:d0b8c824cf8daeda679e21d0f4672a82a81944ad05504007284a21f2ccd9ac66
