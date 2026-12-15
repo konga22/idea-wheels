@@ -92,6 +92,7 @@ npm run dev
 | `npm run measure` | 모델별 응답 시간을 재요 (`--yes` 없으면 예상 비용만 보여 줘요) |
 | `npm run check-injection` | 프롬프트 인젝션 공격 문장을 실제 서버 경로로 넣어 점검해요 (`--yes` 필요, 약 $0.1) |
 | `npm run capture` | README 화면을 다시 찍어요 (설치된 Chrome 사용, 크레딧 안 씀) |
+| `npm run qa` | 앱을 Chrome으로 눌러 보며 QA하고 `docs/qa/<날짜>/`에 결과표·스크린샷을 남겨요 (크레딧 안 씀) |
 
 <details>
 <summary><b>환경변수 전체 보기</b></summary>
