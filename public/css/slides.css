@@ -220,6 +220,10 @@ button:disabled { cursor: default; opacity: 0.35; }
 }
 .sl-table tbody th { font-weight: 600; white-space: nowrap; color: var(--ink); }
 .sl-table td { color: var(--ink2); }
+.sl-table td { overflow-wrap: anywhere; }
+/* 노션 표를 그대로 옮긴 긴 표 */
+.sl-table--small { font-size: clamp(12px, 0.9vw, 17px); }
+.sl-table--small th, .sl-table--small td { padding-top: clamp(6px, 0.85vh, 11px); padding-bottom: clamp(6px, 0.85vh, 11px); }
 .sl-table tbody tr > * { border-bottom: 1px solid var(--deck-hairline); }
 .sl-table tr.is-marked > th::before { content: ''; display: inline-block; width: 0.42em; height: 0.42em; margin-right: 0.5em; border-radius: 50%; background: var(--primary); vertical-align: 0.15em; }
 .sl-table tr.is-marked > * { color: var(--ink); font-weight: 700; }
