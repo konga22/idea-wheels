@@ -167,7 +167,7 @@ function rich(text) {
   })
 }
 
-const TONES = ['orange', 'blue', 'ink']
+const TONES = ['orange'] // AI가 찾은 조각은 모두 주황 (기말 테마)
 
 function block(b) {
   if (b.type === 'list') return h('ul', { class: 'sl-list' }, b.items.map((item) => h('li', {}, rich(item))))
@@ -187,10 +187,49 @@ function block(b) {
       )))
   }
   if (b.type === 'table') {
+    const cellOf = (cell, j) => (j === b.status ? h('span', { class: ['sl-status-cell', `is-${statusTone(cell)}`] }, cell) : rich(cell))
     return h('table', { class: 'sl-table' },
       h('thead', {}, h('tr', {}, b.head.map((cell) => h('th', { scope: 'col' }, cell)))),
-      h('tbody', {}, b.rows.map((row, i) => h('tr', { class: i === b.mark ? 'is-marked' : null }, row.map((cell, j) => h(j === 0 ? 'th' : 'td', j === 0 ? { scope: 'row' } : {}, cell))))),
+      h('tbody', {}, b.rows.map((row, i) => h('tr', { class: i === b.mark ? 'is-marked' : null }, row.map((cell, j) => h(j === 0 ? 'th' : 'td', j === 0 ? { scope: 'row' } : {}, cellOf(cell, j)))))),
     )
+  }
+  if (b.type === 'branch') return branchBlock(b)
+  if (b.type === 'people') {
+    return h('ul', { class: 'sl-people' }, b.items.map((p) =>
+      h('li', {}, h('span', { class: 'sl-people__name' }, p.name), h('span', { class: 'sl-people__role' }, p.role))))
+  }
+  if (b.type === 'route') {
+    return h('div', { class: 'sl-route' },
+      h('p', { class: 'sl-route__url' }, h('span', { class: 'sl-dot is-blue', 'aria-hidden': 'true' }), b.url),
+      h('ol', { class: 'sl-route__steps' }, b.items.map((item, i) =>
+        h('li', {}, h('span', { class: 'sl-route__n' }, String(i + 1).padStart(2, '0')), h('span', {}, item)))),
+    )
+  }
+  if (b.type === 'notice') {
+    return h('p', { class: 'sl-notice' }, h('span', { class: 'sl-dot is-orange', 'aria-hidden': 'true' }), h('span', {}, rich(b.text)))
+  }
+  if (b.type === 'pipeline') {
+    return h('ol', { class: 'sl-pipe' }, b.items.map((item, i) =>
+      h('li', { class: ['sl-pipe__node', i === b.items.length - 1 && 'is-end'] },
+        h('span', { class: 'sl-pipe__n' }, String(i + 1).padStart(2, '0')),
+        h('span', { class: 'sl-pipe__track' }, h('span', { class: 'sl-pipe__title' }, item.title)),
+        h('span', { class: 'sl-pipe__text' }, rich(item.text)),
+      )))
+  }
+  if (b.type === 'metrics') {
+    return h('div', { class: 'sl-metrics' }, b.items.map((m) =>
+      h('div', { class: 'sl-metric' },
+        h('span', { class: 'sl-metric__label' }, m.tone && h('span', { class: ['sl-dot', `is-${m.tone}`], 'aria-hidden': 'true' }), m.label),
+        h('span', { class: 'sl-metric__value' }, m.value, m.unit && h('span', { class: 'sl-metric__unit' }, m.unit)),
+        h('span', { class: 'sl-metric__note' }, rich(m.note)),
+      )))
+  }
+  if (b.type === 'case') {
+    return h('ol', { class: 'sl-case' }, b.steps.map((s) =>
+      h('li', { class: ['sl-case__step', s.tone && `is-${s.tone}`] },
+        h('span', { class: 'sl-case__label' }, s.label),
+        h('span', { class: 'sl-case__text' }, rich(s.text)),
+      )))
   }
   if (b.type === 'stats') {
     return h('div', { class: 'sl-stats' }, b.items.map((item) =>
@@ -213,8 +252,46 @@ function block(b) {
       ),
     ]))
   }
-  if (b.type === 'quote') return h('blockquote', { class: 'sl-quote' }, `“${b.text}”`)
+  if (b.type === 'quote') {
+    return h('figure', { class: 'sl-quote' },
+      h('blockquote', {}, `“${b.text}”`),
+      b.by && h('figcaption', {}, b.by),
+    )
+  }
   return null
+}
+
+/** 표의 결과 칸 글자로 점 색을 정한다. 파랑 = 됨, 주황 = 바뀜 · 일부 · 예외, 회색 = 안 함 */
+function statusTone(text) {
+  if (/안 함|—/.test(text)) return 'none'
+  if (/일부|바뀜|앞당김|추가|최종|거의|미달/.test(text)) return 'orange'
+  return 'blue'
+}
+
+/** 사람이 고른 단어 칩 3개가 가지 선으로 모여 AI가 만든 아이디어 카드 하나가 된다 (마인드맵 모양) */
+function branchBlock(b) {
+  const NS = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(NS, 'svg')
+  svg.setAttribute('class', 'sl-branch__lines')
+  svg.setAttribute('viewBox', '0 0 100 100')
+  svg.setAttribute('preserveAspectRatio', 'none')
+  svg.setAttribute('aria-hidden', 'true')
+  b.words.forEach((_, i) => {
+    // 칩 가운데 높이에서 나와 오른쪽 가운데(50)로 꺾여 모인다
+    const y = ((i + 0.5) / b.words.length) * 100
+    const path = document.createElementNS(NS, 'path')
+    path.setAttribute('d', `M0 ${y} H45 V50 H100`)
+    path.setAttribute('vector-effect', 'non-scaling-stroke')
+    svg.append(path)
+  })
+  return h('div', { class: 'sl-branch' },
+    h('ul', { class: 'sl-branch__words', 'aria-label': '고른 단어' }, b.words.map((w) => h('li', { class: 'sl-chip' }, w))),
+    svg,
+    h('div', { class: 'sl-branch__card' },
+      h('span', { class: 'sl-branch__by' }, h('span', { class: 'sl-dot is-orange', 'aria-hidden': 'true' }), b.by),
+      h('p', { class: 'sl-branch__idea' }, b.result),
+    ),
+  )
 }
 
 /** 난타 한 줄에서 AI가 읽은 글자를 칠하고, 그 아래에 읽은 낱말을 같은 색으로 늘어놓는다. */
