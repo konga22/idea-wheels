@@ -285,7 +285,7 @@ function branchBlock(b) {
     svg.append(path)
   })
   return h('div', { class: 'sl-branch' },
-    h('ul', { class: 'sl-branch__words', 'aria-label': '고른 단어' }, b.words.map((w) => h('li', { class: 'sl-chip' }, w))),
+    h('ul', { class: 'sl-branch__words', 'aria-label': '고른 단어' }, b.words.map((w) => h('li', { class: ['sl-chip', b.tone === 'orange' && 'is-orange'] }, w))),
     svg,
     h('div', { class: 'sl-branch__card' },
       h('span', { class: 'sl-branch__by' }, h('span', { class: 'sl-dot is-orange', 'aria-hidden': 'true' }), b.by),
