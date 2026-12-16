@@ -64,8 +64,15 @@
 | 어디 | 무엇이 뜨나 | 누가 바꾸나 | 확인 주소 |
 |---|---|---|---|
 | Render | 실제 서비스 (Claude) | main 검사 통과 시 Render | https://idea-wheels.onrender.com |
-| Lightsail (dev) | team1 dev 앱 (예시 응답) | dev push → `dev-registry.yaml` | https://daelim.minq.live/team1/ |
-| classroom-main (학교 서버, 12주차엔 EKS) | team1 namespace 앱 (예시 응답) | main push → `deploy.yaml` → Argo CD | Lens, Argo CD 화면 |
+| Lightsail (dev) | team1 dev 앱 (Claude, Render를 거침. 12-16부터) | dev push → `dev-registry.yaml` | https://daelim.minq.live/team1/ |
+| classroom-main (학교 서버, 12주차엔 EKS) | team1 namespace 앱 (Claude, Render를 거침. 12-16부터) | main push → `deploy.yaml` → Argo CD | Lens, Argo CD 화면 |
+
+> **수업 서버의 AI (2026-12-16부터)**
+> - 수업 서버에는 Claude 키를 넣지 않아요. 레포가 공개이고, 팀별 비밀값은 교수님이 관리하는 곳에만 들어가요.
+> - 대신 AI 요청만 키가 있는 Render로 넘겨 진짜 Claude 답을 받아요(`server/lib/relay.js`). 넘길 주소는 Dockerfile의 `AI_RELAY_URL`에 있어요. 비밀값이 아니라 이미지에 넣어도 돼요.
+> - Render가 꺼졌거나 잠들어 30초(해독은 50초) 안에 답하지 못하면, 수업 서버가 예시 응답으로 대신 답하고 화면에 "예시 응답"이 표시돼요. 그래서 발표 전에 Render 주소를 한 번 열어 깨워 두세요.
+> - Render는 IP마다 1분에 20번까지 받아요. 수업 서버를 거친 요청은 모두 같은 IP로 세져요. 그래서 여럿이 한꺼번에 많이 쓰면 넘친 요청은 예시 응답으로 답해요.
+> - `/api/health`의 `provider`가 `relay`면 이 방식으로 돌고 있는 거예요.
 
 ---
 
