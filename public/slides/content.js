@@ -22,7 +22,8 @@
  *   | { type: 'flow', columns: { title: string, items: string[], tone?: 'blue' | 'orange' | 'ink' }[] }
  *   | { type: 'quote', text: string, by?: string }} Block
  *   | { type: 'shot', srcs: string[], alt: string, caption?: string }
- * @typedef {{ id: string, section: string, title: string, lead?: string, blocks?: Block[], hint?: string, scene: string | null, cover?: boolean }} Slide
+ * @typedef {{ id: string, section: string, title: string, lead?: string, blocks?: Block[], hint?: string, scene: string | null, cover?: boolean, live?: boolean }} Slide
+ * live: 이 슬라이드에 오면 앱이 녹화 답 대신 서버에 직접 묻는다 (마지막 '직접 써 보기')
  */
 
 /** @type {Slide[]} */
@@ -833,5 +834,41 @@ export const SLIDES = [
       }
     ],
     scene: null
+  },
+  {
+    id: "try",
+    section: "직접 써 보기",
+    title: "오른쪽 폰에서 직접 써 보세요",
+    lead: "이 페이지의 폰은 진짜 앱이고, 진짜 Claude(Sonnet 5.5)가 답해요.\n휴대폰으로 열어도 같은 앱이에요.",
+    blocks: [
+      {
+        type: "steps",
+        items: [
+          {
+            title: "랜덤 아이디어",
+            text: "주제를 적으면 리트리버가 난타를 치고, AI가 그 안의 낱말을 읽어 아이디어를 만들어요"
+          },
+          {
+            title: "단어 조합",
+            text: "분야를 고르면 단어 3개를 뽑아 섞어 줘요"
+          },
+          {
+            title: "마인드맵",
+            text: "결과의 가지에서 더 뻗기 · 엉뚱하게 · 잇기를 눌러 보세요"
+          },
+          {
+            title: "보관함",
+            text: "만든 아이디어는 이 브라우저에 남아요"
+          }
+        ]
+      },
+      {
+        type: "notice",
+        text: "휴대폰으로 열기: **daelim.minq.live/team1**"
+      }
+    ],
+    hint: "R 키: 처음 화면으로 · Render가 30초 안에 답하지 못하면 예시 응답으로 대신 답해요",
+    scene: "start",
+    live: true
   }
 ]
