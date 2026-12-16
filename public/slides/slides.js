@@ -252,6 +252,12 @@ function block(b) {
       ),
     ]))
   }
+  if (b.type === 'shot') {
+    return h('figure', { class: 'sl-shot' },
+      h('div', { class: 'sl-shot__imgs' }, b.srcs.map((src) => h('img', { src, alt: b.alt, loading: 'lazy' }))),
+      b.caption && h('figcaption', {}, rich(b.caption)),
+    )
+  }
   if (b.type === 'quote') {
     return h('figure', { class: 'sl-quote' },
       h('blockquote', {}, `“${b.text}”`),

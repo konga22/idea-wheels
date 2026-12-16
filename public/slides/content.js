@@ -21,6 +21,7 @@
  *   | { type: 'case', steps: { label: string, text: string, tone?: 'blue' | 'orange' }[] }
  *   | { type: 'flow', columns: { title: string, items: string[], tone?: 'blue' | 'orange' | 'ink' }[] }
  *   | { type: 'quote', text: string, by?: string }} Block
+ *   | { type: 'shot', srcs: string[], alt: string, caption?: string }
  * @typedef {{ id: string, section: string, title: string, lead?: string, blocks?: Block[], hint?: string, scene: string | null, cover?: boolean }} Slide
  */
 
@@ -278,6 +279,90 @@ export const SLIDES = [
         items: [
           "main 최근 실행 (2026-12-16): 전체 139개 중 139개 통과, 실패 0개 → 배포까지 성공",
           "일부러 실수를 넣은 PR #13 (2026-12-02): 138개 중 1개 실패(503 !== 200) → 배포 단계를 건너뛰어 망가진 앱이 서버에 가지 않았어요"
+        ]
+      }
+    ],
+    scene: null
+  },
+  {
+    id: "urgent",
+    section: "시연 · 긴급 변경 대응",
+    title: "12월 3일 수업 서버 이전(긴급 변경)에도 main 배포는 끊기지 않았어요",
+    lead: "공지: AWS ECR이 없어져서, 설정을 안 바꾸면 main에 합칠 때 이미지 업로드가 실패한다. 우리는 12월 8일 PR #15로 대응했다.",
+    blocks: [
+      {
+        type: "table",
+        size: "small",
+        head: [
+          "",
+          "이전 (12월 2일까지)",
+          "이후 (12월 8일 PR #15부터)"
+        ],
+        rows: [
+          [
+            "main 서버",
+            "AWS EKS classroom-main",
+            "학교 서버 `k8s.minq.live`"
+          ],
+          [
+            "이미지 창고",
+            "AWS ECR `950177940921.dkr.ecr…/idea-support-server1`",
+            "`docker.minq.live/team1/idea-support-server` (main 태그)"
+          ],
+          [
+            "새 이미지를 Git에 기록",
+            "EKS 안의 Image Updater",
+            "Actions가 빌드 직후 `deploy: team1 image …` 커밋"
+          ],
+          [
+            "서버 반영",
+            "Argo CD · 롤링 업데이트",
+            "그대로"
+          ],
+          [
+            "학교 PC kubectl 주소",
+            "EKS 주소",
+            "`k8s.minq.live` (12월 16일 바꿈)"
+          ]
+        ]
+      },
+      {
+        type: "shot",
+        srcs: [
+          "img/argocd-image-now.png"
+        ],
+        alt: "Argo CD에서 본 지금 main 서버의 이미지 주소",
+        caption: "Argo CD · 지금 main 서버에서 도는 이미지는 `docker.minq.live` (ECR 아님)"
+      }
+    ],
+    scene: null
+  },
+  {
+    id: "urgent-argo",
+    section: "시연 · 긴급 변경 대응",
+    title: "Argo CD 기록: 대응 뒤 main 배포 6번 모두 자동 반영",
+    blocks: [
+      {
+        type: "shot",
+        srcs: [
+          "img/argocd-history-1208.png"
+        ],
+        alt: "Argo CD 배포 기록의 12월 8일 항목",
+        caption: "HISTORY AND ROLLBACK · 12월 8일 11:23 Actions가 남긴 커밋 `c74f1d8`을 28초 뒤 자동 반영"
+      },
+      {
+        type: "shot",
+        srcs: [
+          "img/argocd-rs-1208-meta.png",
+          "img/argocd-rs-1208-image.png"
+        ],
+        alt: "12월 8일에 만들어진 ReplicaSet과 그 이미지",
+        caption: "ReplicaSet rev 2 · 2026-12-08 생성, 새 창고 이미지로 처음 뜬 버전"
+      },
+      {
+        type: "list",
+        items: [
+          "main 배포 커밋 6개(12월 8일 `c74f1d8` → 12월 16일 `20d6f37`)를 Argo CD가 모두 자동 반영, 지금 **Healthy · Synced**"
         ]
       }
     ],
