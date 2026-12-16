@@ -119,3 +119,12 @@ test('설정: 키가 먼저, 키가 없고 AI_RELAY_URL이 있으면 relay', () 
   assert.equal(noUrl.aiProvider, 'mock')
   assert.equal(noUrl.warnings.length, 1)
 })
+
+test('/api/health를 부르면 잠든 Render를 미리 깨운다 (5분에 한 번만)', async () => {
+  const calls = []
+  const fetchImpl = async (u) => { calls.push(String(u)); return new Response('{}') }
+  const url = await classroom({ url: 'https://render.example', fetchImpl })
+  await fetch(url + '/api/health')
+  await fetch(url + '/api/health')
+  assert.deepEqual(calls, ['https://render.example/api/health'])
+})

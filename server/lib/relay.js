@@ -47,3 +47,21 @@ export function createRelay({ baseUrl, timeoutMs, fetchImpl = fetch, log = conso
     }
   }
 }
+
+// Render 무료 플랜은 한동안 안 쓰면 잠들고, 깨는 데 30~60초 걸린다. 그동안 온 AI 요청은 예시 응답으로 답하게 된다.
+// 그래서 슬라이드나 앱을 열 때 부르는 /api/health 에서 Render 를 미리 깨운다. 답은 기다리지 않고, 5분에 한 번만 부른다.
+export const WAKE_EVERY_MS = 5 * 60_000
+
+/**
+ * @param {{ baseUrl: string, everyMs?: number, fetchImpl?: typeof fetch, now?: () => number }} options
+ * @returns {() => void}
+ */
+export function createWaker({ baseUrl, everyMs = WAKE_EVERY_MS, fetchImpl = fetch, now = Date.now }) {
+  const url = `${baseUrl.replace(/\/+$/, '')}/api/health`
+  let last = -Infinity
+  return function wake() {
+    if (now() - last < everyMs) return
+    last = now()
+    fetchImpl(url, { signal: AbortSignal.timeout(90_000) }).catch(() => {})
+  }
+}

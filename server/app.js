@@ -4,7 +4,7 @@ import { requestId, securityHeaders } from './lib/http.js'
 import { errorHandler, notFound } from './lib/errors.js'
 import { createRateLimit } from './lib/rateLimit.js'
 import { createMockProvider } from './ai/mock.js'
-import { createRelay } from './lib/relay.js'
+import { createRelay, createWaker } from './lib/relay.js'
 import { healthRoutes } from './routes/health.js'
 import { commonHealthRoutes } from './routes/commonHealth.js'
 import { mainRoutes } from './routes/main.js'
@@ -20,7 +20,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url))
  *   version?: string,
  *   limits?: { perMinute?: number, perDay?: number },
  *   commonHealth?: { env?: Record<string, string | undefined>, check?: Function },  /common/health 의 DB 확인을 시험에서 바꿔 끼울 때
- *   relay?: { url: string, fetchImpl?: typeof fetch, timeoutMs?: number },  AI 요청을 넘길 서버 (수업 서버 → Render). 실패하면 provider(예시 응답)가 답한다
+ *   relay?: { url: string, fetchImpl?: typeof fetch, timeoutMs?: number, wakeEveryMs?: number },  AI 요청을 넘길 서버 (수업 서버 → Render). 실패하면 provider(예시 응답)가 답한다
  *   trustProxy?: boolean,  배포(Render)처럼 프록시 뒤에서 돌 때 true. 그래야 요청 제한이 실제 IP로 센다.
  *   log?: Console,
  * }} deps
@@ -40,7 +40,12 @@ export function createApp({ provider, mock = createMockProvider(), version = '0.
   api.use(express.json({ limit: '16kb' }))
   // health 에 보이는 AI: 넘기는 중이면 'relay' 와 넘기는 곳
   const shown = relay ? { name: 'relay', model: new URL(relay.url).host } : provider
-  if (relay) api.use(createRelay({ baseUrl: relay.url, fetchImpl: relay.fetchImpl, timeoutMs: relay.timeoutMs, log }))
+  if (relay) {
+    // 슬라이드 · 앱을 열 때 부르는 /api/health 에서 잠든 Render 를 미리 깨운다 (relay.js)
+    const wake = createWaker({ baseUrl: relay.url, everyMs: relay.wakeEveryMs, fetchImpl: relay.fetchImpl })
+    api.get('/health', (req, res, next) => { wake(); next() })
+    api.use(createRelay({ baseUrl: relay.url, fetchImpl: relay.fetchImpl, timeoutMs: relay.timeoutMs, log }))
+  }
   api.use(healthRoutes({ provider: shown, version }))
   api.use(mainRoutes({ providerFor, rateLimit, log }))
   api.use(teamRoutes({ providerFor, rateLimit, log }))

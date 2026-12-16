@@ -634,7 +634,7 @@ export const SLIDES = [
             "12",
             "중간 발표 피드백 반영",
             "김민상",
-            "✏️ (팀이 채울 것)",
+            "진행",
             "—"
           ],
           [
@@ -660,12 +660,6 @@ export const SLIDES = [
           ]
         ],
         size: "small"
-      },
-      {
-        type: "list",
-        items: [
-          "역할이 계획과 달라진 이유: ✏️ (팀이 채울 것)"
-        ]
       }
     ],
     scene: null
