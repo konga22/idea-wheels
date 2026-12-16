@@ -17,7 +17,7 @@ const APP_H = 844
 const PHONE_PAD = 10 // 폰 테두리
 
 let index = clampIndex(Number.parseInt(window.location.hash.slice(1), 10) - 1)
-let live = false // true면 앱이 서버에 평소처럼 묻는다 (키가 있으면 진짜 Claude)
+let live = SLIDES[index].live === true // true면 앱이 서버에 평소처럼 묻는다 (키가 있으면 진짜 Claude). 'live' 슬라이드는 처음부터 켠다
 let wanted = sceneAt(index) // 앱에 틀어 달라고 한 장면
 
 function clampIndex(i) {
@@ -151,6 +151,8 @@ function go(i) {
   window.history.replaceState(null, '', `#${index + 1}`)
   render()
   syncScene()
+  // 마지막 '직접 써 보기'는 녹화 답이 아니라 서버(진짜 Claude)가 답한다. 처음 화면에서 새로 시작한다.
+  if (SLIDES[index].live && !live) setLive(true)
 }
 
 function render() {
