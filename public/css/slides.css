@@ -321,6 +321,11 @@ button:disabled { cursor: default; opacity: 0.35; }
 .sl-flow__title { margin: 0 0 10px; font-size: clamp(16px, 1.4vw, 26px); }
 .sl-flow__col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: clamp(14px, 1.15vw, 21px); color: var(--ink2); line-height: 1.4; }
 
+/* 실제 화면 캡처 (Argo CD 등). 밝은 캡처라 어두운 테마에서도 테두리만 두른다 */
+.sl-shot { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.sl-shot__imgs { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.sl-shot img { display: block; max-width: 100%; max-height: 30vh; width: auto; height: auto; border: 1px solid var(--deck-hairline); border-radius: 6px; background: #fff; }
+.sl-shot figcaption { font-size: clamp(12px, 0.9vw, 17px); color: var(--ink2); }
 .sl-quote { margin: 0; display: flex; flex-direction: column; gap: 6px; }
 .sl-quote blockquote { margin: 0; font-size: clamp(18px, 1.6vw, 30px); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
 .sl-quote figcaption { font-family: var(--font-mono); font-size: clamp(12px, 0.9vw, 16px); color: var(--ink3); }
