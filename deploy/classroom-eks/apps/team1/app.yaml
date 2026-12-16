@@ -39,7 +39,7 @@ spec:
               containerPort: 8080
           env:
             - name: AI_PROVIDER
-              value: mock # 수업 클러스터에는 Claude 키를 넣지 않는다
+              value: relay # 수업 클러스터에는 Claude 키를 넣지 않는다. AI 요청만 Render(AI_RELAY_URL, Dockerfile)로 넘긴다
           resources:
             requests:
               cpu: 100m
