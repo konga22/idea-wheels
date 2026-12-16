@@ -348,6 +348,20 @@ python -m locust -f load-test/locustfile.py --host https://daelim.minq.live/team
 - 우리 앱은 아이디어를 브라우저에 저장하고, 서버는 DB에 연결 확인만 해요. 그래서 DB 연결 수 제한(팀마다 3개)이나 공유 MySQL이 먼저 막히는 구조가 아니에요.
 - 한계: 쿼리 부하는 재지 않았어요(쿼리가 없어요). 12월 2일과 잰 곳이 달라 시간 숫자는 직접 비교하지 않아요. 연결만 열고 닫는 확인이라 MySQL이 우리 주소를 막아도(`max_connect_errors`) health는 `up`으로 나와요. MySQL 기록은 볼 권한이 없어 확인하지 못했어요.
 
+#### 증거 파일 (`load-test/results/2026-12-16/`)
+12월 2일 측정은 원본 파일이 남지 않았어요. 그래서 12월 16일에 잰 것은 원본 기록을 모두 레포에 남겼어요.
+
+| 파일 | 무엇 |
+|---|---|
+| `first-db-u10_*.csv`, `first-db-u30_*.csv`, `first-db-u30fast_*.csv` | 위 DB 표의 원본 (10:35~10:38 측정) |
+| `basic-u10.html`, `basic-u30.html` (+ 같은 이름 `.csv`) | 기본 시나리오(`locustfile.py`)를 같은 방법으로 다시 잰 Locust 보고서 (10:51, 10:52) |
+| `db-u10.html`, `db-u30.html`, `db-u30-fast.html` (+ `.csv`) | DB 시나리오를 한 번 더 잰 Locust 보고서 (10:53~10:57) |
+
+보고서 HTML은 브라우저로 열면 측정 시각, 대상 주소(`https://daelim.minq.live/team1`), 주소별 요청·실패 수, 시간별 그래프가 나와요. 다시 잰 결과도 같았어요.
+- 기본 10명: 289번 요청, 실패 0번, 95%ile 35ms
+- 기본 30명: 877번 요청, 실패 0번, 95%ile 36ms
+- DB 시나리오 세 번: DB 연결 1,696번이 모두 `up`, 실패 0번
+
 ### 3부: HPA (교수님 시연)
 HPA(Horizontal Pod Autoscaler)는 Pod의 CPU 사용률이 목표(예: 50%)를 넘으면 Pod 수를 늘리고, 내려가면 줄여요. 부하가 몰리면 "느려진다 → Pod가 늘어난다 → 다시 빨라진다"를 보는 실습이에요.
 

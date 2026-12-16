@@ -7,4 +7,6 @@ node_modules/
 .claude/
 scripts/classroom/rollout-*.md
 test-results/
-load-test/results/
+# 부하 테스트 결과는 평소엔 남기지 않고, 발표 증거로 쓰는 날짜 폴더만 올린다
+load-test/results/*
+!load-test/results/2026-12-16/
