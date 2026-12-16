@@ -19,6 +19,7 @@ const app = createApp({
   provider,
   version: pkg.version,
   limits: { perDay: config.aiDailyLimit },
+  relay: config.aiProvider === 'relay' ? { url: config.aiRelayUrl } : null,
   trustProxy: config.isProd,
 })
 
@@ -27,5 +28,5 @@ app.listen(config.port, err => {
     console.error(`[server] ${config.port}번 포트를 열지 못했어요:`, err.message)
     process.exit(1)
   }
-  console.log(`[server] 보조바퀴 http://localhost:${config.port}  (AI: ${provider.name} ${provider.model})`)
+  console.log(`[server] 보조바퀴 http://localhost:${config.port}  (AI: ${config.aiProvider === 'relay' ? `relay → ${config.aiRelayUrl}` : `${provider.name} ${provider.model}`})`)
 })

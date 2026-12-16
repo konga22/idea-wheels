@@ -102,7 +102,8 @@ npm run dev
 | 이름 | 기본값 | 설명 |
 |---|---|---|
 | `PORT` | `3000` | 서버 포트 |
-| `AI_PROVIDER` | (비움) | `anthropic` 또는 `mock`. 비우면 키가 있을 때 anthropic, 없으면 mock |
+| `AI_PROVIDER` | (비움) | `anthropic`, `relay`, `mock` 중 하나. 비우면 키가 있을 때 anthropic, 키가 없고 `AI_RELAY_URL`이 있으면 relay, 둘 다 없으면 mock |
+| `AI_RELAY_URL` | (비움, Docker 이미지는 Render 주소) | relay일 때 AI 요청을 넘길 서버. 수업 서버처럼 키를 둘 수 없는 곳에서 Render를 거쳐 진짜 Claude 답을 받아요. Render가 답하지 못하면 예시 응답으로 대신 답해요 |
 | `ANTHROPIC_API_KEY` | (비움) | Claude API 키. 서버에만 둬요 |
 | `AI_MODEL` | `claude-sonnet-5-5` | 쓸 모델. 10주차 측정 뒤 Sonnet 5.5로 정했어요 |
 | `AI_FALLBACK_TO_MOCK` | `false` | `true`면 Claude 호출이 실패할 때 예시 응답으로 대신 답해요. 발표 당일 비상용 |

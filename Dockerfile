@@ -5,7 +5,10 @@ FROM node:22-alpine
 
 WORKDIR /app
 ENV NODE_ENV=production \
-    PORT=8080
+    PORT=8080 \
+    AI_RELAY_URL=https://idea-wheels.onrender.com
+# AI_RELAY_URL: Claude 키가 없는 곳(수업 서버)에서는 AI 요청을 키가 있는 Render 로 넘겨 진짜 답을 받는다.
+# 키가 있는 곳(Render)은 키가 먼저라 넘기지 않는다. 비밀값이 아니라 이미지에 넣어도 된다.
 
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
