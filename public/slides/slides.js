@@ -59,9 +59,19 @@ function paintMode() {
   replayOpt.setAttribute('aria-pressed', String(!live))
   liveOpt.setAttribute('aria-pressed', String(live))
   note.textContent = live
-    ? '서버가 평소처럼 답해요. 키가 있으면 진짜 Claude를 불러요.'
+    ? (serverAI === 'mock'
+        ? '이 서버(수업 배포 주소)에는 AI 키가 없어서 예시 응답으로 답해요. 앱 화면에도 "예시 응답"이 표시돼요.'
+        : '서버가 평소처럼 답해요. 키가 있으면 진짜 Claude를 불러요.')
     : 'Sonnet 5.5가 실제로 낸 답을 녹화해 썼어요. 녹화에 없는 요청은 예시 응답으로 답해요.'
 }
+
+// 이 슬라이드를 띄운 서버에 AI 키가 있는지 본다. 수업 배포 주소(mock)에서 '실제 AI'라고 쓰면 안 되는 걸 되는 것처럼 보이게 된다.
+let serverAI = null
+fetch('../api/health').then((r) => r.json()).then((j) => {
+  serverAI = j?.data?.provider ?? null
+  liveOpt.textContent = serverAI === 'mock' ? '서버 답' : '실제 AI'
+  paintMode()
+}).catch(() => {})
 
 function setLive(on) {
   if (live === on) return
